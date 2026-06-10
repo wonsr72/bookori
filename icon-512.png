@@ -1,0 +1,11 @@
+{
+  "appId": "com.seojaen.books",
+  "appName": "서재N 책관리",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
