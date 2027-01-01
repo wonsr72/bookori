@@ -1,0 +1,118 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:        # Actions 탭 → Run workflow 로 수동 실행
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write           # 만든 APK를 Releases에 올리기 위해 필요
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 소스 가져오기
+        uses: actions/checkout@v7
+
+      # 서명 키는 저장소가 아니라 Settings → Secrets and variables → Actions 에만 넣습니다.
+      - name: 서명 키 확인
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          stop() { echo "::error::$1"; echo "## ❌ $1" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          if grep -rlIq --exclude-dir=.git --exclude-dir=node_modules -E "^MII[A-Za-z0-9+/=]{2000,}" . ; then
+            stop "서명 키로 보이는 파일이 저장소에 올라와 있습니다. 파일을 지우고, 새 서명 키를 만들어 비밀값 2개를 바꾸세요."
+          fi
+          [ -n "$KS_B64" ] || stop "비밀값 ANDROID_KEYSTORE_BASE64 가 없습니다. 설치 안내의 「서명 키 고정하기」를 먼저 하세요."
+          [ -n "$KS_PASS" ] || stop "비밀값 ANDROID_KEYSTORE_PASSWORD 가 없습니다. 설치 안내의 「서명 키 고정하기」를 먼저 하세요."
+          KS="$RUNNER_TEMP/seojaen.p12"
+          printf '%s' "$KS_B64" | tr -d ' \r\n' | base64 -d > "$KS" 2>/dev/null || stop "ANDROID_KEYSTORE_BASE64 값이 잘렸습니다. 「값 복사」로 다시 넣으세요."
+          keytool -list -keystore "$KS" -storetype PKCS12 -storepass:env KS_PASS > /dev/null 2>&1 || stop "비밀값 2개가 서로 맞지 않습니다. 같은 보관 파일의 값으로 둘 다 다시 넣으세요."
+          echo "서명 키 확인 완료"
+
+      - name: Node 24 설치 (Capacitor 9 요구사항)
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: 의존성 설치
+        run: npm install
+
+      - name: Java(JDK 21) 설치
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 안드로이드 SDK 설치
+        uses: android-actions/setup-android@v4
+
+      - name: 안드로이드 프로젝트 생성
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: 카메라 권한 + 구글 바코드 스캐너(ML Kit) 설정
+        run: |
+          MF=android/app/src/main/AndroidManifest.xml
+          if ! grep -q "android.permission.CAMERA" "$MF"; then
+            sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <application#' "$MF"
+          fi
+          # 안드로이드 10 이하에서 백업 파일을 Documents 폴더에 저장할 때만 쓰는 권한
+          if ! grep -q "WRITE_EXTERNAL_STORAGE" "$MF"; then
+            sed -i 's#<application#<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n    <application#' "$MF"
+          fi
+          if ! grep -q "com.google.mlkit.vision.DEPENDENCIES" "$MF"; then
+            sed -i 's#</application>#    <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui"/>\n    </application>#' "$MF"
+          fi
+          cat "$MF"
+
+      - name: 앱 버전 번호 넣기
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          CODE="$(echo "$V" | awk -F. '{print $1*10000+$2*100+$3}')"
+          sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$V\"/" android/app/build.gradle
+          grep -q "versionCode $CODE" android/app/build.gradle || { echo "::error::버전 번호를 넣지 못했습니다"; exit 1; }
+
+      - name: APK 빌드
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: 고정 키로 서명
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/seojaen.p12"
+          SIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$SIGNER" sign --ks "$KS" --ks-type PKCS12 --ks-key-alias seojaen --ks-pass env:KS_PASS --out seojaeN.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
+          rm -f "$KS"
+          FP="$("$SIGNER" verify --print-certs seojaeN.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          SHA1="$("$SIGNER" verify --print-certs seojaeN.apk | sed -n 's/.*certificate SHA-1 digest: //p' | head -1 | tr a-f A-F | sed 's/../&:/g; s/:$//')"
+          [ -n "$FP" ] || { echo "::error::서명을 확인하지 못했습니다"; exit 1; }
+          { echo "## ✅ APK가 만들어졌습니다"; echo "서명 지문: \`$FP\`"; echo; echo "구글 로그인 설정용 SHA-1: \`$SHA1\`"; echo; echo "지문이 지난번과 같으면 앱을 지우지 않고 그대로 설치하면 됩니다."; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: APK 업로드(다운로드용)
+        uses: actions/upload-artifact@v7
+        with:
+          name: seojaeN-apk
+          path: seojaeN.apk
+          if-no-files-found: error
+
+      # 설치 안내 페이지의 「앱 파일 받기」가 항상 이 주소의 최신 파일을 받습니다:
+      # https://github.com/<계정>/<저장소>/releases/latest/download/bookori.apk
+      - name: 누구나 받는 주소에 올리기(Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          cp seojaeN.apk bookori.apk
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" bookori.apk --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" bookori.apk --latest --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" --title "북고리 $TAG" --notes "안드로이드용 북고리 앱 파일입니다. 설치 방법: https://mybookslibarary.netlify.app/install.html"
+          fi
+          echo "받는 주소: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/bookori.apk" >> "$GITHUB_STEP_SUMMARY"

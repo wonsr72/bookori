@@ -1,0 +1,15 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/index.html
+  Cache-Control: no-cache
+/install.html
+  Cache-Control: no-cache
+/seojaen-config.json
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=604800

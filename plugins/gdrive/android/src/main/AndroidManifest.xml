@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 중고거래 구글 로그인을 마치면 브라우저가 com.seojaen.app://login 주소로 앱을 다시 엶 (앱의 첫 화면 설정에 합쳐짐) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 중고거래의 「10km 이내도 보기」를 켠 회원만 씀. 켜기 전에는 묻지 않음 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    <application>
+        <activity android:name="com.seojaen.app.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.seojaen.app" android:host="login" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

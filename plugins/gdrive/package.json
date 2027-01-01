@@ -1,0 +1,14 @@
+{
+  "name": "seojaen-gdrive",
+  "version": "1.1.0",
+  "private": true,
+  "description": "북고리 구글 드라이브 로그인 (안드로이드)",
+  "main": "index.js",
+  "files": ["index.js", "android/"],
+  "capacitor": {
+    "android": { "src": "android" }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=9.0.0"
+  }
+}

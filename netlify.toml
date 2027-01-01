@@ -1,0 +1,5 @@
+# 북고리는 완성된 파일이라 빌드가 필요 없습니다. 지우지 마세요.
+[build]
+  base = "www"
+  command = "echo seojaeN: no build needed"
+  publish = "."

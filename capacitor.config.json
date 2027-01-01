@@ -1,9 +1,12 @@
 {
-  "appId": "com.seojaen.books",
-  "appName": "서재N 책관리",
+  "appId": "com.seojaen.app",
+  "appName": "Bookori",
   "webDir": "www",
   "plugins": {
     "CapacitorHttp": { "enabled": true }
+  },
+  "android": {
+    "allowMixedContent": true
   },
   "server": {
     "androidScheme": "https"
