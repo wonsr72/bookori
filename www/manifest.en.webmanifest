@@ -1,6 +1,6 @@
 {
-  "name": "Bookori",
-  "short_name": "Bookori",
+  "name": "Bookneomi",
+  "short_name": "Bookneomi",
   "description": "Scan barcodes to catalogue your books",
   "lang": "en",
   "start_url": "./index.html",

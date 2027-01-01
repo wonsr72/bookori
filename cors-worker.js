@@ -1,5 +1,5 @@
 /**
- * 북고리 웹(브라우저)용 CORS 중계 — Cloudflare Workers 무료 플랜용 (선택 사항)
+ * 책너미 웹(브라우저)용 CORS 중계 — Cloudflare Workers 무료 플랜용 (선택 사항)
  * APK로 설치해 쓰면 필요 없습니다.
  * 사용법: Cloudflare 대시보드 → Workers & Pages → Create → "Hello World" Worker 생성
  *        → Edit code 에 이 파일 내용을 붙여넣고 Deploy

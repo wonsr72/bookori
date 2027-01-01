@@ -1,6 +1,6 @@
 {
   "appId": "com.seojaen.app",
-  "appName": "Bookori",
+  "appName": "Bookneomi",
   "webDir": "www",
   "plugins": {
     "CapacitorHttp": { "enabled": true }

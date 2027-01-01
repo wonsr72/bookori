@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-512.png" />
-<title>북고리 책관리</title>
+<title>책너미 책관리</title>
 <style>
 :root{
   --bg:#F7F4F5; --surface:#FFFFFF; --appbar:#7A2E3B; --appbar-dark:#5E2230;
@@ -610,6 +610,20 @@ body.homeon #scr,body.homeon .fab{visibility:hidden!important}
 #hName{font-family:'Nanum Myeongjo','Noto Serif KR','Noto Serif',serif;font-size:24px;font-weight:800;color:#f7e6bf;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2}
 #hCnt{font-size:14px;color:#e2cfa6;white-space:nowrap}#hPos{font-size:12.5px;color:#c9b48c;white-space:nowrap}
 .hact{display:flex;gap:9px;justify-content:center}.hact button{flex:1 1 0;max-width:300px;min-height:48px;border-radius:13px;border:1px solid #b98a3b;background:rgba(36,23,8,.82);color:#f3ead8;font-size:15.5px;font-weight:700;cursor:pointer}.hact #hAdd{background:#8a4234;border-color:#8a4234;color:#fff}
+.hname{position:absolute;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;z-index:2;transition:background .2s}.hname:hover{background:rgba(255,232,180,.16)}.hname.new{animation:hglow 2.8s ease-in-out 1s 3}
+/* 이름의 뜻 말풍선 */
+#hTip{display:none;position:absolute;z-index:6;box-sizing:border-box;flex-direction:column;background:#fff8e8;color:#3a2410;border:2px solid #b98a3b;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-user-select:text;user-select:text}
+#hTip.show{display:flex;animation:htip .22s ease-out;transform-origin:var(--tx) 0}
+#hTip::before{content:"";position:absolute;left:var(--tx);top:-10px;width:16px;height:16px;margin-left:-9px;background:#fff8e8;border:2px solid #b98a3b;border-right:0;border-bottom:0;border-radius:4px 0 0 0;transform:rotate(45deg)}
+.htb{overflow-y:auto;padding:14px 18px 4px;min-height:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5}
+.htb h2{margin:0;padding-right:40px;font-size:23px;line-height:1.25;color:#3a2410}.htb h2 small{font-size:16px;font-weight:600;color:#7d5a2c}
+.htl{margin:3px 0 8px;font-size:17px;font-weight:700;color:#8a4234}.hti{margin:0 0 10px;font-size:15px}
+.htb dl{margin:0}.htb dt{font-size:15px;font-weight:800;color:#8a4234}.htb dd{margin:0 0 8px;font-size:15.5px}
+.htn{display:flex;flex-wrap:wrap;gap:7px;padding:6px 18px 13px}
+#hTip .htn button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #b98a3b;background:none;color:#5a3d22;font-size:14.5px;font-weight:700;cursor:pointer}#hTip .htn button[aria-pressed=true]{background:#8a4234;border-color:#8a4234;color:#fff}
+#hTip .htx{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#5a3d22;font-size:20px;line-height:1;cursor:pointer;z-index:1}
+#hTip button:focus-visible{outline-color:#8a4234}
+@keyframes htip{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 #home button:focus-visible{outline:3px solid #ffd98a;outline-offset:-3px}
 @media(min-aspect-ratio:1/1){#hPrev{left:max(0px,50cqw - 66.67cqh - 130px)}#hNext{right:max(0px,50cqw - 66.67cqh - 130px)}}
 /* 폰(세로): 간판이 다 보이는 만큼 사진을 키움 */
@@ -625,7 +639,7 @@ body.homeon #scr,body.homeon .fab{visibility:hidden!important}
 #hCover.open .l{transform:rotateY(-100deg)}#hCover.open .r{transform:rotateY(100deg)}
 #hCover span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font-family:'Nanum Myeongjo','Noto Serif KR','Noto Serif',serif;font-size:28px;font-weight:800;color:#e9c67f;transition:opacity .2s;word-break:keep-all}#hCover.open span{opacity:0}
 @keyframes hshut{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.hsign{animation:none}}
+@media(prefers-reduced-motion:reduce){.hsign,.hname.new,#hTip.show{animation:none}}
 /* ===== 모든 화면 아래의 광고란 (ads.js). 높이는 첫 화면 단추와 같음 ===== */
 @media(max-aspect-ratio:1/1){:root{--ad-r:56px}}@media(max-height:480px){:root{--ad-r:40px}}
 html.pbson{--safe-bottom:0px;--ad-h:calc(var(--ad-r) + env(safe-area-inset-bottom,0px))}
@@ -656,12 +670,13 @@ html.pbson #pbBar{display:flex}
   <div id="hStage"><button type="button" class="hnav" id="hPrev"><b>‹</b><span></span></button><button type="button" class="hnav" id="hNext"><b>›</b><span></span></button></div>
   <div id="hPanel"><button type="button" class="hnm"><span id="hName"></span><span id="hCnt"></span><span id="hPos"></span></button>
     <div class="hact"><button type="button" id="hAll"></button><button type="button" id="hAdd"></button></div></div>
+  <div id="hTip" role="dialog"><button type="button" class="htx">✕</button><div class="htb"><h2></h2><p class="htl"></p><p class="hti"></p><dl><dt class="ht1"></dt><dd class="ht2"></dd><dt class="ht3"></dt><dd class="ht4"></dd></dl></div><div class="htn"></div></div>
 </div>
 <div id="hCover" aria-hidden="true"><i class="l"></i><i class="r"></i><span></span></div>
 <div id="scr" tabindex="-1">
 <div class="top">
   <div class="appbar">
-    <button class="logo" id="homeBtn" title="책장 첫 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg>북고리</button><button class="userbtn" id="userBtn" title="사용자 바꾸기·등록">👤 <span id="userName"></span> ▾</button><span class="sum" id="sum"></span><button class="clouddot" id="cloudDot" title="클라우드">☁</button>
+    <button class="logo" id="homeBtn" title="책장 첫 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg>책너미</button><button class="userbtn" id="userBtn" title="사용자 바꾸기·등록">👤 <span id="userName"></span> ▾</button><span class="sum" id="sum"></span><button class="clouddot" id="cloudDot" title="클라우드">☁</button>
     <span class="spacer"></span>
     <button class="iconbtn" id="btnAdd" title="도서 등록"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
     <button class="iconbtn" id="btnSearch" title="내 책 검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
@@ -871,7 +886,7 @@ html.pbson #pbBar{display:flex}
   <div class="setcol">
     <h2>책을 어디에 저장할까요?</h2>
     <div class="stiles" id="stTiles">
-      <button type="button" data-st="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><b>북고리 계정</b><span></span></button>
+      <button type="button" data-st="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><b>책너미 계정</b><span></span></button>
       <button type="button" data-st="device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><b>이 기기</b><span></span></button>
       <button type="button" data-st="drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg><b>구글 드라이브</b><span></span></button>
       <button type="button" data-st="server"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4"/></svg><b>내 서버</b><span></span></button>
@@ -973,7 +988,7 @@ html.pbson #pbBar{display:flex}
 
 <!-- 처음 실행: 언어와 저장할 곳만 고르고 시작 -->
 <div class="overlay firstov" id="firstOv"><div class="first">
-  <div class="fhead"><h1>북고리</h1><p>바코드로 채우는 내 서재</p><div class="flang" id="fLang"></div></div>
+  <div class="fhead"><h1>책너미</h1><p>바코드로 채우는 내 서재</p><div class="flang" id="fLang"></div></div>
   <div class="fbody"><h2>책을 어디에 저장할까요?</h2>
     <div class="fopts" id="fOpts">
       <button type="button" data-st="sb" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span><b></b><small></small></span></button>
@@ -990,7 +1005,7 @@ html.pbson #pbBar{display:flex}
 <script src="zxing-reader.js"></script>
 <script>
 /* =====================================================================
-   북고리 core — DOM 없는 순수 로직 (Node 단위 테스트 대상)
+   책너미 core — DOM 없는 순수 로직 (Node 단위 테스트 대상)
    ISBN 정규화 · 바코드 판독 합의 · 다중 소스 병합 · 표지 고해상도 변환
    ===================================================================== */
 var Core = (function(){
@@ -2983,7 +2998,7 @@ if(typeof module!=='undefined') module.exports=HANJA;
 </script>
 <script>
 /* =====================================================================
-   북고리 화면 색 — 바탕색과 대표색을 고르면 나머지 색(카드·글자·선·버튼)을 읽기 쉽게 계산
+   책너미 화면 색 — 바탕색과 대표색을 고르면 나머지 색(카드·글자·선·버튼)을 읽기 쉽게 계산
    - 고르지 않으면 원래 색 그대로. 기기마다 따로 기억(localStorage seojaen:theme)
    - 짙은 바탕을 고르면 글자는 밝게 바뀜. 글자가 안 보일 색은 밝기를 조금 맞춤
    ===================================================================== */
@@ -3035,7 +3050,7 @@ if(typeof module!=='undefined') module.exports=THEME;
 </script>
 <script>
 /* =====================================================================
-   북고리 언어팩
+   책너미 언어팩
    - 한국어가 기본. 다른 언어는 언어팩(lang/xx.json)을 설치하면 메뉴가 그 언어로 바뀜
    - 언어를 바꿔도 책·서재·카테고리 데이터는 바꾸지 않고 보여 주는 글자만 바꿈
    - T(한국어 문구,[값…]) : 화면 문구. {0},{1} 자리에 값이 들어감
@@ -3055,9 +3070,9 @@ function readPack(d){
   var p={type:'seojaen-lang',lang:d.lang,name:String(d.name||d.lang).replace(/[<>&"]/g,'').slice(0,40),version:String(d.version||''),s:Object.create(null),n:Object.create(null)}, c=0;
   Object.keys(d.s).forEach(function(k){ if(/[가-힣]/.test(k)&&packStrOK(k,d.s[k])){ p.s[k]=d.s[k]; c++; } });
   Object.keys(d.n||{}).forEach(function(k){ if(typeof d.n[k]==='string'&&d.n[k].trim()&&!/[<>"]/.test(d.n[k])) p.n[k]=d.n[k].slice(0,120); });
-  // v7.4까지의 언어팩: 문구 속 옛 이름(서재N)을 새 이름으로 이어 줌. 앱 이름은 한국어만 북고리, 나머지는 모두 Bookori
-  Object.keys(p.s).forEach(function(k){ if(k.indexOf('서재N')<0) return; var n=k.replace('서재N 폴더와 저장 파일을','저장 폴더와 파일을').replace(/서재N이 /g,'북고리가 ').replace(/서재N/g,'북고리'); if(p.s[n]==null) p.s[n]=p.s[k].replace(/SeojaeN/g,'Bookori'); });
-  p.s['북고리']='Bookori';
+  // 예전 언어팩: 문구 속 옛 이름(v7.4까지 서재N, v8.9까지 북고리)을 새 이름으로 이어 줌. 앱 이름은 한국어만 책너미, 나머지는 모두 Bookneomi
+  Object.keys(p.s).forEach(function(k){ if(!/서재N|북고리/.test(k)) return; var n=k.replace('서재N 폴더와 저장 파일을','저장 폴더와 파일을').replace(/서재N이 /g,'책너미가 ').replace(/서재N|북고리/g,'책너미'); if(p.s[n]==null) p.s[n]=p.s[k].replace(/SeojaeN|Bookori/g,'Bookneomi'); });
+  p.s['책너미']='Bookneomi';
   return c>=20?p:null; }
 function packKey(c){ return 'seojaen:langpack:'+c; }
 function packStored(c){ try{ return readPack(JSON.parse(localStorage.getItem(packKey(c))||'null')); }catch(e){ return null; } }
@@ -3118,8 +3133,8 @@ langStart();
 </script>
 <script>
 /* =====================================================================
-   북고리 파일 동기화 — 구글 드라이브 / WebDAV(NAS·웹서버)
-   - 책은 늘 이 기기에 먼저 저장하고, 저장할 곳에는 파일 하나(북고리_DB.json, v7.4까지는 서재N_DB.json)를 두고 맞춤
+   책너미 파일 동기화 — 구글 드라이브 / WebDAV(NAS·웹서버)
+   - 책은 늘 이 기기에 먼저 저장하고, 저장할 곳에는 파일 하나(책너미_DB.json, v8.9까지는 북고리_DB.json, v7.4까지는 서재N_DB.json)를 두고 맞춤
    - 순서: 받기 → 책 단위로 합치기(최근 수정 우선, 삭제 기록 반영) → 달라졌을 때만 올리기
    - 저장된 파일을 읽을 수 없으면 덮어쓰지 않고 멈춤
    - 구글 권한은 drive.file (이 앱이 만든 파일만 보임)
@@ -3128,14 +3143,14 @@ langStart();
 (function(){
   'use strict';
   var SCOPE='https://www.googleapis.com/auth/drive.file';
-  var API='https://www.googleapis.com/drive/v3', UP='https://www.googleapis.com/upload/drive/v3', FOLDER='북고리', OLD='서재N'; // OLD: v7.4까지의 이름. 이미 저장한 폴더·파일은 그 이름 그대로 찾아 이어 쓰고, 없을 때만 새 이름으로 만듦
+  var API='https://www.googleapis.com/drive/v3', UP='https://www.googleapis.com/upload/drive/v3', FOLDER='책너미', OLD=['서재N','북고리']; // OLD: v7.4까지, v8.9까지의 이름. 이미 저장한 폴더·파일은 그 이름 그대로 찾아 이어 쓰고, 없을 때만 새 이름으로 만듦
   var D={token:null,exp:0,busy:false,busyP:null,dirty:false,timer:null,poll:null,last:0,err:'',need:false,tag:null,tagUid:'',cfgId:'',cand:null};
 
   function S(){ return AppAPI.settings(); }
   function active(){ var s=S(); return s.store==='drive'?'drive':s.store==='server'&&s.srvKind==='dav'?'dav':null; }
   function curUid(){ try{ return AppAPI.user().id||'default'; }catch(e){ return 'default'; } }
-  /** 사용자마다 다른 파일. 기본 사용자는 북고리_DB.json, 다른 사용자는 북고리_DB_<이름>.json (다른 기기에서도 같은 이름이면 같은 파일) */
-  function fileName(uid,old){ var pre=(old?OLD:FOLDER)+'_DB'; if(uid==='default') return pre+'.json';
+  /** 사용자마다 다른 파일. 기본 사용자는 책너미_DB.json, 다른 사용자는 책너미_DB_<이름>.json (다른 기기에서도 같은 이름이면 같은 파일) */
+  function fileName(uid,nm0){ var pre=(nm0||FOLDER)+'_DB'; if(uid==='default') return pre+'.json';
     var nm=''; try{ var u=AppAPI.user(); if(u.id===uid) nm=(u.name||'').replace(/[\\/:*?"<>|'\s]+/g,'_'); }catch(e){}
     return pre+'_'+(nm||uid)+'.json'; }
   function fidKey(uid){ return uid==='default'?'seojaen:gFileId':'seojaen:gFileId@'+uid; }
@@ -3144,7 +3159,7 @@ langStart();
   function ui(){ try{ storeUI(); }catch(e){ console.warn(e); } }
   function readJSON(t){ t=String(t==null?'':t).replace(/^\uFEFF/,''); if(!t.trim()) return null;
     var d=null; try{ d=JSON.parse(t); }catch(e){}
-    if(!d||typeof d!=='object'||!Array.isArray(d.books)) throw err('저장된 파일이 북고리 파일이 아니어서 덮어쓰지 않고 멈췄습니다');
+    if(!d||typeof d!=='object'||!Array.isArray(d.books)) throw err('저장된 파일이 책너미 파일이 아니어서 덮어쓰지 않고 멈췄습니다');
     return d; }
 
   /* ---------- 구글 로그인 ---------- */
@@ -3199,8 +3214,10 @@ langStart();
   function findOne(query){ return api('GET',API+'/files?spaces=drive&pageSize=5&orderBy=createdTime&fields='+q('files(id,name,modifiedTime)')+'&q='+q(query)).then(function(d){ return (d.files||[])[0]||null; }); }
   function byId(id){ return id?api('GET',API+'/files/'+id+'?fields=id,trashed,modifiedTime').then(function(f){ return f&&f.id&&!f.trashed?f:null; },none404):Promise.resolve(null); }
   function findDir(n){ return findOne("name='"+n+"' and mimeType='application/vnd.google-apps.folder' and trashed=false"); }
+  /** 오래된 이름부터 차례로 찾아 처음 나온 것 */
+  async function firstOf(find){ for(var i=0,a=OLD.concat(FOLDER);i<a.length;i++){ var r=await find(a[i]); if(r) return r; } return null; }
   async function ensureFolder(){
-    var f=await byId(ls('seojaen:gFolderId'))||await findDir(OLD)||await findDir(FOLDER)||
+    var f=await byId(ls('seojaen:gFolderId'))||await firstOf(findDir)||
       await api('POST',API+'/files?fields=id',JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'}),'application/json');
     ls('seojaen:gFolderId',f.id); return f.id; }
 
@@ -3228,7 +3245,7 @@ langStart();
     drive:{
       auth:function(inter,pick){ if(!pick&&D.token&&Date.now()<D.exp-60000) return Promise.resolve(D.token); return plugin()||AppAPI.isNative()?nativeToken(inter):webToken(inter,pick); },
       read:async function(uid){
-        var folder=await ensureFolder(), f=await byId(ls(fidKey(uid)))||await inDir(fileName(uid,true))||await inDir(fileName(uid));
+        var folder=await ensureFolder(), f=await byId(ls(fidKey(uid)))||await firstOf(function(n){ return inDir(fileName(uid,n)); });
         function inDir(n){ return findOne("name='"+n+"' and '"+folder+"' in parents and trashed=false"); }
         if(!f) return {data:null,tag:null,h:{folder:folder}};
         ls(fidKey(uid),f.id); return {data:readJSON(await api('GET',API+'/files/'+f.id+'?alt=media',undefined,'',true)),tag:f.modifiedTime||null,h:{id:f.id}}; },
@@ -3238,15 +3255,15 @@ langStart();
       peek:async function(uid){ var f=await byId(ls(fidKey(uid))); return f&&f.modifiedTime||null; } },
     dav:{
       auth:function(){ var m=checkDav(davCfg()); return m?Promise.reject(err(m)):Promise.resolve(); },
-      read:async function(uid){ var n=fileName(uid,true), r=await dav('GET',uid,null,null,n); if(r.status===404){ n=fileName(uid); r=await dav('GET',uid,null,null,n); }
+      read:async function(uid){ var n, r=await firstOf(async function(x){ n=fileName(uid,x); var q=await dav('GET',uid,null,null,n); return q.status===404&&x!==FOLDER?null:q; });
         if(r.status===404) return {data:null,tag:null,h:{isNew:true,name:n}}; if(!r.ok) throw davErr(r.status);
         return {data:readJSON(await r.text()),tag:etagOf(r),h:{etag:r.headers.get('etag'),name:n}}; },
       write:async function(uid,txt,h,last){
         var x={}; if(!last){ if(h.isNew) x['If-None-Match']='*'; else if(h.etag&&!/^W\//.test(h.etag)) x['If-Match']=h.etag; }
         var r=await dav('PUT',uid,txt,x,h.name); if(r.status===412) throw err('retry',{retry:true}); if(!r.ok) throw davErr(r.status);
         return r.headers.get('etag')||BACK.dav.peek(uid); },
-      // 옛 이름의 파일이 있으면 늘 그것이 기준 (아직 v7.4인 기기가 나중에 만들어도 합쳐짐)
-      peek:async function(uid){ var r=await dav('HEAD',uid,null,null,fileName(uid,true)); if(r.status===404) r=await dav('HEAD',uid); if(r.status===401) throw davErr(401); return r.ok?etagOf(r):null; } }
+      // 옛 이름의 파일이 있으면 늘 그것이 기준 (아직 옛 버전인 기기가 나중에 만들어도 합쳐짐)
+      peek:async function(uid){ var r=await firstOf(async function(x){ var q=await dav('HEAD',uid,null,null,fileName(uid,x)); return q.status===404&&x!==FOLDER?null:q; }); if(r.status===401) throw davErr(401); return r.ok?etagOf(r):null; } }
   };
 
   /* ---------- 동기화 ---------- */
@@ -3323,27 +3340,55 @@ langStart();
 </script>
 <script>
 var HOME_PICS=["home/shelf1.webp", "home/shelf2.webp", "home/shelf3.webp", "home/shelf4.webp", "home/shelf5.webp", "home/shelf6.webp", "home/shelf7.webp", "home/shelf8.webp", "home/shelf9.webp", "home/shelf10.webp", "home/shelf11.webp", "home/shelf12.webp"];
-var HOME_BG=["data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASpgAEgAPrVao0+nJSKiISow4BaJaQDSNAMoyhOp9xiNUlwNYW54rpY9MGUPIwRIAP7w/x/8Nyda/1vyC/3l2OXk/EQTyAwDQgdCH5UT7Lm33tAw0Iiv8YpGMY61TJgSIp9E4ojQSxmM43Dzft8EDmfhE9F+XAAA", "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBQCdASpgAEgAPrVapFAnJSMioSlg4BaJaQDUjAMkPZz7vTZEyLOk/zGYuATNnHVjIHgEAP7xDzTqeg+LkYaSJOjUDYSCqIOPfsKbtQ/UMFkjEA+nsGrxrvir5eBLuoAlli+JhRW4K+GFgstav4K9fDwAAA==", "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASpgAEgAPrVaqFAnJSOioSgA4BaJaQDRRAMft0goS2qbqMKJmY4Yky3R9QAA/vGdcGFyfpay5mMBJJ9WmMG0ZSSsU9lrzxFIRAjqTSBAtjtAmW7Dc6g3CLClqAm1TO4omEtU1uNxB3VZEZwAAAA=", "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBQCdASpgAEgAPrVap1AnJKMioSgA4BaJaQDS8K+wItSfZnZoQAVSraU/XJflPOIFgtoAAP7w7hQG9u/Qhow+mCXoK/luXYyrhh/NX7TTQR2aw7H1SLTt3N1KiDYV74aS4SaLK89PuaAYhXQby8qY1Bu4AA==", "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBQCdASpgAEgAPrVao0+nJSKiISmo4BaJaQDPKAMlmGsk1Sl/HjrX8pZvE92GK1lyV0NQAP7w7hQG8Lsml9/nRE2xKLvv7wZuMURBW7zICPxX8coLpBSnJZirbyM+t2d3IvN4V6ASZJg4kgLTd1xssbmxBhbRKVdtiI4AAAA=", "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASpgAEgAPrVaqFAnJSOioSgA4BaJaQDNjK+wItVBQ6th5ybokG59GlCScS+sBwAA/vD/G2cn6WMfr2LrZogV+Mhh54FfIAhm3c1m5TpxlSiLRmVJ0qBDpucXVdhOPdb0C3mU/QHyamtjE7u191pUi94//s2TX6DqAAA=", "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBQCdASpgAEgAPrVapFAnJSMioSjQ4BaJaQDUUAS02yk1gMnms49Q68YjAGT96Qdm4AD+8WMPOGF2b/7QiAM7tOmFxmS+5fPthvHl/SEXTJfKwjl33fpdc8uQ/IJoDqkdWoMYiWZiWZpu47BZgAAA", "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASpgAEgAPrVao1AnJSKioSlg4BaJaQDSNAS2Y2dZ0eJv8Yzcx3/riOEoWMWNggAA/vFV2KWIw0a2yNYtlNlbOdVWx6xonkSdMAplOzP2VZrveAooQEbLupsY+QYQHKwVm0gORCuz/hVBpk7oqUZiaenucYXIAAAA", "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASpgAEgAPrVap1AnJKMioSgA4BaJaQDRiK+wItSYpp0QUSVr1seI7Hptnsu00YAA/vDuFAb1o6Gswnl49zXwVjv37m0uKNGY0cKj30q/ENA5AUujcX4lmrrJOf6YijIW+bfxS/2vMvG4VpaCKfgPsjGg9lyT5uAA", "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASpgAEgAPrVap1AnJSMioSgA4BaJaQO9ne4Ad2aMhH4S8ybxLBk/dWW+PaGwtQAA/vDuDwXC58zYVSNRxKRZKoPO+t3qrJEfUENSDelA6jbM0OyJdUX56yc3C5E0KK9L0uztOueSeMIF8YaQLJlsGaEFIzrOkkt6AAA=", "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwBACdASpgAEgAPrVaqFAnJSOioSgA4BaJaQDRvAMfj5EPPX4bVb+30D3Znh3t8ZAA/vFjDzhWjodxfnKGLrYJZo5LmKXqA65nSu/nBfHTQfPWG6yYM3//XlXxVjU9sNNRgrzXaM9xXeHTuWBBSSVMHImd4XaIAAA=", "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBQCdASpgAEgAPrVaolAnJSKioSmo4BaJaQDUjAMlmFFdOee9TGz0QnLqakvBebGmQqwA/vD/G2wuzf+7hzd0RDaVvQeAJHFPT7r0NfpvlbSe7SWfW/DEgyQmG3qZElx/FgFhJvT9pQwpSh6SAAAA"];
+var HOME_BG=["data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASpgAEgAPrVao1AnJSKioSmo4BaJaQDScAMllbUqtAMO89qxp/V7tWynT9rmEWAA/vD/H/w3J1sHW/IQumBFFgSiJzFbvMGCYLKCvahBKhaivtaUAOCbyLe+BR0umoo/kcQmGhZ5F+3s12RQDq58LDh0tjeDKKAA", "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwBQCdASpgAEgAPrVao1AnJSKioSlg4BaJaQcGpO3AeI2vj/ymBPLkj//ic6W/NegsJ6MiNQAA/vEPNOp60iECnTt4UkufDIFkk9G9vEEz26SZOJn0Q+l3IjIGmLihwGf23hyRaU/mU6Id47XMt+y7uqAAAA==", "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASpgAEgAPrVao1AnJSKioSkY4BaJaQDRvAMjDhJazkNh+Xz5LeGQSxp3WDPcAP7xnXBhiMNF8MaaoBq3ZSUVDAlBuuWxQO7/nOWskvv6WkTXG8Rkp0Omm5wEc6lSneRkNYBHogL+3RjBvQEAAAA=", "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASpgAEgAPrVap1AnJKMioSgA4BaJaQDScAMcUVzabIVg1EoGe2gHqo6/H2L8iaAA/vDuFAb278+P0nfJXnAk14qUSuG7Te044Iz1l5mJw8HB1lL18TvPlzECHfoMY9Q8ABSeBivGIb1tbg3KR3xoAA==", "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBQCdASpgAEgAPrVao0+nJSKiISnw4BaJaQDNhAMnGfz7dV5F4tL8IzegY0sfCfwD1AD+8O4UBu3fh/ZaUR16f4NyHGiWVNY1gCeQKsN9q8wobBcYxaffyrJjlbZwzbTWHge4X8kVFz1ANKq2rtGoaO8btTWbbVT7OcPV+UQm8JAA", "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBQCdASpgAEgAPrVaqFAnJSOioSgA4BaJaQDOOAMcUV9thN857QqTHbxF9Bh5LlFgAP7w/xtnJ+lkxpOSa9Dtbw1TQ3IjzQx0QtsRCwoMKjXCsqyAmjdhjb12kY9eWNg0WObwOn490BH2QDGNfVlLABay/obdygl98D6/EqxAAA==", "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASpgAEgAPrVao1AnJSKioSjQ4BaJaQDTJAS00/loGgG9kZZQV3BW4XCkzkVAAP7xYw84W78+0UZMI2UYDYcwY8qB2u5740CsyG6Q1mnBX/MgCa+Xy3kW50ZjCYFIqHz+KlIeoqiJrD/uXnnPQAA=", "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBQCdASpgAEgAPrVao0+nJSKiISnw4BaJaQb4HGvAtV0eqGBVOo9sQufhnaaqfzOhabxewAD+8VXYpXJ+l7Owhs0KaPpMOJn4naGksF36Q1h07yJV8Zjn7Xm0rSmCFqz3Nudg317kHIDGcaTiE52z70v2NubJLwox7ciRgAA=", "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASpgAEgAPrVap1AnJKMioSgA4BaJaQDREK+wItRKvlSSoOt7fxs6Ufns8RsS/oAA/vDuFAb1o6GZbByOaZPmoDxcW5ETYSVaX21R9BDPP3GM6eHCvpXTNfjcGdrBUlKB3OQEvH3wQmFMeF8yzHOMShe6wkxqAAAA", "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASpgAEgAPrVap1AnJSMioSgA4BaJaQDRRAMcUVzaZV/bEahwDGb5ihp8yQ0yAAD+8O4PDDdoalmO7aW5wFf0C2oPifVXbskS2YvIBaaPS4Zn+RL+QT1FnODWQjZbR7AHbqVm7BR74yyiQkt2YLe/oN1zMj62I24AAAA=", "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwBACdASpgAEgAPrVaqFAnJSOioSgA4BaJaQDOsAMgAuTsTSVY+Iw17wf9vu/EbgAA/vFjDzhEXhOXsdzBGI2JKVXH1BUSTJFh+E702rTXod4CCXV5gGCL4JoSEq06/EiBAaXxExPC4Rj4MKDOTLz1ltKQ4Yr9N4SQAAAA", "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASpgAEgAPrVao1AnJSKioSmo4BaJaQDSNAMllbW6cYrz8nqmM0dzg8DrHtJODgAA/vD/G2qx7qbSaB90TTZvvp5Aw4976x6+pOmjqS4/nQjC7alabtSH5AIiXIMtChgxS4EwYDn4DFlurEOCAYAAAA=="];
 /* =====================================================================
-   북고리 첫 화면 — 책장 사진 속 푯말에 서재 이름
+   책너미 첫 화면 — 책장 사진 속 푯말에 서재 이름
    - 푯말을 누르면 책이 펼쳐지듯 열리며 그 서재로 이동, 좌우(화살표·책장 옆쪽·밀기·←→)로 다음 서재
    - 좌우로 넘기는 것은 맨 위 서재(큰항목)와 기타. 서재 목록은 첫 화면에 두지 않음(사용자 요청). 하부 서재는 서재를 연 뒤 서재 탭에서
+   - 간판의 이름을 누르면 이름의 뜻을 말풍선으로(nameShow). 지금 언어와 함께 한국어·영어로도 볼 수 있음
+   - 간판 글자는 tools/make_sign.py로 shelf_base.webp에 그려 넣음
    - 사진: src/assets/home/shelf1~12.webp. 같은 책장에서 책장 색·밝기·창밖 풍경만 다름. tools/make_shelves.py가 tools/shelf_base.webp 한 장으로 만들고, build.py가 HOME_PICS(사진)와 HOME_BG(흐린 배경)에 넣음
    - 넘기기는 좌우 슬라이드가 기본. 영상 전환 효과(HOME_FX, 40가지)는 10번 넘긴 뒤부터, 깜짝 그림(homefx.js)은 50번 넘긴 뒤부터 가끔
    ===================================================================== */
 // 푯말 자리: 사진 크기에 대한 % [왼쪽, 위, 너비, 높이] (모든 사진이 같음)
 var HOME_SIGN=[37.8,25.1,13.8,9.6];
+// 간판의 이름 자리. 누르면 이름의 뜻이 말풍선으로 나옴 (폰에서 보이는 만큼만)
+var HOME_NAME=[20,.5,65,12.6];
 var HM={on:false,cur:null,i:0,sc:null,anim:[],fx:'',fun:''};
 function homeStill(){ return matchMedia('(prefers-reduced-motion:reduce)').matches; }
 function homeList(){ var a=catKids('','shelf'); if(allValues('shelf').indexOf('기타')>=0) a.push('기타'); return a; }
 /** i번째 서재의 사진 번호. 마지막 서재와 첫 서재가 같은 사진으로 이어지지 않게 함 */
 function homePic(i){ var n=homeList().length, p=HOME_PICS.length; return n>1&&i===n-1&&i%p===0?p>>1:i%p; }
 function homeScene(i,name){
-  var r=HOME_SIGN, k=homePic(i), d=document.createElement('div'); d.className='hsc'; d.dataset.n=k;
-  d.innerHTML='<div class="hph" style="background-image:url('+HOME_BG[k]+')"><img alt="" draggable="false" src="'+HOME_PICS[k]+'"><button type="button" class="hsign" style="left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%"><span></span></button></div>';
-  d.querySelector('.hsign').onclick=function(){ homeOpen(HM.cur); }; homeSign(d,name); return d;
+  var r=HOME_SIGN, t=HOME_NAME, k=homePic(i), d=document.createElement('div'); d.className='hsc'; d.dataset.n=k;
+  d.innerHTML='<div class="hph" style="background-image:url('+HOME_BG[k]+')"><img alt="" draggable="false" src="'+HOME_PICS[k]+'"><button type="button" class="hsign" style="left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%"><span></span></button><button type="button" class="hname'+(nameSeen()?'':' new')+'" style="left:'+t[0]+'%;top:'+t[1]+'%;width:'+t[2]+'%;height:'+t[3]+'%"></button></div>';
+  d.querySelector('.hsign').onclick=function(){ homeOpen(HM.cur); }; d.querySelector('.hname').onclick=function(){ $('hTip').classList.contains('show')?nameHide(true):nameShow(); }; homeSign(d,name); return d;
 }
-function homeSign(d,name){ var b=d.querySelector('.hsign'), t=name==null?T('서재 만들기'):NM(name); b.firstChild.textContent=t; b.setAttribute('aria-label',name==null?t:T('{0} 서재 열기',[t])); homeFit(b); }
+/* ----- 이름의 뜻 말풍선. 한국어와 영어는 어느 언어에서든 볼 수 있게 여기에 함께 둠(영어는 lang/en.json과 같은 글) ----- */
+var NAME_KO=['책을 넘기고, 사람을 만나다','「너미」는 「넘기다」와 「너머」를 담아 새로 지은 말입니다.','넘기다','책장을 넘기며 내 책을 돌보고, 다 읽은 책은 다음 사람에게 넘깁니다.','너머','책 너머에 있는 사람을 만납니다.'];
+var NAME_EN=['Turn the page, meet the person','“Neomi” is a coined word that blends two Korean words, neomgida and neomeo. Say it “BOOK-nuh-mee”.','neomgida: to turn, to pass on','Turn the pages, look after your own books, and pass the ones you have finished to their next reader.','neomeo: beyond','Meet the people beyond the book.'];
+function nameSeen(){ try{ return localStorage.getItem('seojaen:nameSeen')==='1'; }catch(e){ return true; } }
+function nameText(c){ return c==='ko'?NAME_KO:c==='en'?NAME_EN:[T('책을 넘기고, 사람을 만나다'),T('「너미」는 「넘기다」와 「너머」를 담아 새로 지은 말입니다.'),T('넘기다'),T('책장을 넘기며 내 책을 돌보고, 다 읽은 책은 다음 사람에게 넘깁니다.'),T('너머'),T('책 너머에 있는 사람을 만납니다.')]; }
+function nameDraw(c){
+  var x=$('hTip'), t=nameText(c), b=x.querySelector('.htb'); b.lang=c;
+  [['h2',c==='ko'?'책너미 <small>Bookneomi</small>':'Bookneomi <small lang="ko">책너미</small>'],['.htl',esc(t[0])],['.hti',esc(t[1])],['.ht1',esc(t[2])],['.ht2',esc(t[3])],['.ht3',esc(t[4])],['.ht4',esc(t[5])]].forEach(function(p){ b.querySelector(p[0]).innerHTML=p[1]; });
+  x.querySelectorAll('.htn button').forEach(function(e){ e.setAttribute('aria-pressed',String(e.dataset.c===c)); }); b.scrollTop=0;
+}
+/** 말풍선을 간판 바로 아래에. 꼬리는 이름 가운데를 가리킴 */
+function namePlace(){
+  var x=$('hTip'), h=$('home').getBoundingClientRect(), r=HM.sc.querySelector('.hname').getBoundingClientRect(), w=Math.min(430,h.width-20), m=r.left+r.width/2-h.left, l=Math.max(10,Math.min(h.width-w-10,m-w/2)), y=r.bottom-h.top+9;
+  x.style.width=w+'px'; x.style.left=l+'px'; x.style.top=y+'px'; x.style.maxHeight=(h.height-y-8)+'px'; x.style.setProperty('--tx',Math.max(22,Math.min(w-22,m-l))+'px');
+}
+function nameShow(){
+  if(!HM.on||HM.busy||!HM.sc) return; var c=LANG.code, x=$('hTip'), n=[c,'ko','en'].filter(function(v,i,a){ return a.indexOf(v)===i; });
+  try{ localStorage.setItem('seojaen:nameSeen','1'); }catch(e){} HM.sc.querySelector('.hname').classList.remove('new');
+  x.setAttribute('aria-label',T('이름의 뜻')); x.querySelector('.htx').setAttribute('aria-label',T('닫기'));
+  x.querySelector('.htn').innerHTML=n.map(function(v){ var g=langList().filter(function(a){ return a[0]===v; })[0]; return '<button type="button" lang="'+esc(v)+'" data-c="'+esc(v)+'">'+esc(g?g[1]:v)+'</button>'; }).join('');
+  x.querySelectorAll('.htn button').forEach(function(e){ e.onclick=function(){ nameDraw(e.dataset.c); }; });
+  nameDraw(c); namePlace(); x.classList.add('show'); HM.sc.querySelector('.hname').setAttribute('aria-expanded','true'); openLayer('name',nameHide); x.querySelector('.htx').focus({preventScroll:true});
+}
+function nameHide(back){ var x=$('hTip'); if(!x.classList.contains('show')) return; x.classList.remove('show'); closeLayer('name'); var b=HM.sc&&HM.sc.querySelector('.hname'); if(b){ b.setAttribute('aria-expanded','false'); if(back===true) b.focus({preventScroll:true}); } }
+function homeSign(d,name){ d.querySelector('.hname').setAttribute('aria-label',T('책너미')+' — '+T('이름의 뜻')); var b=d.querySelector('.hsign'), t=name==null?T('서재 만들기'):NM(name); b.firstChild.textContent=t; b.setAttribute('aria-label',name==null?t:T('{0} 서재 열기',[t])); homeFit(b); }
 /** 이름이 길어도 푯말 안에 다 보이도록 글자 크기를 맞춤 */
 function homeFit(b){ var s=b.firstChild, w=b.clientWidth*.9, h=b.clientHeight*.86; if(!w) return; var z=Math.min(h*.52,34); s.style.width=w+'px';
   for(;z>7;z-=.5){ s.style.fontSize=z+'px'; if(s.scrollWidth<=w+1&&s.offsetHeight<=h) break; } }
@@ -3392,7 +3437,7 @@ function homeAhead(){ var n=homeList().length; if(n>1) [1,-1].forEach(function(k
 /** i번째 서재로. dir 1=오른쪽, -1=왼쪽, 0=그대로 바꿈. fx=효과 이름(없으면 무작위) */
 function homeGo(i,dir,fx){
   var L=homeList(), n=L.length; if(n) i=((i%n)+n)%n; else i=0;
-  homeStop(); var old=HM.sc, d=homeScene(i,n?L[i]:null); HM.i=i; HM.cur=n?L[i]:null; HM.sc=d; $('hStage').insertBefore(d,$('hPrev')); homeSign(d,HM.cur);
+  nameHide(); homeStop(); var old=HM.sc, d=homeScene(i,n?L[i]:null); HM.i=i; HM.cur=n?L[i]:null; HM.sc=d; $('hStage').insertBefore(d,$('hPrev')); homeSign(d,HM.cur);
   $('hBg').style.backgroundImage='url("'+HOME_BG[homePic(i)]+'")'; homeInfo(L); homeAhead();
   if(!old) return; if(!dir||homeStill()||!d.animate){ old.remove(); return; }
   old.inert=true; if(fx==null){ fx=homePick(); if(homeFunTurn()) funStart(); homeKeep(); } var o={duration:620,easing:HOME_EASE};
@@ -3414,7 +3459,7 @@ function homeRefresh(){
 }
 function homeShow(){ if(HM.on) return; closeLayer('home'); HM.on=true; document.body.classList.add('homeon'); homeRefresh(); }
 /** 책장에서 나감. 뒤로가기를 누르면 책장으로 돌아옴 */
-function homeLeave(){ if(!HM.on) return; HM.on=false; homeStop(); funStop(); document.body.classList.remove('homeon'); $('scr').focus({preventScroll:true}); openLayer('home',homeShow); if(ST.tab==='shelf'||ST.tab==='category') sizeSplit(); }
+function homeLeave(){ if(!HM.on) return; nameHide(); HM.on=false; homeStop(); funStop(); document.body.classList.remove('homeon'); $('scr').focus({preventScroll:true}); openLayer('home',homeShow); if(ST.tab==='shelf'||ST.tab==='category') sizeSplit(); }
 function homeOpen(name){
   if(!HM.on) return; if(name==null){ homeLeave(); switchTab('shelf'); addItem('shelf'); return; }
   function go(){ homeLeave(); openShelf(name); }
@@ -3435,11 +3480,13 @@ function initHome(){
   $('hName').parentNode.onclick=function(){ homeOpen(HM.cur); };
   $('hAll').onclick=function(){ homeLeave(); ST.fk=null; ST.fv=null; switchTab('books'); renderLib(); };
   $('hAdd').onclick=function(){ homeLeave(); registerInto('',''); };
+  $('hTip').querySelector('.htx').onclick=function(){ nameHide(true); };
+  $('home').addEventListener('click',function(e){ if($('hTip').classList.contains('show')&&!e.target.closest('#hTip,.hname')){ e.preventDefault(); e.stopPropagation(); nameHide(); } },true);  // 말풍선 밖을 누르면 닫기만 함
   var x0=null, y0=0, st=$('hStage');
   st.addEventListener('touchstart',function(e){ x0=e.touches.length===1?e.touches[0].clientX:null; y0=e.touches[0].clientY; },{passive:true});
   st.addEventListener('touchend',function(e){ if(x0==null) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ if(e.cancelable) e.preventDefault(); homeStep(dx<0?1:-1); } });
-  document.addEventListener('keydown',function(e){ if(!HM.on||HM.busy||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('.overlay.show')) return; if(e.key==='ArrowLeft') homeStep(-1); else if(e.key==='ArrowRight') homeStep(1); });
-  window.addEventListener('resize',function(){ if(HM.on&&HM.sc){ homeInfo(homeList()); homeFit(HM.sc.querySelector('.hsign')); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('hTip').classList.contains('show')){ nameHide(true); return; } if(!HM.on||HM.busy||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('.overlay.show')) return; if(e.key==='ArrowLeft') homeStep(-1); else if(e.key==='ArrowRight') homeStep(1); });
+  window.addEventListener('resize',function(){ if(HM.on&&HM.sc){ homeInfo(homeList()); homeFit(HM.sc.querySelector('.hsign')); if($('hTip').classList.contains('show')) namePlace(); } });
   document.addEventListener('visibilitychange',function(){ if(document.hidden) funStop(); });
   if(window.__NO_HOME){ document.body.classList.remove('homeon'); homeRefresh(); } else { HM.on=true; homeRefresh(); }
 }
@@ -3610,7 +3657,7 @@ async function wxNow(){
   try{
     if(!/^https?:$/.test(location.protocol)) return null;
     // 앱(APK)에서는 누가 묻는지 알리는 이름을 붙임(자료 제공처 규칙). 웹에서는 주소(Origin)가 저절로 붙음
-    var ac=new AbortController(), tm=setTimeout(function(){ ac.abort(); },6000), q; try{ q=await fetch(url,isNative()?{signal:ac.signal,headers:{'User-Agent':'Bookori/'+APP_VERSION+' https://mybookslibarary.netlify.app'}}:{signal:ac.signal}); }finally{ clearTimeout(tm); } if(!q.ok) throw 0; ex=q.headers.get('expires'); j=await q.json();
+    var ac=new AbortController(), tm=setTimeout(function(){ ac.abort(); },6000), q; try{ q=await fetch(url,isNative()?{signal:ac.signal,headers:{'User-Agent':'Bookneomi/'+APP_VERSION+' https://mybookslibarary.netlify.app'}}:{signal:ac.signal}); }finally{ clearTimeout(tm); } if(!q.ok) throw 0; ex=q.headers.get('expires'); j=await q.json();
     var w=wxRead(j); wxKeep({key:key,w:w,until:Math.max(Date.parse(ex)||0,Date.now()+36e5)}); return w;
   }catch(e){ wxKeep({key:key,w:null,until:Date.now()+36e5}); return null; }
 }
@@ -3622,12 +3669,12 @@ function funPlay(name,dir){ if(!HM.on||homeStill()||!HOME_FUN[name]) return; fun
 async function funStart(){ if(FUN.box||FUN.wait) return; FUN.wait=true; var w=null; try{ w=await wxNow(); }catch(e){} FUN.wait=false; if(HM.on&&!document.hidden) funPlay(funPick(w)); }
 
 /* =====================================================================
-   북고리 환경설정 화면 — 저장할 곳 세 칸, 접힌 줄, 색상표, 첫 실행
+   책너미 환경설정 화면 — 저장할 곳 세 칸, 접힌 줄, 색상표, 첫 실행
    실제 저장·동기화는 drive.js(구글 드라이브·WebDAV)와 cloud.js(Firebase)가 맡음
    app.js 앞에 붙여 같은 스크립트로 실행 (함수 선언만 있고, 시작은 app.js의 init)
    ===================================================================== */
 var STU={sel:'device',seg:'dav',busy:false,shown:'',barX:false,first:'device'};
-/** 지금 저장하는 곳: device | sb(북고리 계정) | drive | dav | fb */
+/** 지금 저장하는 곳: device | sb(책너미 계정) | drive | dav | fb */
 function storeNow(){ return SETTINGS.store==='sb'?'sb':SETTINGS.store==='drive'?'drive':SETTINGS.store==='server'?(SETTINGS.srvKind==='fb'?'fb':'dav'):'device'; }
 function storeStatus(){ var n=storeNow(); return n==='device'?{k:'ok'}:n==='fb'||n==='sb'?(window.Cloud?Cloud.status():{k:'wait'}):(window.DataHooks?DataHooks.status():{k:'wait'}); }
 function clock(t){ return new Date(t).toLocaleTimeString(LANG.code==='ko'?'ko-KR':LANG.code,{hour:'2-digit',minute:'2-digit'}); }
@@ -3636,7 +3683,7 @@ function stShow(id,on){ $(id).classList.toggle('hide',!on); }
 function storeUI(){
   var n=storeNow(), s=storeStatus(), col={ok:'#2E7D32',wait:'#B26A00',need:'#B26A00',bad:'#C62828'}[s.k], d=$('cloudDot');
   var line=s.k==='wait'?(s.later?T('저장 대기 중'):T('동기화 중…')):s.k==='bad'||s.k==='need'?TM(s.msg||'로그인 필요 — ☁ 버튼을 누르세요'):n==='device'?T('휴대폰을 바꾸기 전에 백업하세요.'):s.at?T('{0}에 맞춤',[clock(s.at)]):T('로그인됨');
-  var name={device:T('이 기기에 저장 중'),drive:T('구글 드라이브에 저장 중'),dav:T('내 서버에 저장 중'),fb:T('Firebase에 저장 중'),sb:T('북고리 계정에 저장 중')}[n];
+  var name={device:T('이 기기에 저장 중'),drive:T('구글 드라이브에 저장 중'),dav:T('내 서버에 저장 중'),fb:T('Firebase에 저장 중'),sb:T('책너미 계정에 저장 중')}[n];
   d.style.display='inline-flex'; d.style.setProperty('--c',n==='device'?'#9E9E9E':{ok:'#43A047',wait:'#FFB300',need:'#FFB300',bad:'#E53935'}[s.k]); d.classList.toggle('off',n==='device'); d.title=name+(n==='device'?'':' · '+line);
   if(s.k==='bad'){ if(s.msg!==STU.shown){ STU.shown=s.msg; toast(T('☁ 동기화 안 됨: {0}',[TM(s.msg)])); } } else if(s.k==='ok') STU.shown='';
   $('syncBar').classList.toggle('hide',!(n==='drive'&&s.k==='need'&&!STU.barX&&!STU.busy));
@@ -3650,7 +3697,7 @@ function storeUI(){
     $('stSub').textContent=T('책 {0}권',[BOOKS.length])+' · '+line+(n==='fb'&&SETTINGS.cloudEmail?' · '+SETTINGS.cloudEmail:'');
     $('stA').textContent=n==='device'?T('백업 저장'):T('지금 맞추기'); $('stB').textContent=n==='device'?T('백업 불러오기'):T('연결 끊기'); }
   if(!live&&sel==='drive'){ var can=window.DataHooks&&DataHooks.canDrive(), nat=isNative(), file=!nat&&!/^https?:$/.test(location.protocol);
-    document.querySelector('#stDrive .stup').textContent=can?T('북고리가 만든 파일만 다루고, 드라이브의 다른 파일은 보지 못합니다.'):nat?T('이 앱에는 구글 로그인 기능이 없습니다. 새 버전으로 다시 설치하세요'):file?T('파일로 연 화면에서는 구글 로그인이 안 됩니다. 웹 주소나 휴대폰 앱에서 쓰세요'):T('이 사이트에는 구글 연결 번호가 아직 없습니다. 아래에 한 번만 넣으면 됩니다.');
+    document.querySelector('#stDrive .stup').textContent=can?T('책너미가 만든 파일만 다루고, 드라이브의 다른 파일은 보지 못합니다.'):nat?T('이 앱에는 구글 로그인 기능이 없습니다. 새 버전으로 다시 설치하세요'):file?T('파일로 연 화면에서는 구글 로그인이 안 됩니다. 웹 주소나 휴대폰 앱에서 쓰세요'):T('이 사이트에는 구글 연결 번호가 아직 없습니다. 아래에 한 번만 넣으면 됩니다.');
     $('stGoDrive').disabled=STU.busy||!can; $('stGoDrive').textContent=STU.busy?T('연결하는 중…'):T('구글로 로그인'); stShow('gAdv',!nat&&!file); if(!can&&!nat&&!file) $('gAdv').open=true; }
   $('stGoDav').disabled=STU.busy; $('stGoDav').textContent=STU.busy?T('연결하는 중…'):T('연결 확인하고 사용'); }
 function stMsg(t){ $('stMsg').textContent=t||''; }
@@ -4001,13 +4048,13 @@ function yomiSync(){ var t=$('f_title').value, e=$('f_yomi'), han=HANJA.script(t
   $('yomiBox').classList.toggle('hide',!KO&&!e.value); hanjaData().then(function(ok){ if(!ok||$('f_title').value!==t) return; var v=HANJA.read(t); if(!e.value.trim()||e.value===e.dataset.auto){ e.value=v; e.dataset.auto=v; } }); }
 
 /* =====================================================================
-   북고리 모바일 책관리 v3 — 한 화면 등록·편집·관리
+   책너미 모바일 책관리 v3 — 한 화면 등록·편집·관리
    바코드: (APK) 구글 ML Kit 스캐너 → (웹) BarcodeDetector + zxing-wasm
    조회: 국립중앙도서관·도서관 정보나루·Google·OpenLibrary 동시 조회 → 빈틈은 YES24로 보충 → 병합
    (알라딘·네이버·카카오 책 API는 2026년 종료되어 조회에서 제외)
    ===================================================================== */
 'use strict';
-var APP_VERSION='8.9.1';
+var APP_VERSION='9.0';
 var C=Core;
 
 /* ---------- 상태 ---------- */
@@ -6156,7 +6203,7 @@ async function langInstall(c){
   try{ var p=await packFetch(c); LG.busy=''; if(!packSave(p)&&!packInside(c)){ LG.msg=T('저장 공간이 부족합니다'); renderLang(); return; } langUse(c); }
   catch(e){ LG.busy=''; LG.msg=T('언어팩을 받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.'); renderLang(); } }
 function langFile(f){ var rd=new FileReader(); rd.onload=function(){ var p=null; try{ p=readPack(JSON.parse(rd.result)); }catch(e){}
-    if(!p){ LG.msg=T('북고리 언어팩 파일이 아닙니다'); renderLang(); return; } if(!packSave(p)){ LG.msg=T('저장 공간이 부족합니다'); renderLang(); return; } try{ localStorage.setItem('seojaen:langOwn:'+p.lang,'1'); }catch(e){} langUse(p.lang); }; rd.readAsText(f); }
+    if(!p){ LG.msg=T('책너미 언어팩 파일이 아닙니다'); renderLang(); return; } if(!packSave(p)){ LG.msg=T('저장 공간이 부족합니다'); renderLang(); return; } try{ localStorage.setItem('seojaen:langOwn:'+p.lang,'1'); }catch(e){} langUse(p.lang); }; rd.readAsText(f); }
 /** 앱이 새 버전이 되면 설치해 둔 언어팩도 조용히 새로 받음 (직접 넣은 파일은 그대로) */
 async function langRefresh(){ var c=LANG.code; if(KO||packInside(c)||!LANG.pack||LANG.pack.version===APP_VERSION) return; var own=false; try{ own=!!localStorage.getItem('seojaen:langOwn:'+c); }catch(e){} if(own) return;
   try{ var p=await packFetch(c); if(p.version===LANG.pack.version||!packSave(p)) return; toast(T('언어팩을 새로 받았습니다. 앱을 다시 열면 적용됩니다.')); }catch(e){} }
@@ -6230,7 +6277,7 @@ function openSettings(row){
   document.querySelectorAll('input.secret').forEach(function(i){ i.type='password'; }); document.querySelectorAll('.eye').forEach(function(b){ b.textContent=T('보기'); });
   if(window.Cloud) Cloud.refreshUI();
   if(!VAULT.ok) $('secNote').innerHTML=T('⚠ 이 브라우저는 암호화 저장(Web Crypto)을 지원하지 않아 키가 일반 저장됩니다. https 주소나 APK로 쓰면 암호화됩니다.');
-  keyStatus(); $('verLine').textContent=T('북고리 v{0}{1} · 바코드: {2}{3}zxing',[APP_VERSION,isNative()?' '+T('· 앱(APK)'):' '+T('· 웹'),getNativeScanner()?T('구글 스캐너 +')+' ':'',getDetector()?'BarcodeDetector + ':'']);
+  keyStatus(); $('verLine').textContent=T('책너미 v{0}{1} · 바코드: {2}{3}zxing',[APP_VERSION,isNative()?' '+T('· 앱(APK)'):' '+T('· 웹'),getNativeScanner()?T('구글 스캐너 +')+' ':'',getDetector()?'BarcodeDetector + ':'']);
   rowVals(); showOv('setSheet'); storeUI(); setRow(typeof row==='string'?row:'');
 }
 function keyStatus(){
@@ -6267,18 +6314,18 @@ async function download(name,text,type){
   var blob=new Blob([text],{type:type}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },2000); return true;
 }
-/** APK: 폰의 Documents/북고리 폴더에 쓰고 크기까지 확인한 뒤에만 저장했다고 알림. 이어서 드라이브 등으로 보낼 수 있음 */
+/** APK: 폰의 Documents/책너미 폴더에 쓰고 크기까지 확인한 뒤에만 저장했다고 알림. 이어서 드라이브 등으로 보낼 수 있음 */
 async function saveNative(name,text){
   var P=(window.Capacitor&&window.Capacitor.Plugins)||{}, F=P.Filesystem, S=P.Share, d=new Date(), p2=function(n){ return ('0'+n).slice(-2); }, saved=false;
   var nm=name.replace(/(\.\w+)$/,'_'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())+'$1'), size=new Blob([text]).size;
   async function put(dir,path){ var w=await F.writeFile({path:path,data:text,directory:dir,encoding:'utf8',recursive:true}), st=await F.stat({path:path,directory:dir}); if(+st.size!==size) throw new Error('size '+st.size+'/'+size); return w.uri; }
-  try{ await put('DOCUMENTS',T('북고리')+'/'+nm); saved=true; }catch(e){ try{ console.warn('save',e&&e.message); }catch(x){} }
-  var can=!!(F&&S), go=await dialog('<h3>'+(saved?T('✔ 파일을 저장했습니다'):T('⚠ 폰에 저장하지 못했습니다'))+'</h3><p style="line-height:1.6;overflow-wrap:anywhere">'+(saved?T('폰의 <b>Documents › {0}</b> 폴더에 있습니다.',[T('북고리')])+'<br><b>'+esc(nm)+'</b>':can?T('아래 단추로 구글 드라이브 같은 곳에 보내야 파일이 남습니다.'):T('파일이 저장되지 않았습니다. 이 앱을 지우지 마세요.'))+'</p><div class="acts"><button data-a="c">'+T('닫기')+'</button>'+(can?'<button data-a="o">'+T('📤 드라이브 등으로 보내기')+'</button>':'')+'</div>',
+  try{ await put('DOCUMENTS',T('책너미')+'/'+nm); saved=true; }catch(e){ try{ console.warn('save',e&&e.message); }catch(x){} }
+  var can=!!(F&&S), go=await dialog('<h3>'+(saved?T('✔ 파일을 저장했습니다'):T('⚠ 폰에 저장하지 못했습니다'))+'</h3><p style="line-height:1.6;overflow-wrap:anywhere">'+(saved?T('폰의 <b>Documents › {0}</b> 폴더에 있습니다.',[T('책너미')])+'<br><b>'+esc(nm)+'</b>':can?T('아래 단추로 구글 드라이브 같은 곳에 보내야 파일이 남습니다.'):T('파일이 저장되지 않았습니다. 이 앱을 지우지 마세요.'))+'</p><div class="acts"><button data-a="c">'+T('닫기')+'</button>'+(can?'<button data-a="o">'+T('📤 드라이브 등으로 보내기')+'</button>':'')+'</div>',
     function(box,fin){ box.querySelector('[data-a=c]').onclick=function(){ fin(false); }; if(can) box.querySelector('[data-a=o]').onclick=function(){ fin(true); }; });
   if(go) try{ var uri=await put('CACHE',nm), r=await S.share({title:nm,files:[uri],dialogTitle:T('📤 드라이브 등으로 보내기')}); if(!saved) toast(T('보낸 곳에 파일이 있는지 꼭 확인하세요')); return saved||!!r; }catch(e){}
   if(!saved) toast(T('파일이 저장되지 않았습니다. 이 앱을 지우지 마세요.')); return saved; }
-async function exportJSON(){ var ok=await download(T('북고리_백업_{0}{1}.json',[curUser().name?curUser().name.replace(/[\\/:*?"<>|\s]+/g,'_')+'_':'',todayStr()]),JSON.stringify({version:3,books:BOOKS,lists:LISTS},null,2),'application/json'); if(ok&&!isNative()) toast(T('백업 파일을 내보냈습니다')); }
-async function exportCSV(){ var ok=await download(T('북고리_도서목록_{0}.csv',[todayStr()]),C.toCSV(C.sortBooks(BOOKS.slice(),ST.sort,ST.dir,sortOrder()),KO?null:csvTr),'text/csv;charset=utf-8'); if(ok&&!isNative()) toast(T('엑셀(CSV) 파일로 전체 {0}권을 내보냈습니다',[BOOKS.length])); }
+async function exportJSON(){ var ok=await download(T('책너미_백업_{0}{1}.json',[curUser().name?curUser().name.replace(/[\\/:*?"<>|\s]+/g,'_')+'_':'',todayStr()]),JSON.stringify({version:3,books:BOOKS,lists:LISTS},null,2),'application/json'); if(ok&&!isNative()) toast(T('백업 파일을 내보냈습니다')); }
+async function exportCSV(){ var ok=await download(T('책너미_도서목록_{0}.csv',[todayStr()]),C.toCSV(C.sortBooks(BOOKS.slice(),ST.sort,ST.dir,sortOrder()),KO?null:csvTr),'text/csv;charset=utf-8'); if(ok&&!isNative()) toast(T('엑셀(CSV) 파일로 전체 {0}권을 내보냈습니다',[BOOKS.length])); }
 /** 다른 언어로 내보낼 때: 머리글과 읽기 상태는 그 언어로, 분류는 저장된 이름 그대로(다시 올려도 같은 분류) */
 function csvTr(v,f){ return f==='shelf'||f==='category'?v:NL(v); }
 function pickFile(accept,cb){ var i=document.createElement('input'); i.type='file'; i.accept=accept; i.onchange=function(){ if(i.files[0]) cb(i.files[0]); }; i.click(); }
@@ -6484,8 +6531,8 @@ init();
 </script>
 <script>
 /* =========================================================================
-   북고리 클라우드 동기화. 저장하는 곳은 둘 중 하나이고, 맞추는 순서(sync)는 같음
-   - 북고리 계정(sb): 모두가 쓰는 Supabase 서버. 중고거래와 같은 로그인. 서버 함수 lib_* 만 부름 (server/003_library.sql)
+   책너미 클라우드 동기화. 저장하는 곳은 둘 중 하나이고, 맞추는 순서(sync)는 같음
+   - 책너미 계정(sb): 모두가 쓰는 Supabase 서버. 중고거래와 같은 로그인. 서버 함수 lib_* 만 부름 (server/003_library.sql)
    - Firebase(fb): 설치한 사람이 직접 만든 서버. 이메일 로그인 + Firestore, REST 방식
    - 모바일 웹·PC·APK 어디서나 같은 계정으로 로그인하면 같은 서재가 보임
    - 사용자 목록·책(표지 포함)·서재/카테고리 목록을 모두 클라우드와 맞춤
@@ -6639,7 +6686,7 @@ init();
     books:async function(since){ var wm=since, R=(await pullBooks(since)).map(function(d){ var f=d.fields||{}; if(f.s&&f.s.timestampValue) wm=f.s.timestampValue; return {pid:gs(f,'p'),doc:tail(d.name),u:gi(f,'u'),del:gb(f,'del'),d:gs(f,'d')}; }); return {recs:R,wm:wm}; },
     commit:function(W){ return commit(W.map(fbWrite)); }
   };
-  /* ---------- 북고리 계정 (Supabase) ---------- */
+  /* ---------- 책너미 계정 (Supabase) ---------- */
   function sbErr(e){ var m=String(e&&e.message||e); if(/^mk:login/.test(m)){ var x=new Error('로그인 필요 — ☁ 버튼을 누르세요'); x.need=true; return x; }
     return new Error(/^mk:full/.test(m)?'서버의 내 공간이 가득 찼습니다. 책은 이 기기에 그대로 있습니다.':/Failed to fetch|NetworkError|Load failed/i.test(m)?'인터넷에 연결되지 않았습니다':/PGRST202|Could not find the function/.test(m+(e&&e.code||''))?'서버가 아직 준비되지 않았습니다. 잠시 뒤에 다시 해 보세요.':m); }
   function lib(f,a){ return SB.rpc('lib_'+f,a).catch(function(e){ throw sbErr(e); }); }
@@ -6772,7 +6819,7 @@ init();
     S.timer=setTimeout(function(){ sync(false); },ms==null?2000:ms);
   }
 
-  /* ---------- 저장할 곳을 북고리 계정으로 바꾸기 ----------
+  /* ---------- 저장할 곳을 책너미 계정으로 바꾸기 ----------
      쓰던 곳(Firebase, 드라이브, 내 서버)에서 마지막으로 받은 뒤 옮김. 쓰던 곳의 책은 지우지 않음. 실패하면 쓰던 곳을 그대로 씀 */
   function count(){ return Promise.all(USERS.list.map(function(u){ return getProfileData(u.id); })).then(function(a){ return a.reduce(function(n,d){ return n+d.books.filter(function(b){ return !b.seed; }).length; },0); }); }
   async function settle(){ clearTimeout(S.timer); if(S.busyP) await S.busyP; clearTimeout(S.timer); }
@@ -6857,7 +6904,7 @@ init();
 <script>
 window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https://suskcchzqevcajkuhhrg.supabase.co", "key": "sb_publishable_2oqeJW3i8loVKARP68tgbQ_7-7FvGRp", "privacy": true};
 /* =====================================================================
-   북고리 중고거래 (한국어 화면에서만 나옴)
+   책너미 중고거래 (한국어 화면에서만 나옴)
    - 서버: Supabase. 앱은 mk_* 함수만 부르고, 권한·금액·횟수 검사는 모두 서버(server/*.sql)가 함
    - 같은 시에 살거나 현재 위치가 10km 안이면 직접 거래(개인 간 거래라 플랫폼이 수수료를 정하지 않음), 그 밖은 결제 거래(안전결제 준비 중)
    - 현재 위치는 따로 동의한 회원만, 약 1km로 뭉갠 값만 서버에 보냄. 서버에 운영자 정보(geo_op)가 없으면 단추도 나오지 않음
@@ -7059,8 +7106,8 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     toast(ok?'시작할 준비가 됐습니다. 책은 내 계정에 저장됩니다.':'로그인했습니다. 지금은 책을 이 기기에 저장합니다. ⚙ 설정에서 다시 연결할 수 있습니다.',5000);
     await boot(); return true; }
   function canAll(){ return !!(M.auth&&M.auth.google&&gState()==='yes'); }
-  /** 설정의 「북고리 계정」: 로그인돼 있으면 바로 저장을 옮기고, 아니면 로그인부터 */
-  async function useAccount(out){ out(''); if(!SETTINGS.mkRefresh){ if(M.auth==null) await loadAuth(); if(canAll()){ try{ await startOAuth('google',true); if(isNative()) out('열린 브라우저에서 로그인하면 북고리로 돌아옵니다.'); }catch(x){ out(bad(x)); } } else { M.keepTo=true; closeSet(); switchTab('market'); } return false; }
+  /** 설정의 「책너미 계정」: 로그인돼 있으면 바로 저장을 옮기고, 아니면 로그인부터 */
+  async function useAccount(out){ out(''); if(!SETTINGS.mkRefresh){ if(M.auth==null) await loadAuth(); if(canAll()){ try{ await startOAuth('google',true); if(isNative()) out('열린 브라우저에서 로그인하면 책너미로 돌아옵니다.'); }catch(x){ out(bad(x)); } } else { M.keepTo=true; closeSet(); switchTab('market'); } return false; }
     return stConnect('sb',null,out); }
   function closeSet(){ if($('setSheet').classList.contains('show')) $('setClose').click(); }
   /** 로그인을 마친 뒤 책 저장을 이어 줌 */
@@ -7079,7 +7126,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     azure:'<svg viewBox="0 0 21 21" width="19" height="19" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg>'};
   /** which: 'g' 구글만, 'o' 나머지만, 없으면 모두 */
   function gBtns(pre,which){ var L=provs().filter(function(k){ return !which||(which==='g')===(k==='google'); }); return !L.length?'':'<div class="mkprov">'+L.map(function(k){ return '<button type="button" class="mkgbtn '+k+'" id="'+pre+k+'" data-prov="'+k+'">'+LOGO[k]+'<span>'+PROV[k].t+'</span></button>'; }).join('')+'</div>'; }
-  function wireG(box,msg){ box.querySelectorAll('[data-prov]').forEach(function(b){ b.onclick=async function(){ msg.textContent=''; b.disabled=true; setTimeout(function(){ b.disabled=false; },2500); try{ await startOAuth(b.dataset.prov); if(isNative()) msg.textContent='열린 브라우저에서 로그인하면 북고리로 돌아옵니다.'; }catch(x){ b.disabled=false; msg.textContent=bad(x); } }; }); }
+  function wireG(box,msg){ box.querySelectorAll('[data-prov]').forEach(function(b){ b.onclick=async function(){ msg.textContent=''; b.disabled=true; setTimeout(function(){ b.disabled=false; },2500); try{ await startOAuth(b.dataset.prov); if(isNative()) msg.textContent='열린 브라우저에서 로그인하면 책너미로 돌아옵니다.'; }catch(x){ b.disabled=false; msg.textContent=bad(x); } }; }); }
 
   /** 처음 설치한 사람에게 한 번만: 회원 등록도 이어서 할지 물음 (안 해도 책 등록은 바로 됨) */
   async function welcome(){ if(!CFG.url||SETTINGS.mkRefresh||ST.tab==='market') return; await Promise.race([loadAuth(),new Promise(function(r){ setTimeout(r,2500); })]); if(ST.tab==='market'||document.querySelector('.overlay.show')) return; var g=gState()==='yes';
@@ -7093,9 +7140,9 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     var g=gState(), yes=g==='yes', goo=yes&&M.auth.google, web=CFG.web?'<a href="'+esc(CFG.web)+'" target="_blank" rel="noopener">'+esc(CFG.web.replace(/^https?:\/\/|\/$/g,''))+'</a>':'인터넷 주소';
     var mail='<label>이메일<input id="mkMail" type="email" autocomplete="email" autocapitalize="off" value="'+esc(M.mail||SETTINGS.mkEmail||'')+'" /></label>', msg='<div class="cloudmsg" id="mkMsg" role="alert"></div>', go='<button class="btn '+(goo&&!c?'btn-ghost':'btn-primary')+'" id="mkGo">'+(c?'로그인':'인증 메일 받기')+'</button>';
     $('mkBox').innerHTML='<form class="mkcard" id="mkLogin" novalidate>'+(c?
-      '<h3>메일을 확인하세요</h3><p><b>'+esc(M.mail)+'</b>로 메일을 보냈습니다. '+((pk()||{}).v?'<b>이 기기에서</b> 메일을 열고 <b>링크를 누릅니다.</b> 북고리가 열리면 끝입니다.</p><p>메일에 숫자가 있으면 아래에 적어도 됩니다. ':'메일에 적힌 <b>숫자</b>를 아래에 적으세요. ')+'메일이 없으면 스팸함도 확인하세요. 링크를 카카오톡으로 보내면 쓸 수 없게 됩니다.</p><label>메일에 적힌 숫자<input id="mkCode" autocapitalize="off" autocomplete="one-time-code" /></label>'+msg+go+'<button type="button" class="mklink" id="mkBack">'+(yes?'다른 방법으로 로그인':'메일을 다시 받기')+'</button>':
+      '<h3>메일을 확인하세요</h3><p><b>'+esc(M.mail)+'</b>로 메일을 보냈습니다. '+((pk()||{}).v?'<b>이 기기에서</b> 메일을 열고 <b>링크를 누릅니다.</b> 책너미가 열리면 끝입니다.</p><p>메일에 숫자가 있으면 아래에 적어도 됩니다. ':'메일에 적힌 <b>숫자</b>를 아래에 적으세요. ')+'메일이 없으면 스팸함도 확인하세요. 링크를 카카오톡으로 보내면 쓸 수 없게 됩니다.</p><label>메일에 적힌 숫자<input id="mkCode" autocapitalize="off" autocomplete="one-time-code" /></label>'+msg+go+'<button type="button" class="mklink" id="mkBack">'+(yes?'다른 방법으로 로그인':'메일을 다시 받기')+'</button>':
       '<h3>중고거래 시작하기</h3><p>'+(goo?'단추를 누르고 쓰던 구글 계정을 고르면 끝입니다. ':yes?'쓰던 계정이나 이메일로 시작합니다. ':'이메일로 로그인합니다. ')+'비밀번호를 만들지 않습니다. <b>기기마다 처음 한 번만</b> 하면 됩니다.</p>'+
-      (goo?gBtns('mkP_','g'):yes?gBtns('mkP_'):g==='file'?'<div class="mknote">구글 계정으로 쉽게 시작하려면 '+web+'에서 북고리를 여세요. 파일로 연 화면에서는 이메일만 됩니다.</div>':g==='inapp'?'<div class="mknote">구글 계정으로 쉽게 시작하려면 이 화면을 크롬 같은 브라우저로 여세요.</div>':'')+
+      (goo?gBtns('mkP_','g'):yes?gBtns('mkP_'):g==='file'?'<div class="mknote">구글 계정으로 쉽게 시작하려면 '+web+'에서 책너미를 여세요. 파일로 연 화면에서는 이메일만 됩니다.</div>':g==='inapp'?'<div class="mknote">구글 계정으로 쉽게 시작하려면 이 화면을 크롬 같은 브라우저로 여세요.</div>':'')+
       (yes&&PROV[SETTINGS.mkVia]?'<div class="mksub mkvia">지난번에는 '+PROV[SETTINGS.mkVia].n+' 계정으로 로그인했습니다. 다른 계정을 고르면 거래 ID가 새로 만들어질 수 있습니다.</div>':goo&&SETTINGS.mkEmail?'<div class="mksub mkvia">지난번에는 '+esc(SETTINGS.mkEmail)+'로 로그인했습니다. 같은 주소의 구글 계정을 고르면 거래 ID가 이어집니다.</div>':'')+
       (goo?msg+'<details class="mkalt"'+(M.alt?' open':'')+'><summary>다른 방법으로 시작하기</summary>'+gBtns('mkP_','o')+mail+go+'</details>':(yes?'<div class="mkor"><span>또는</span></div>':'')+mail+msg+go)+(yes?privacy():''))+'</form>';
     if($('mkBox').querySelector('.mkalt')) $('mkBox').querySelector('.mkalt').ontoggle=function(){ M.alt=this.open; };
@@ -7140,7 +7187,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
   /* 현재 위치 (동의한 회원만): 기기에서 소수점 둘째 자리(약 1km)로 뭉갠 뒤에만 서버로 보냄 */
   function where(){ return new Promise(function(res,rej){ if(!navigator.geolocation||!window.isSecureContext) return rej(new Error('이 화면에서는 위치를 쓸 수 없습니다. 웹 주소로 열거나 안드로이드 앱에서 해 보세요.'));
     navigator.geolocation.getCurrentPosition(function(p){ res({p_lat:Math.round(p.coords.latitude*100)/100,p_lng:Math.round(p.coords.longitude*100)/100}); },
-      function(e){ rej(new Error(e.code===1?'위치 권한이 꺼져 있습니다. 브라우저나 휴대폰 설정에서 북고리의 위치를 허용한 뒤 다시 누르세요.':'지금 위치를 찾지 못했습니다. 휴대폰의 위치를 켜고 다시 해 보세요.')); },{enableHighAccuracy:false,timeout:20000,maximumAge:600000}); }); }
+      function(e){ rej(new Error(e.code===1?'위치 권한이 꺼져 있습니다. 브라우저나 휴대폰 설정에서 책너미의 위치를 허용한 뒤 다시 누르세요.':'지금 위치를 찾지 못했습니다. 휴대폰의 위치를 켜고 다시 해 보세요.')); },{enableHighAccuracy:false,timeout:20000,maximumAge:600000}); }); }
   async function geoSend(agree){ var a=await where(); if(agree) a.p_agree=true; var j=await rpc('geo',a); M.me=j.member; M.cfg=j.config; }
   function geoDone(t){ toast(t); if(ST.tab==='market'&&M.view==='find'&&!M.prof){ render(); search().catch(err); } }
   async function geoRun(agree){ if(M.busy) return; M.busy=true; toast('현재 위치를 확인하는 중입니다'); try{ await geoSend(agree); M.busy=false; geoDone(km()+' 이내의 회원도 가까운 회원으로 보여 줍니다'); }catch(e){ M.busy=false; err(e); } }
@@ -7349,13 +7396,13 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     var A=isNative()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App, back=function(u){ return u&&u.indexOf(APPURL)===0?finishOAuth(u).catch(err):Promise.resolve(false); };
     if(A&&A.addListener) A.addListener('appUrlOpen',function(e){ back(e&&e.url); });
     (A&&A.getLaunchUrl?A.getLaunchUrl().then(function(r){ return back(r&&r.url); }).catch(function(){ return false; }):isNative()?Promise.resolve(false):finishOAuth(location.href).catch(err)).then(function(d){ var p=pk(); if(!d&&!SETTINGS.mkRefresh&&p&&p.k==='mail'&&Date.now()-p.t<MAILT){ M.step='code'; M.mail=SETTINGS.mkEmail; if(ST.tab==='market') render(); } /* 메일을 보고 오는 사이 화면이 새로 열려도 다시 보내지 않게 */ if(!d) boot(); });
-    setInterval(tickMe,60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) tickMe(); }); },show:function(){ if(!M.auth) M.authX=false; render(); if(M.cfg){ load(); geoAuto(); } else boot(); },changed:changed,redraw:redrawLib,userChanged:function(){ M.lost=[]; M.sh={find:null,mine:null}; M.ts=0; if(ST.tab==='market'){ render(); load(); } },returning:function(){ return !!M.ret; },ready:function(){ return loadAuth().catch(function(){}); },first:first,useAccount:useAccount,wipe:wipe,login:function(){ closeSet(); switchTab('market'); },startAll:async function(m){ m.textContent=''; try{ await startOAuth('google',true); if(isNative()) m.textContent='열린 브라우저에서 로그인하면 북고리로 돌아옵니다.'; }catch(x){ m.textContent=bad(x); } },_m:M,_tick:tickMe,_refresh:refresh};
+    setInterval(tickMe,60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) tickMe(); }); },show:function(){ if(!M.auth) M.authX=false; render(); if(M.cfg){ load(); geoAuto(); } else boot(); },changed:changed,redraw:redrawLib,userChanged:function(){ M.lost=[]; M.sh={find:null,mine:null}; M.ts=0; if(ST.tab==='market'){ render(); load(); } },returning:function(){ return !!M.ret; },ready:function(){ return loadAuth().catch(function(){}); },first:first,useAccount:useAccount,wipe:wipe,login:function(){ closeSet(); switchTab('market'); },startAll:async function(m){ m.textContent=''; try{ await startOAuth('google',true); if(isNative()) m.textContent='열린 브라우저에서 로그인하면 책너미로 돌아옵니다.'; }catch(x){ m.textContent=bad(x); } },_m:M,_tick:tickMe,_refresh:refresh};
 })();
 
 </script>
 <script>
 /* =====================================================================
-   북고리 광고란 — 모든 화면 맨 아래에서 오른쪽 → 왼쪽으로 천천히 흐름
+   책너미 광고란 — 모든 화면 맨 아래에서 오른쪽 → 왼쪽으로 천천히 흐름
    - 광고는 서버(server/004_ads.sql)에 있고 누구나 봄. 누르면 전화하기·사이트 열기
    - 추가·편집·삭제는 환경설정 맨 아래 「광고 관리」에서 관리자 코드로. 코드 확인은 서버가 하며, 앱에는 코드를 적지 않음
    - 보일 광고가 없으면 광고란도 없음(관리자로 들어온 적이 있는 기기에는 안내가 나옴)

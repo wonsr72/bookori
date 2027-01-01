@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 휴대폰 언어가 한국어일 때의 앱 이름. 다른 언어는 capacitor.config.json의 appName(Bookori) -->
+<!-- 휴대폰 언어가 한국어일 때의 앱 이름. 다른 언어는 capacitor.config.json의 appName(Bookneomi) -->
 <resources>
-    <string name="app_name">북고리</string>
-    <string name="title_activity_main">북고리</string>
+    <string name="app_name">책너미</string>
+    <string name="title_activity_main">책너미</string>
 </resources>

@@ -1,6 +1,6 @@
 {
-  "name": "북고리 책관리",
-  "short_name": "북고리",
+  "name": "책너미 책관리",
+  "short_name": "책너미",
   "description": "바코드 스캔으로 책을 등록·관리하는 도서관리 앱",
   "lang": "ko",
   "start_url": "./index.html",
