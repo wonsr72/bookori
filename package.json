@@ -1,6 +1,6 @@
 {
   "name": "seojaen-books",
-  "version": "8.9.0",
+  "version": "8.9.1",
   "private": true,
   "description": "북고리 책관리 - 모바일 도서관리 앱",
   "scripts": {
