@@ -632,11 +632,13 @@ html.pbson{--safe-bottom:0px;--ad-h:calc(var(--ad-r) + env(safe-area-inset-botto
 html.pbson #pbBar{display:flex}
 #pbBar>i{flex:none;display:flex;align-items:center;padding:0 10px;font-style:normal;font-size:12px;font-weight:700;color:#e2cfa6;border-right:1px solid rgba(185,138,59,.5)}
 .pbv{flex:1;min-width:0;overflow:hidden}.pbt{display:flex;height:100%;width:max-content;min-width:100%;will-change:transform}
-.pbg{flex:none;display:flex;justify-content:space-around;min-width:calc(100vw - 46px);padding-right:60px;gap:60px}
-.pbg button{flex:none;border:0;background:none;color:inherit;font:inherit;font-size:16px;font-weight:600;white-space:nowrap;padding:0 8px;cursor:pointer}
+.pbg{flex:none;display:flex;align-items:stretch;justify-content:space-around;min-width:calc(100vw - 46px);padding-right:28px;gap:28px}
+.pbs{flex:none;align-self:center;width:2px;height:26px;background:#e0ab4c;pointer-events:none}
+.pbg button{flex:none;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:600;white-space:nowrap;padding:0 8px;cursor:pointer}
 .pbg button:focus-visible{outline:3px solid #ffd98a;outline-offset:-3px}
 .overlay>.sheet{max-height:min(92vh,100%)}.overlay>.setsheet{max-height:min(96vh,100%)}.overlay>.dialog{max-height:min(86vh,100%)}
-@media(prefers-reduced-motion:reduce){.pbv{overflow-x:auto}}
+@media(max-height:480px){.pbg button{font-size:18px}.pbs{height:22px}}
+@media(prefers-reduced-motion:reduce){.pbv{overflow-x:auto}.pbs:last-child{display:none}}
 #pbOv{z-index:93}.pbsheet{display:flex;flex-direction:column;gap:10px;padding-top:18px}.pbsheet small{color:var(--muted);font-size:12.5px}.pbsheet p{margin:0 0 6px;font-size:19px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
 .pbsheet .btn{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;text-decoration:none;border-radius:13px}.pbsheet .btn span{font-size:14px;font-weight:500;overflow-wrap:anywhere}.pbsheet #pbX,#pbOut{background:var(--n-f3eef0);color:var(--text)}
 #pbPage{z-index:76}.pbw{max-width:640px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}.pbw h3{margin:6px 0 0;font-size:18px}.pbw .btn{flex:none;width:100%;border-radius:13px}
@@ -3967,7 +3969,7 @@ function yomiSync(){ var t=$('f_title').value, e=$('f_yomi'), han=HANJA.script(t
    (알라딘·네이버·카카오 책 API는 2026년 종료되어 조회에서 제외)
    ===================================================================== */
 'use strict';
-var APP_VERSION='8.8';
+var APP_VERSION='8.9';
 var C=Core;
 
 /* ---------- 상태 ---------- */
@@ -7340,7 +7342,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
   document.body.appendChild(bar); /* #frame 아래 칸. 앱 화면과 겹치지 않음 */ var tr=bar.querySelector('.pbt'), view=bar.querySelector('.pbv');
   function row(copy){ var g=document.createElement('div'); g.className='pbg'; if(copy){ g.setAttribute('aria-hidden','true'); }
     (A.list.length?A.list:[{body:'등록된 광고가 없습니다. 눌러서 광고를 추가하세요',none:1}]).forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.body; if(copy) b.tabIndex=-1;
-      b.onclick=function(){ if(x.none) openAdmin(); else openAd(x); }; g.appendChild(b); }); return g; }
+      b.onclick=function(){ if(x.none) openAdmin(); else openAd(x); }; g.appendChild(b); var s=document.createElement('span'); s.className='pbs'; s.setAttribute('aria-hidden','true'); g.appendChild(s); }); return g; } // 광고마다 뒤에 금색 세로줄: 한 개뿐이어도 되풀이되는 사이가 구분됨
   function draw(){
     var on=!A.kb&&(A.list.length>0||LANG.code==='ko'&&ls(ADM)==='1'), was=document.documentElement.classList.contains('pbson');
     document.documentElement.classList.toggle('pbson',on); bar.firstChild.textContent=T('광고'); bar.setAttribute('aria-label',T('광고'));
