@@ -328,6 +328,9 @@ body.treemode .rcopen{margin:0 12px 8px;width:calc(100% - 24px);min-height:38px;
 .keyhint a{color:var(--primary-dark);font-weight:700;cursor:pointer;text-decoration:underline}
 #camWrap{display:none;padding:0 12px 8px}
 #camWrap.show{display:block}
+.shoothead{display:none;align-items:center;flex-wrap:wrap;gap:6px;padding:4px 0 10px}.shoothead>div{flex:1 1 100%;min-width:0}.shoothead b{display:block;font-size:16px;overflow-wrap:anywhere}.shoothead span{font-size:13.5px;color:var(--muted)}.shoothead .pill{min-height:44px}
+#bookPage.shooting .shoothead{display:flex}#bookPage.shooting #editor,#bookPage.shooting #edFoot,#bookPage.shooting #regZone>:not(#camWrap){display:none!important}#bookPage.shooting #camWrap{padding-top:10px}#bookPage.shooting #cameraBox{max-height:max(260px,calc(100vh - 190px))}
+.covneed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 14px;background:var(--warnbg);border:1px solid var(--warnln);color:var(--warntx);border-radius:10px;padding:8px 10px;font-size:13.5px}.covneed.hide{display:none}.covneed span{flex:1 1 130px}.covneed .pill{min-height:42px}
 #cameraBox{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
 #cameraBox video{width:100%;height:100%;object-fit:cover;display:block}
 .roi{position:absolute;left:8%;right:8%;top:30%;height:40%;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
@@ -411,6 +414,8 @@ body .page:not(.view) #f_pubDate{padding-right:26px}
 .tocbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tocbtns .pill{min-height:44px}.tocnone{font-size:14px;color:var(--n-5d5558);margin:4px 0 12px}
 .tocview .tl{display:flex;align-items:baseline;gap:10px;font-size:15px;line-height:1.5;padding:5px 0}.tocview .tl span{flex:1;min-width:0;overflow-wrap:anywhere}.tocview .tl i{font-style:normal;color:var(--n-5d5558);font-variant-numeric:tabular-nums}.tocview .hd{font-weight:700;margin-top:8px}.tocview .hd:first-child{margin-top:0}.tocview .sub{padding-left:16px;color:var(--n-4a4346)}
 .toctop{display:flex;align-items:center;gap:8px;padding:4px 14px 8px;flex-wrap:wrap}.toctop .pill{min-height:44px}.tocpics{display:flex;gap:8px;overflow-x:auto;max-width:100%}.tocpics:empty{display:none}.tocpic{flex:none;width:58px;height:72px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#7A5600;padding:2px;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px}.tocpic canvas{max-width:100%;max-height:100%}
+.toclang{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toclang:disabled{opacity:.45}.lgfix{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.lgfix .chip{cursor:default}.lgfix small{color:var(--muted);font-size:12.5px}.lgadd{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.lgadd .chip{min-height:40px;color:var(--text)}.lgadd .chip.on{color:var(--onp)}#dlgBox .lgadd{max-height:42vh;overflow:auto}
+.rcfoot #tocStop{background:var(--text);color:var(--surface)}
 .tocmsg{padding:0 16px 10px;font-size:14px;line-height:1.5;border-bottom:1px solid var(--border)}
 .tocrows{flex:1;overflow-y:auto;padding:8px 14px;width:100%;max-width:900px;margin:0 auto}
 .tocrow{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:6px 8px;margin-bottom:8px}.tocrow.sub{margin-left:18px}.tocrow.low{border-color:var(--warnln);background:var(--warnbg)}
@@ -747,13 +752,13 @@ html.pbson #pbBar{display:flex}
       <div class="steps"><span class="step on" data-s="1">① 입력</span><span class="step" data-s="2">② 확인</span><span class="step" data-s="3">③ 분류</span><span class="step" data-s="4">④ 저장</span></div>
       <div class="addinto hide" id="addInto"></div>
       <div class="inrow">
-        <button class="scanbtn" id="btnCover">📷 표지</button>
+        <button class="scanbtn" id="btnScan">▥ 바코드</button>
         <input class="qin" id="q" placeholder="ISBN 또는 제목·저자" autocomplete="off" enterkeyhint="search" />
         <button class="gobtn" id="btnGo">검색</button>
       </div>
       <div class="subrow">
-        <button class="pill" id="btnScan">▥ 바코드</button>
         <button class="pill" id="btnNum">🔢 ISBN 숫자 읽기</button>
+        <button class="pill" id="btnCover">📷 표지</button>
         <button class="pill" id="btnPhoto">🖼 사진에서 찾기</button>
         <input type="file" id="numFile" accept="image/*" capture="environment" style="display:none" />
         <input type="file" id="photoFile" accept="image/*" style="display:none" />
@@ -761,6 +766,7 @@ html.pbson #pbBar{display:flex}
       </div>
       <div class="keyhint hide" id="keyHint">지금은 <b>키 없이 쓰는 무료 API</b>(Google Books·Open Library)로 찾습니다. 한국 책을 찾으려면 <a id="keyHintGo">무료 키 넣기 (YES24 바로 발급)</a></div>
       <div id="camWrap">
+        <div class="shoothead"><div><b id="shootTitle"></b><span>표지 그림이 없습니다. 앞표지를 찍어 주세요.</span></div><button type="button" class="pill" id="shootPick">🖼 사진 고르기</button><button type="button" class="pill" id="shootSkip">건너뛰기</button></div>
         <div id="cameraBox">
           <video id="video" playsinline muted autoplay></video>
           <div class="roi" id="roi"></div><div class="laser"></div>
@@ -784,6 +790,7 @@ html.pbson #pbBar{display:flex}
         <input type="file" id="coverFile" accept="image/*" capture="environment" style="display:none" /><input type="file" id="coverPick" accept="image/*" style="display:none" />
         <div class="board"></div>
       </div>
+      <div class="covneed hide" id="covNeed"><span>표지 그림이 없습니다.</span><button type="button" class="pill on" id="cnShot">📷 표지 찍기</button><button type="button" class="pill" id="cnPick">🖼 사진 고르기</button></div>
       <div class="tocq" id="tocQ"><button type="button" class="pill has hide" id="tocHas"></button><button type="button" class="pill on" id="tocQuick">📷 목차 찍기</button><button type="button" class="pill" id="impQuick">📄 판권면 찍기</button></div>
       <div class="rating" id="rating"></div>
       <div class="srcline" id="srcLine"></div>
@@ -864,10 +871,10 @@ html.pbson #pbBar{display:flex}
 </div>
 <div class="overlay cs" id="tocOv">
   <div class="cshead"><b id="tocTitle">목차 찍기</b><button id="tocX" title="닫기">✕</button></div>
-  <div class="toctop"><div class="tocpics" id="tocPics"></div><button type="button" class="pill" id="tocMore">📷 한 장 더</button><button type="button" class="pill" id="tocMoreP">🖼 사진 고르기</button></div>
+  <div class="toctop"><div class="tocpics" id="tocPics"></div><button type="button" class="pill" id="tocMore">📷 한 장 더</button><button type="button" class="pill" id="tocMoreP">🖼 사진 고르기</button><button type="button" class="pill toclang" id="tocLang" title="글자 읽을 언어"></button></div>
   <div class="tocmsg" id="tocMsg" role="status"></div>
   <div class="tocrows" id="tocRows"></div>
-  <div class="rcfoot"><button class="btn" id="tocOk">✓ 이 목차 넣기</button></div>
+  <div class="rcfoot"><button class="btn hide" id="tocStop">■ 멈추고 기본 화면으로</button><button class="btn" id="tocOk">✓ 이 목차 넣기</button></div>
   <input type="file" id="tocShotF" accept="image/*" capture="environment" style="display:none" /><input type="file" id="tocPickF" accept="image/*" multiple style="display:none" />
 </div>
 <div class="overlay crop" id="cropOv">
@@ -951,7 +958,7 @@ html.pbson #pbBar{display:flex}
     <div class="diag" id="testDiag" style="padding:8px 0 0"></div><div id="testOut" style="font-size:13px;margin-top:4px"></div></div>
 
     </div></div>
-    <div class="srow-w" data-row="scan"><button type="button" class="srow-h" aria-expanded="false" aria-controls="row_scan"><span class="n">바코드 스캔</span><span class="v" id="rv_scan"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="srow-w" data-row="scan"><button type="button" class="srow-h" aria-expanded="false" aria-controls="row_scan"><span class="n">바코드 · 글자 읽기</span><span class="v" id="rv_scan"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="srow-b" id="row_scan">
   <div class="set-item">
     <b>스캔 방식</b>
@@ -959,6 +966,12 @@ html.pbson #pbBar{display:flex}
     <b style="margin-top:10px">확정 기준 (내장 카메라)</b>
     <select id="s_need"><option value="1">1회 인식 즉시 (빠름)</option><option value="2">같은 번호 2회 일치 (권장)</option><option value="3">3회 일치 (가장 정확)</option></select>
     <label class="sw" style="margin-top:10px"><input type="checkbox" id="s_beep" /> 인식 시 소리·진동</label>
+  </div>
+  <div class="set-item">
+    <b>글자 읽을 언어</b>
+    <div class="hint">표지·목차·판권면을 찍으면 이 기기의 기본 언어와 영어로 먼저 읽습니다. 다른 언어가 섞인 책이 있으면 아래에서 고르세요. 못 읽은 줄만 고른 언어로 한 번 더 읽습니다.</div>
+    <div class="lgpick" id="ocrPick"></div>
+    <div class="hint">한자는 앱에 들어 있고, 다른 언어는 처음 쓸 때 한 번 내려받습니다(인터넷 필요). 많이 고를수록 느려집니다.</div>
   </div>
 
     </div></div>
@@ -2548,7 +2561,11 @@ var TOCSCAN=(function(){
       for(x=Math.max(x0,c-win);x<=Math.min(x1,c+win);x++) for(y=y0;y<=y1;y++){ var p=y*w+x; if(ink[p]&&lab[p]===id){ if(y<a)a=y; if(y>b)b=y; k++; } }
       if(k){ cx.push(c); top.push(a); bot.push(b); } if(last) break; }
     for(y=y0;y<=y1;y++) for(x=x0;x<=x1;x++){ p=y*w+x; if(ink[p]&&lab[p]===id) n++; }
-    if(!cx.length) return null; var hh=bot.map(function(v,i){ return v-top[i]+1; }); return finish({x0:x0,x1:x1,cx:cx,top:top,bot:bot,ink:n,h:Math.max(4,pct(hh,0.6))});
+    if(!cx.length) return null; var hh=bot.map(function(v,i){ return v-top[i]+1; });
+    // 쪽수까지 이어지는 점선은 글자가 아님: 글줄의 휘어짐을 셈할 때 빼고, 끝에 달린 것은 잘라 냄
+    var f=hh.map(function(v){ return v<H0*0.34; }), e=hh.length; if(x1-x0>H0*2&&f.some(Boolean)){ if(f.every(Boolean)) return null;
+      while(f[e-1]) e--; if(x1-cx[e-1]>H0*2.5) x1=Math.min(x1,Math.round(cx[e-1]+win*0.5)); var ok=function(v,i){ return !f[i]; }; cx=cx.filter(ok); top=top.filter(ok); bot=bot.filter(ok); hh=hh.filter(ok); }
+    return finish({x0:x0,x1:x1,cx:cx,top:top,bot:bot,ink:n,h:Math.max(4,pct(hh,0.6))});
   }
   function polyfit(xs,ys,deg){ // 작은 잔차만 다시 맞추는 최소제곱
     var x0=xs[0],sp=Math.max(1,xs[xs.length-1]-x0),u=xs.map(function(x){ return (x-x0)/sp; }),wt=xs.map(function(){ return 1; }),co=[0,0,0];
@@ -2649,9 +2666,20 @@ var TOCSCAN=(function(){
     var use=[],run=0,lim=Math.round(T*1.3),q; for(x=0;x<W;x++){ u=l.x0-h*0.6+x/k; c=l.y(u); var any=false; if(G!==a.gray){ for(y=0;y<H&&!any;y++) any=o[y*W+x]<215; } else if(u>=0&&u<w) for(v=Math.max(0,Math.round(c-h*0.6));v<=Math.min(a.h-1,c+h*0.6)&&!any;v++) any=!!a.ink[v*w+(u|0)]; run=any?0:run+1; if(run<=lim) use.push(x); }
     if(!wide&&use.length<W&&use.length>T){ q=new Uint8Array(use.length*H); for(y=0;y<H;y++) for(x=0;x<use.length;x++) q[y*use.length+x]=o[y*W+use[x]]; return {w:use.length,h:H,gray:q,T:T}; }
     return {w:W,h:H,gray:o,T:T}; }
+  /** 제목과 쪽수 사이의 점선·밑줄을 잘라 냄(엔진이 엉뚱한 글자로 읽고 오래 걸림). 납작한 자국만 길게 이어진 칸이 점선 */
+  function unlead(s){
+    var W=s.w,H=s.h,T=s.T,g=s.gray,m=Math.round(H*0.08),lo=[],hi=[],x,y; for(x=0;x<W;x++){ lo[x]=H; hi[x]=-1; for(y=m;y<H-m;y++) if(g[y*W+x]<165){ if(y<lo[x]) lo[x]=y; hi[x]=y; } }
+    var cut=null, any=false; for(x=0;x<W;){ var a=x,t=H,b=-1,n=0,f=0; while(x<W){ if(hi[x]>=0){ var t2=Math.min(t,lo[x]),b2=Math.max(b,hi[x]); if(b2-t2>T*0.24) break; if(!f) f=x; t=t2; b=b2; n++; } x++; }
+      var e=x; if(n>T*0.5&&e-a>T*2.4&&a>T*0.5){ cut=cut||new Uint8Array(W); any=true; while(hi[a]<0&&a<e) a++; while(e>a&&hi[e-1]<0) e--; if(e-a>T*1.6) for(var z=a;z<e;z++) cut[z]=1; }
+      if(x===a||x<W&&hi[x]-lo[x]>T*0.24) x++; }
+    if(!any) return s; var keep=[],gap=0,wh=Math.round(T*0.9); for(x=0;x<W;x++){ if(cut[x]){ if(gap++<wh) keep.push(-1); } else { gap=0; keep.push(x); } } var w=keep.length,o=new Uint8Array(w*H).fill(255); for(x=0;x<w;x++) if(keep[x]>=0) for(y=0;y<H;y++) o[y*w+x]=g[y*W+keep[x]]; return {w:w,h:H,gray:o,T:T,led:true}; }
+  /** 점선을 잘라 낸 자리에 남은 부스러기 정리: 「발자취 _10」 → 「발자취 … 10」 */
+  function tidyLead(t){ return t.replace(/[\s.,ㆍ·、'’_—\-]*[_ㆍ、—][\s.,ㆍ·、'’_—\-]*(?=\d{1,3}$)/,' … ').replace(/([가-힣A-Za-z)])[.,]+\s+(?=\d{1,3}$)/,'$1 … ').replace(/[\s_ㆍ、'’]+$/,''); }
   function dark(img){ var v=[],d=img.data; for(var i=0;i<d.length;i+=4*97) v.push((d[i]*77+d[i+1]*150+d[i+2]*29)>>8); return med(v)<115; }
   /** 글줄답게 긴 줄의 수 */
   function score(c){ return c.cols.reduce(function(s,x){ return s+x.filter(function(l){ return l.x1-l.x0>l.h*3; }).length; },0); }
+  /** 점선이나 괘선만 따로 떨어져 글줄로 잡힌 것은 버림(글자 높이에 견줘 터무니없이 납작하고 긺) */
+  function real(ls){ var H=med(ls.filter(function(l){ return l.x1-l.x0<l.h*40; }).map(function(l){ return l.h; })); return ls.filter(function(l){ return !(H&&l.h<H*0.4&&l.x1-l.x0>l.h*25)&&l.x1-l.x0<l.h*90; }); }
   /** 사진 하나 → 반듯한 면들. o.q를 주면 그 네모꼴 하나만 씀(손으로 맞춘 모서리) */
   function pages(img,homography,ratioOf,o){
     o=o||{}; var a=analyze(img,o.rows), c=columns(a), inv=false;
@@ -2662,7 +2690,7 @@ var TOCSCAN=(function(){
       var len=function(p,r){ return Math.hypot(p[0]-r[0],p[1]-r[1]); }, Hs=Math.max(len(q[0],q[3]),len(q[1],q[2])), r=ratioOf(q,a.w,a.h), Ws=Hs*r, k=Math.min(2,Math.max(0.6,40/H)), z=Math.min(k,2600/Math.max(Ws,Hs)), W=Ws*z, HH=Hs*z, mm=m*H*z, hm=homography([[mm,mm],[mm+W,mm],[mm+W,mm+HH],[mm,mm+HH]],q); return warpGray(a.gray,a.w,a.h,hm,Math.round(W+mm*2),Math.round(HH+mm*2)); }
     if(o.q) out.push({q:o.q,page:flat(o.q,med(a.lines.map(function(l){ return l.h; }))||a.H,0)});
     else c.cols.forEach(function(col){ var p=pageQuad(col,a.w,a.h); out.push({q:p.q,page:flat(p.q,p.H,1.2)}); });
-    out.forEach(function(p){ var b=analyze(rgba(p.page),o.rows),cc=columns(b); p.a=b; p.lines=[].concat.apply([],cc.cols); if(o.q) p.cut=cc.cut; });
+    out.forEach(function(p){ var b=analyze(rgba(p.page),o.rows),cc=columns(b); p.a=b; p.lines=real([].concat.apply([],cc.cols)); if(o.q) p.cut=cc.cut; });
     return {a:a,inv:inv,pages:out,cut:c.cut,hid:c.cols.some(function(x){ return x.some(function(l){ return l.hid; }); })};
   }
   /** 글줄만 곧게 펴서 흰 면에 다시 놓은 그림(확인용). 글자 아닌 자국은 사라짐 */
@@ -2684,9 +2712,11 @@ var TOCSCAN=(function(){
     var ch=[],old=[]; text.split('').forEach(function(z){ if(/\s/.test(z)) old[ch.length]=1; else ch.push(z); }); var n=ch.length,K=/[가-힣]/,A=/[A-Za-z0-9]/,c=cutChars(ch,s),T=s.T; if(!c) return text.replace(/\s+/g,' ').trim(); var g=c.g;
     if(respace.dbg) respace.dbg(ch,g,old,c);
     function up(z){ var k=z.charCodeAt(0)-0xAC00,v=(k/28|0)%21; return k%28||[8,12,13,17,18].indexOf(v)>=0?0:1; } // ㅏ·ㅣ처럼 세로로 끝나는 글자는 오른쪽이 원래 조금 빔
+    // 글자 사이가 넓은 글꼴이면 기준도 넓힘: 붙은 글자 사이의 보통 너비, 엔진이 띄어 읽은 곳의 너비
+    var ga=[],gs=[]; ch.forEach(function(b,i){ if(i&&K.test(b)&&K.test(ch[i-1])) (old[i]?gs:ga).push(g[i]/T); }); var base=Math.max(ga.length>3?0.12+Math.max(0,med(ga)-0.1)*1.5:0.12,gs.length?Math.min(0.3,med(gs)*0.5):0);
     var sps=ch.map(function(b,i){ if(!i) return true; var a=ch[i-1],k=g[i]/T,sp;
-      if(K.test(a)&&K.test(b)){ var t=0.12+(up(a)?0.05:0); if(/[을를의]/.test(a)) t-=0.02; if(/[을를의]/.test(b)) t+=0.08; sp=k>t||(old[i]&&k>0.08); }
-      else if(/\d/.test(a)&&/\d/.test(b)) sp=false; else if(A.test(a)&&A.test(b)) sp=old[i]||k>0.36; else if(/[.,?!)\]]/.test(b)) sp=false; else sp=old[i]||k>(K.test(a)&&/\d/.test(b)?(/[을를의은는]/.test(a)?0.14:0.19):0.24)||(K.test(b)&&/[,?!]/.test(a)&&k>0.12); return !!sp; });
+      if(K.test(a)&&K.test(b)){ var t=base+(up(a)&&base<0.17?0.05:0); if(/[을를의]/.test(a)) t-=0.02; if(/[을를의]/.test(b)) t+=0.08; sp=k>t||(old[i]&&k>0.08); }
+      else if(/\d/.test(a)&&/\d/.test(b)||a==='제'&&/\d/.test(b)&&(i===1||old[i-1])) sp=false; else if(A.test(a)&&A.test(b)) sp=old[i]||k>0.36; else if(/[.,?!)\]]/.test(b)) sp=false; else sp=old[i]||k>(K.test(a)&&/\d/.test(b)?(/[을를의은는]/.test(a)?0.14:0.19):0.24)||(K.test(b)&&/[,?!]/.test(a)&&k>0.12); return !!sp; });
     // 혼자 떨어진 한 글자는 혼자 쓰는 말(수·것·딴…)이 아니면 빈틈이 더 좁은 쪽에 붙임
     for(var i=0;i<n;i++){ if(!K.test(ch[i])||!sps[i]||(i+1<n&&!sps[i+1])||SOLO.indexOf(ch[i])>=0) continue; var L=i&&K.test(ch[i-1])&&!old[i]?g[i]/T:9,R=i+1<n&&K.test(ch[i+1])&&!old[i+1]?g[i+1]/T:9; if(Math.min(L,R)>0.22) continue; if(L<=R) sps[i]=false; else sps[i+1]=false; }
     return ch.map(function(b,i){ return (i&&sps[i]?' ':'')+b; }).join(''); }
@@ -2697,7 +2727,7 @@ var TOCSCAN=(function(){
     return ts.map(function(t){ var w=t.split(' '); for(var i=0;i+1<w.length;i++){ var a=/[가-힣]{1,3}$/.exec(w[i]),b=/^[가-힣]{2}/.exec(w[i+1]); if(!a||!b||a[0]!==w[i]) continue; if(cnt(a[0]+b[0])>=cnt(' '+a[0]+' '+b[0])){ w.splice(i,2,w[i]+w[i+1]); i--; } } return w.join(' '); }); }
 
   /* ---------- 읽은 글자 → 장·절·쪽수 ---------- */
-  var HEAD=/^(제?\s*\d{1,2}\s*(장|부|편|막|과|강|권|주)(?=\s|[.:·\-—]|$)|제\s*[일이삼사오육칠팔구십]+\s*(장|부|편)|(chapter|part|section|unit|lesson|appendix|special|prologue|epilogue|introduction|preface|act)\b|프롤로그|에필로그|머리말|머리글|서문|서론|결론|들어가(는|며)|나가(는|며)|여는\s?글|닫는\s?글|맺음말|책을\s?(펴내|시작|마치)|부록|감사의|추천사|추천의|작가의\s?말|옮긴이의|참고\s?문헌|찾아보기|[IVXⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+[.\s])/i;
+  var HEAD=/^(제?\s*\d{1,2}\s*(장|부|편|막|과|강|권|주)(?=\s|[.:·\-—]|$)|제\s*[일이삼사오육칠팔구십]+\s*(장|부|편)|(chapter|part|section|unit|lesson|appendix|special|prologue|epilogue|introduction|preface|act)\b|프롤로그|에필로그|머리말|머리글|서문|서론|결론|들어가(는|며)|나가(는|며)|여는\s?글|닫는\s?글|맺음말|책을\s?(펴내|시작|마치)|부록|감사의|추천사|추천의|작가의\s?말|옮긴이의|참고\s?문헌|찾아보기|[IVXⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+[.\s]|第\s*[\d一二三四五六七八九十]+\s*[章部編篇]|(はじめに|おわりに|まえがき|あとがき|序章|終章|глава|часть|введение|заключение|предисловие|chapitre|partie|kapitel|teil|capitolo|parte|capítulo|avant-propos|vorwort|einleitung|introduzione|introducción)(?=\s|[\d.:]|$))/i;
   var LABEL=/^(제?\s*\d{1,2}\s*(장|부|편|막|과|강)|제\s*[일이삼사오육칠팔구십]+\s*(장|부|편)|(chapter|part|section|unit|lesson|appendix|act)[.\s]*[\dIVX]*|special\s*interview|[A-Z][A-Z .]{3,})[.:\s]*$/i;
   function lev(a,b){ var d=[],i,j; for(j=0;j<=b.length;j++) d[j]=j; for(i=1;i<=a.length;i++){ var p=d[0]; d[0]=i; for(j=1;j<=b.length;j++){ var t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
   /** 읽기 엔진이 엉뚱하게 낸 기호의 수 (한글을 영어로 잘못 읽은 줄에 많음) */
@@ -2715,8 +2745,8 @@ var TOCSCAN=(function(){
   /** 줄 하나 → {text,page}. 점선·별표 뒤 숫자는 쪽수로 떼어 냄 */
   function splitPage(t){
     t=String(t||'').replace(/＊/g,'*').replace(/[ㆍ•∙‧]/g,'·').replace(/\s+/g,' ').trim(); var pg='',m;
-    if((m=/^(.*?)(?:\s*[.·…‥\-_~]{3,}|\s*…+|\s*(?:[·.]\s){2,}|\s*[*+×※|/]+|\s*[*+×]\s?[*+×]*)\s*([0-9OoIl]{1,4})\s*[.]?$/.exec(t))&&/[A-Za-z가-힣]/.test(m[1])){ pg=m[2]; t=m[1]; }
-    else if((m=/^(.*[가-힣A-Za-z?!)”"'’].*?)\s+(\d{1,3})$/.exec(t))&&!/(chapter|part|section|unit|lesson|act|제)[.\s]*$/i.test(m[1])){ pg=m[2]; t=m[1]; }
+    if((m=/^(.*?)(?:\s*[.·…‥\-_~]{3,}|\s*…+|\s*(?:[·.]\s){2,}|\s*[*+×※|/]+|\s*[*+×]\s?[*+×]*)\s*([0-9OoIl]{1,4})\s*[.]?$/.exec(t))&&/[A-Za-z\u00c0-\u9fff가-힣]/.test(m[1])){ pg=m[2]; t=m[1]; }
+    else if((m=/^(.*[가-힣A-Za-z\u00c0-\u9fff?!)”"'’].*?)\s+(\d{1,3})$/.exec(t))&&!/(chapter|part|section|unit|lesson|act|제)[.\s]*$/i.test(m[1])){ pg=m[2]; t=m[1]; }
     pg=pg.replace(/[Oo]/g,'0').replace(/[Il]/g,'1').replace(/^0+(?=\d)/,''); if(+pg>1999) pg='';
     t=t.replace(/[\s.·…‥*_~\-、，]+$/,function(x){ return /^\.$/.test(x)?'.':''; }).replace(/^[\s.·…*_~|,'`‘’"“”\-]+/,'').trim(); return {text:t,page:pg}; }
   function fixHead(t){ // CHAPTER를 조금 틀리게 읽은 것, 번호 속 O
@@ -2725,9 +2755,9 @@ var TOCSCAN=(function(){
   function chapNo(t){ var m=/^(?:제?\s*(\d{1,2})\s*(?:장|부|편|막|과|강)|(?:chapter|part|unit|lesson|section)[.\s]*(\d{1,2}))/i.exec(t); return m?+(m[1]||m[2]):null; }
   /** 사진 한 장의 줄들 [{t,c,h,x0,cv}] → 항목 [{lv,text,page,low,cv:[…]}] */
   function build(ls){
-    var a=[]; ls.forEach(function(l){ var s=splitPage(l.t), t=fixHead(s.text), kr=(t.match(/[가-힣]/g)||[]).length, al=(t.match(/[A-Za-z]/g)||[]).length;
+    var a=[]; ls.forEach(function(l){ var s=splitPage(l.t), t=fixHead(s.text), kr=(t.match(/[가-힣\u0370-\u04ff\u0590-\u06ff\u0900-\u097f\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/g)||[]).length, al=(t.match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/g)||[]).length;
       if(!t||kr+al<1||(l.c<45&&kr<2&&!HEAD.test(t))||(l.c<30&&!HEAD.test(t))) return; if(!kr&&al<3&&!s.page&&l.c<70) return;
-      if(/^(contents|table of contents|목\s*차|차\s*례|index)$/i.test(t)) return;
+      if(/^(contents|table of contents|목\s*차|차\s*례|目\s*[次录錄]|содержание|оглавление|sommaire|inhalt(sverzeichnis)?|indice|índice)$/i.test(t)) return;
       a.push({text:t,page:s.page,c:l.c,h:l.h||0,x0:l.x0||0,cv:l.cv?[l.cv]:[],hid:l.hid,edge:l.edge,split:l.split}); });
     var heads=a.filter(function(l){ return HEAD.test(l.text); }).length, out=[], i, H=med(a.map(function(l){ return l.h; }))||1;
     var lab=function(l){ return LABEL.test(l.text)&&(HEAD.test(l.text)||heads>0&&l.page); };
@@ -2760,7 +2790,7 @@ var TOCSCAN=(function(){
     if(!a.some(function(o){ return o.page; })){ var ms=a.map(function(o){ return /^(.*\D)\s(\d{1,4})$/.exec(o.text); }),nn=ms.filter(Boolean).map(function(m){ return +m[2]; }); if(nn.length>=3&&nn.length>a.length*0.5&&nn.every(function(v,i){ return !i||v>=nn[i-1]; })) a.forEach(function(o,i){ if(ms[i]){ o.text=ms[i][1].trim(); o.page=ms[i][2]; } }); }
     if(!ind){ var h=a.map(function(o){ return HEAD.test(o.text); }),n=h.filter(Boolean).length; if(n>=2&&n<a.length) a.forEach(function(o,i){ o.lv=h[i]?0:1; }); else a.forEach(function(o){ o.lv=0; o.flat=true; }); }
     return a; }
-  return {splitPage:splitPage,fixHead:fixHead,build:build,order:order,merge:merge,format:format,parse:parse,better:better,vote:vote,sameWords:sameWords,odd:odd,chapNo:chapNo,cutChars:cutChars,respace:respace,med:med,pct:pct,analyze:analyze,columns:columns,pageQuad:pageQuad,pages:pages,strip:strip,inkOnly:inkOnly,cleanPage:cleanPage,label:label,polyfit:polyfit};
+  return {splitPage:splitPage,fixHead:fixHead,build:build,order:order,merge:merge,format:format,parse:parse,better:better,vote:vote,sameWords:sameWords,odd:odd,chapNo:chapNo,cutChars:cutChars,respace:respace,med:med,pct:pct,analyze:analyze,columns:columns,pageQuad:pageQuad,pages:pages,strip:strip,inkOnly:inkOnly,cleanPage:cleanPage,unlead:unlead,tidyLead:tidyLead,label:label,polyfit:polyfit};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=TOCSCAN;
 
@@ -2827,7 +2857,7 @@ var IMPRINT=(function(){
         else if(/\d{1,3}[,.]\d{3}\D{0,2}\s*원/.test(p.text)&&p.text.length<22) base({label:'정가',field:'price',text:(/\d{1,3}[,.]\d{3}/.exec(p.text)||[''])[0]+'원'}); else { base({label:'',field:'',text:p.text,low:low}); last=null; } }); });
     // 제목: 첫 항목보다 위에 있는 줄 가운데 가장 큰 글자와 그에 붙은 줄
     var up=it.filter(function(o){ return !o.label&&(first<0||o.n<first)&&/[가-힣A-Za-z]{2}/.test(o.text); }); if(up.length){ var mx=Math.max.apply(null,up.map(function(o){ return o.h||0; })), ti=up.filter(function(o){ return (o.h||0)>=mx*0.58; }); if(mx&&ti.length<=3){ var f=ti[0]; f.label='제목'; f.field='title'; for(i=1;i<ti.length;i++){ f.text+=' '+ti[i].text; f.cv=f.cv.concat(ti[i].cv); f.low=f.low||ti[i].low; it.splice(it.indexOf(ti[i]),1); } } }
-    it=it.filter(function(o){ return o.text&&(o.label||/[가-힣]{2}|[A-Za-z]{3}/.test(o.text)); });
+    it=it.filter(function(o){ return o.text&&(o.label||/[가-힣\u0370-\u04ff\u3040-\u30ff\u3400-\u9fff]{2}|[A-Za-z]{3}/.test(o.text)); });
     it.forEach(function(o){ if(o.field==='price'){ var m=/(\d{1,3}(?:[,.]\s?\d{3})+|\d{4,6})/.exec(o.text); o.price=m?m[1].replace(/\D/g,''):''; if(o.price&&/^\D{0,3}\d[\d,.\s]*.{0,3}$/.test(o.text)) o.text=o.price.replace(/\B(?=(\d{3})+$)/g,',')+'원'; } });
     return it; }
   function clean(l,t){ if(!LAB[l]||LAB[l]==='author'||LAB[l]==='translator') t=t.replace(/(^|[\s,(])([가-힣])\s([가-힣])(?:\s([가-힣]))?(?=$|[\s,)])/g,'$1$2$3$4'); // 벌려 쓴 이름
@@ -2967,7 +2997,7 @@ var HANJA=(function(){
   /** 낱말 사이가 뚜렷이 벌어진 글줄(「신약성서 神學」)은 따로 읽을 수 있게 나눔 */
   function groups(l){ if(l.dir||l.cells.length<4) return null; var c=l.cells, gp=[]; for(var i=1;i<c.length;i++) gp.push(c[i].x0-c[i-1].x1); var m=Math.max(0,med(gp)), o=[[c[0]]]; for(i=1;i<c.length;i++){ if(gp[i-1]>l.h*0.3&&gp[i-1]>m*2+l.h*0.08) o.push([]); o[o.length-1].push(c[i]); }
     return o.length>1&&o.length<5&&o.every(function(g){ return g.length>1; })?o.map(function(g){ var b=g.reduce(join); return {dir:0,cells:g,h:l.h,x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1}; }):null; }
-  var WANT={han:/[\u3400-\u9fff가-힣]/g,ko:/[가-힣]/g,jpn:/[\u3040-\u30ff\u3400-\u9fff]/g,chi_sim:/[\u3400-\u9fff]/g,rus:/[\u0400-\u04ff]/g,ukr:/[\u0400-\u04ff]/g,mon:/[\u0400-\u04ff]/g,ell:/[\u0370-\u03ff]/g,tha:/[\u0e00-\u0e7f]/g,ara:/[\u0600-\u06ff]/g,heb:/[\u0590-\u05ff]/g,hin:/[\u0900-\u097f]/g}, LA=/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/g;
+  var WANT={han:/[\u3400-\u9fff가-힣]/g,ko:/[가-힣]/g,kor:/[가-힣]/g,jpn:/[\u3040-\u30ff\u3400-\u9fff]/g,chi_sim:/[\u3400-\u9fff]/g,rus:/[\u0400-\u04ff]/g,ukr:/[\u0400-\u04ff]/g,mon:/[\u0400-\u04ff]/g,ell:/[\u0370-\u03ff]/g,tha:/[\u0e00-\u0e7f]/g,ara:/[\u0600-\u06ff]/g,heb:/[\u0590-\u05ff]/g,hin:/[\u0900-\u097f]/g}, LA=/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/g;
   /** 읽은 줄을 믿을 만한가 (그림을 글자로 읽은 것 버리기) */
   function good(r,k,l){ var t=r.t.replace(/\s/g,''), n=count(t,WANT[k]||LA), cells=l.cells.length; if(n<2||n<t.length*0.6||/^[一二三十口日工丨卜人上]+$/.test(t)) return false; if(k==='han'||k==='jpn'||k==='chi_sim'){ if(t.length>cells*2.2+1||t.length<cells*0.45) return false; } return r.c>=(k==='han'&&score({t:t,c:0})>=12?50:60); }
   /** 낱말 사이: 네모 글자는 붙여 쓰고 한글·영문이 섞인 곳만 띄움 */
@@ -2991,7 +3021,14 @@ var HANJA=(function(){
     var best=null; cand.forEach(function(c){ var s=c[1]/g.length*40+score({t:c[0],c:0})*1.2; if(!best||s>best.s) best={s:s,t:c[0]}; });
     return {t:best.t,c:g.map(function(r){ return r.c; }).sort(function(a,b){ return b-a; }).slice(0,3).reduce(function(s,x,i,a){ return s+x/a.length; },0),n:g.length,all:rs}; }
 
-  return {load:load,isReady:function(){ return ready; },read:read,readName:readName,has:has,script:script,segment:segment,contrast:contrast,findLines:findLines,strip:strip,choose:choose,score:score,nfc:nfc,square:square,groups:groups,need:need,tail:tail,good:good,space:space,mergeLines:mergeLines,key:key,queries:queries,isWord:function(w){ return !!(words[w]||exc[w]); }};
+  /** 「설교(說敎)와」처럼 한글에 한자를 묶어 적은 줄: 밖은 한글 엔진(kr), 괄호 안은 한자 엔진(hn)의 결과로. 짝이 안 맞으면 null */
+  function fuse(kr,hn){
+    var A=String(kr||'').replace(/[（\[{]/g,'(').replace(/[）\]}]/g,')').split('('), B=String(hn||'').replace(/[（\[{]/g,'(').replace(/[）\]}]/g,')').split('('), n=0; if(A.length<2||A.length!==B.length) return null;
+    for(var i=1;i<A.length;i++){ var e=B[i].indexOf(')'), t=(e<0?'':B[i].slice(0,e)).replace(/\s/g,''), q=A[i].indexOf(')'), old=q<0?'':A[i].slice(0,q);
+      if(!t||count(t,/[\u3400-\u9fff]/g)<t.length*0.7||/^[가-힣A-Za-z0-9 ]+$/.test(old)&&t.length<2) continue;
+      A[i]=t+')'+(q<0?A[i].replace(/^\s+/,''):A[i].slice(q+1)); n++; }
+    return n?A.join('('):null; }
+  return {load:load,fuse:fuse,isReady:function(){ return ready; },read:read,readName:readName,has:has,script:script,segment:segment,contrast:contrast,findLines:findLines,strip:strip,choose:choose,score:score,nfc:nfc,square:square,groups:groups,need:need,tail:tail,good:good,space:space,mergeLines:mergeLines,key:key,queries:queries,letters:function(t,k){ return k==='han'?count(t,HJG):count(t,WANT[k]||LA); },isWord:function(w){ return !!(words[w]||exc[w]); }};
 })();
 if(typeof module!=='undefined') module.exports=HANJA;
 
@@ -3767,9 +3804,73 @@ function initStore(){
   $('syncGo').onclick=stSyncNow; $('syncX').onclick=function(){ STU.barX=true; storeUI(); };
   document.querySelectorAll('#setRows .srow-h').forEach(function(h){ h.onclick=function(){ var w=h.closest('.srow-w'); setRow(w.classList.contains('open')?'':w.dataset.row); }; });
   ['s_scanMode','s_need','s_beep'].forEach(function(id){ $(id).addEventListener('change',function(){ SETTINGS.scanMode=$('s_scanMode').value; SETTINGS.need=+$('s_need').value||2; SETTINGS.beep=$('s_beep').checked; saveSettings(); rowVals(); }); });
-  initColors(); }
+  ocrPicker($('ocrPick')); initColors(); }
 /** 예전 판에서 쓰던 연결을 새 설정으로 옮김 */
 function storeMigrate(){ if(SETTINGS.store) return; SETTINGS.srvKind=SETTINGS.cloudRefresh&&SETTINGS.cloudUid?'fb':SETTINGS.srvKind||'dav'; SETTINGS.store=SETTINGS.srvKind==='fb'?'server':SETTINGS.gClientId&&SETTINGS.gSync!==false&&!isNative()?'drive':'device'; }
+
+/* ---------- 글자 읽을 언어와 시간 제한 (표지·목차·판권면이 함께 씀) ----------
+   1단계: 기기의 기본 언어 + 영어로 먼저 읽음. 2단계: 그래도 못 읽은 줄만 사용자가 고른 언어(한자 등)로 읽음.
+   SETTINGS.ocrLangs=['han',…] 사용자가 고른 2단계 언어. 아직 고르지 않았으면 null(한국어 기기는 한자) */
+var NAV_TESS={ko:'kor',ja:'jpn',zh:'chi_sim',ru:'rus',uk:'ukr',el:'ell',fr:'fra',de:'deu',it:'ita',es:'spa',pt:'por',pl:'pol',cs:'ces',vi:'vie',id:'ind',th:'tha',ar:'ara',he:'heb',hi:'hin',mn:'mon',en:'eng'};
+var OCRT={photo:45000,batch:120000,cover:25000,load:60000,slow:12000,extra:15000}; // 사진 한 장, 한 번에 넣은 사진 모두, 표지, 엔진 준비, 「오래 걸린다」 안내, 2단계 언어
+/** 기기의 기본 언어. 영어 기기면 앱에서 쓰는 언어(한국어 앱이면 한국어) */
+function ocrBase(){ var l=String((navigator.languages&&navigator.languages[0])||navigator.language||'ko').toLowerCase(), c=/^zh.*(tw|hk|mo|hant)/.test(l)?'chi_tra':NAV_TESS[l.split('-')[0]]; return c&&c!=='eng'?c:NAV_TESS[LANG.code.split('-')[0]]||'kor'; }
+function ocrMain(){ var b=ocrBase(); return b==='eng'?['eng']:[b,'eng']; }
+function ocrLName(k){ var a={kor:'한국어',eng:'English',chi_tra:'繁體中文'}; return k==='han'?T('한자'):a[k]||(OCR_LANGS.find(function(x){ return x[0]===k; })||[k,k])[1]; }
+/** 2단계에서 고를 수 있는 언어: 1단계 언어는 뺌 */
+function ocrChoices(){ var b=ocrBase(); return [['kor','한국어']].concat(OCR_LANGS.slice(1)).map(function(x){ return x[0]; }).filter(function(k){ return k!==b&&!(k==='han'&&b!=='kor'&&b!=='eng'); }); }
+function ocrExtra(){ var a=SETTINGS.ocrLangs, c=ocrChoices(); return Array.isArray(a)?a.filter(function(k){ return c.indexOf(k)>=0; }).slice(0,3):ocrBase()==='kor'?['han']:[]; }
+function ocrLangText(){ return ocrMain().concat(ocrExtra()).map(ocrLName).join(' · '); }
+
+/* 멈추기: 엔진을 끄고, 기다리던 일은 모두 STOPPED 오류로 끝냄. 다음에 읽을 때 엔진을 새로 켬 */
+function killSwitch(){ var k={dead:false}; k.p=new Promise(function(_,rej){ k.stop=function(){ k.dead=true; var e=new Error('stopped'); e.stopped=true; rej(e); }; }); k.p.catch(function(){}); return k; }
+var KILL=killSwitch();
+function ocrKill(){ var k=KILL; KILL=killSwitch(); k.stop(); OCRQ=Promise.resolve(); [OCR.w,COCR.w].forEach(ocrEnd); OCR.w=null; clearTimeout(COCR.t); COCR.w=null; COCR.k=''; }
+function ocrEnd(w){ if(w) w.then(function(x){ return x.terminate(); }).catch(function(){}); }
+/** 화면이 보이는 동안만 가는 시계(카메라 앱에 다녀온 시간은 세지 않음). ms가 지나면 fn. 돌려준 함수를 부르면 멈춤 */
+function ocrClock(ms,fn,tick){ var t=Date.now(), n=0, h=setInterval(function(){ var d=Date.now()-t; t=Date.now(); if(document.hidden) return; n+=Math.min(d,3000); if(n>=ms){ clearInterval(h); fn(); } else if(tick) tick(n); },250); return function(){ clearInterval(h); }; }
+/** 엔진 준비. 너무 오래 걸리면 멈춤 */
+function ocrReady(get){ var k=KILL, off=ocrClock(OCRT.load,ocrKill); return Promise.race([(get||ocrWorker)(),k.p]).then(function(w){ off(); return w; },function(e){ off(); throw e; }); }
+
+/* 목차·판권면의 글줄 읽기. 엔진 여러 개를 me에 모아 두고 다 읽으면 끔 */
+function lineRead(w,cv){ return w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:''}).then(function(){ return w.recognize(cv); }).then(function(r){ return {t:(r.data.text||'').replace(/\s*\n\s*/g,' ').trim(),c:r.data.confidence||0}; }); }
+function tocEngine(me,k,langs){ if(!me.eng) me.eng={}; if(!me.eng[k]){ me.eng[k]=ocrMake(langs); me.eng[k].catch(function(){}); } return me.eng[k]; }
+/** 다 쓴 엔진 끄기. keep=남길 것 */
+function tocEngines(me,keep){ var e=me.eng||{}; me.eng={}; Object.keys(e).forEach(function(k){ if(k===keep) me.eng[k]=e[k]; else ocrEnd(e[k]); }); }
+var BASE_CH={kor:/[가-힣]/,jpn:/[\u3040-\u30ff\u3400-\u9fff]/,chi_sim:/[\u3400-\u9fff]/,chi_tra:/[\u3400-\u9fff]/,rus:/[\u0400-\u04ff]/,ukr:/[\u0400-\u04ff]/,mon:/[\u0400-\u04ff]/,ell:/[\u0370-\u03ff]/,tha:/[\u0e00-\u0e7f]/,ara:/[\u0600-\u06ff]/,heb:/[\u0590-\u05ff]/,hin:/[\u0900-\u097f]/};
+/** 영어로만 적힌 줄인가 (기본 언어의 글자가 하나도 없고 알파벳이 대부분) */
+function engLine(t,c){ var b=BASE_CH[ocrBase()], s=t.replace(/[\s\d.,…·:;'"()\-–—!?&*]/g,''), n=(s.match(/[A-Za-z]/g)||[]).length; return !!b&&!b.test(t)&&c>=60&&n>=3&&n>=s.length*0.9; }
+/** 여러 번 읽은 것이 서로 같고 둘 다 확실하면 더 읽지 않음 */
+function sure(rs){ var z=function(r){ return r.t.replace(/\s/g,''); }; return rs.length>1&&z(rs[0])&&rs.every(function(r){ return r.c>=80&&z(r)===z(rs[0])&&!TOCSCAN.odd(r.t); }); }
+/** 2단계를 거칠 줄: 확신이 낮거나 이상한 기호가 섞인 줄 */
+function unread(l){ return l.c<78||TOCSCAN.odd(l.t)>0||l.c<92&&/\([^)]*([#&※%$\\'"*]|[가-힣][A-Za-z0-9]|\d{3}|$)|\(\W?\)/.test(l.t); }
+/** 2단계: 못 읽은 줄을 고른 언어로. 긴 줄 몇 개로 먼저 어느 언어인지 가려 보고, 나아진 언어로만 나머지를 읽음. lines=[{t,c,strip:fn(T)→canvas}] */
+async function tocForeign(me,lines,live,say){
+  var ks=ocrExtra(), bad=lines.filter(unread), t0=Date.now(); if(!ks.length||!bad.length) return;
+  tocEngines(me,'kor'); if(ks.some(function(k){ return /^(han|jpn|chi)/.test(k); })) await hanjaData();
+  var test=bad.slice().sort(function(a,b){ return (/\(/.test(b.t)?1e4:0)+b.w-(/\(/.test(a.t)?1e4:0)-a.w; }).slice(0,3), best=null, i, j, kr=ocrBase()==='kor';
+  async function one(w,k,l,quick){ var rs=[], n=quick?[48]:[48,36,58], q, cj=/^(han|jpn|chi)/.test(k); for(q=0;q<n.length;q++){ live(); rs.push(await ocrLock(function(){ return lineRead(w,l.strip(n[q])); })); }
+    if(k==='han'&&kr){ // 한글 책: 괄호 안의 한자만 바꿔 넣음. 한글이 대부분인 줄을 한자로 통째로 바꾸지는 않음
+      if(!l.kr) l.kr=await Promise.race([tocEngine(me,'kor',['kor']).then(function(e){ return lineRead(e,l.strip(52)); }),KILL.p]);
+      var fs=rs.map(function(r){ return HANJA.fuse(l.kr.t,r.t); }).filter(Boolean); if(fs.length){ fs.sort(function(a,b){ return fs.filter(function(x){ return x===b; }).length-fs.filter(function(x){ return x===a; }).length; }); return {t:fs[0],c:Math.max(82,l.kr.c),fuse:true}; }
+      var z=l.kr.t.replace(/\([^)]*\)|[\s\d.,_]/g,''); if(l.kr.c>=65&&(z.match(/[가-힣]/g)||[]).length>=z.length*0.5) return {t:'',c:0}; }
+    var b=rs.slice().sort(function(a,c){ return c.c-a.c; })[0]; return {t:cj?HANJA.space(b.t):b.t,c:b.c}; }
+  function gain(l,r,k){ if(r.fuse) return 45; var n=HANJA.letters(r.t,k); if(n<(k==='han'?2:3)) return -1; if(k!=='han'&&n<r.t.replace(/[\s\d.…·\-()]/g,'').length*0.6) return -1; return r.c-l.c+TOCSCAN.odd(l.t)*8-TOCSCAN.odd(r.t)*8; }
+  for(i=0;i<ks.length;i++){ var k=ks[i], w; say(T('{0} 글자를 확인하는 중…',[ocrLName(k)])); try{ w=await ocrReady(function(){ return cocrWorker(k); }); }catch(e){ if(e.stopped) throw e; me.noLang=k; continue; }
+    var s=0; for(j=0;j<test.length;j++){ live(); var r=await one(w,k,test[j],true); s+=Math.max(0,gain(test[j],r,k)); } s/=test.length; if(s>=5&&(!best||s>best.s)) best={s:s,k:k}; if(best&&best.k===k&&s>=40) break; }
+  if(!best) return; w=await ocrReady(function(){ return cocrWorker(best.k); });
+  for(i=0;i<bad.length;i++){ live(); if(Date.now()-t0>OCRT.extra&&i) break; say(T('{0} 글자를 읽는 중… {1}/{2}줄',[ocrLName(best.k),i+1,bad.length])); var x=await one(w,best.k,bad[i]); if(gain(bad[i],x,best.k)>0){ bad[i].t=x.t; bad[i].c=x.c; bad[i].k=x.fuse?'':best.k; bad[i].reads=[x.t]; bad[i].split=x.c<80; } } }
+
+/* 고르는 칸: 기본 언어와 영어는 늘 켜져 있고, 나머지는 세 개까지 */
+function ocrPicker(box,done){
+  var on=ocrExtra(); box.innerHTML='<div class="lgfix">'+ocrMain().map(function(k){ return '<span class="chip on">✓ '+esc(ocrLName(k))+'</span>'; }).join('')+'<small>'+T('늘 먼저 읽는 언어')+'</small></div><div class="lgadd">'+ocrChoices().map(function(k){ var y=on.indexOf(k)>=0; return '<button type="button" class="chip'+(y?' on':'')+'" data-k="'+k+'" aria-pressed="'+y+'">'+esc(ocrLName(k))+'</button>'; }).join('')+'</div>';
+  box.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var k=b.dataset.k, a=ocrExtra(), i=a.indexOf(k); if(i>=0) a.splice(i,1); else { if(a.length>2){ toast(T('추가 언어는 세 개까지 고를 수 있습니다. 많을수록 느려집니다')); return; } a.push(k); } SETTINGS.ocrLangs=a; saveSettings(); ocrPicker(box,done); rowVals(); tocLangLabel(); var n=box.querySelector('[data-k="'+k+'"]'); if(n) n.focus({preventScroll:true}); if(done) done(); }; }); }
+function tocLangLabel(){ $('tocLang').textContent='🌐 '+ocrLangText(); }
+/** 목차·판권면 화면에서 언어 바꾸기 → 사진이 있으면 다시 읽기 */
+async function tocLangAsk(){
+  if(!TOC) return; var was=ocrExtra().join(), me=TOC, ph=me.photos.filter(function(p){ return p.blob; });
+  await dialog('<h3>'+T('글자 읽을 언어')+'</h3><div class="msg">'+T('먼저 {0}로 읽고, 못 읽은 줄만 고른 언어로 다시 읽습니다. 책에 있는 언어만 고르면 빠릅니다.',[ocrMain().map(ocrLName).join(' · ')])+'</div><div class="lgpick"></div><div class="acts"><button data-a="o">'+T('확인')+'</button></div>',function(box,fin){ ocrPicker(box.querySelector('.lgpick')); box.querySelector('[data-a=o]').onclick=function(){ fin(true); }; });
+  if(TOC===me&&!me.busy&&ph.length&&ocrExtra().join()!==was){ ph.forEach(function(p){ p.items=[]; p.state='wait'; }); tocDraw(); tocRun(); } }
 
 /* ---------- 목차: 「소개 | 목차」 탭, 목차 사진 → 글자 (읽기는 모두 기기 안에서) ----------
    TOC.photos=[{id,blob,canvasW,canvasH,q,auto,items,thumb,state,cut,hid}], 항목 item={lv,text,page,low,cv:[글줄 그림]} */
@@ -3799,36 +3900,48 @@ function tocShow(){
 function tocOpen(pick,kind){
   var key=ST.draft; if(!key) return; kind=kind||'toc'; if(!TOC||TOC.key!==key||TOC.kind!==kind||TOC.saved) TOC={key:key,kind:kind,photos:[],items:null,busy:0,put:{}};
   var im=kind==='imp'; $('tocTitle').textContent=im?T('판권면 찍기'):T('목차 찍기'); $('tocOk').textContent=im?T('✓ 이 내용 넣기'):T('✓ 이 목차 넣기');
-  showOv('tocOv'); tocDraw(); if(TOC.photos.length) return;
+  tocLangLabel(); showOv('tocOv'); tocDraw(); if(TOC.photos.length) return;
   if(im&&!pick&&PG.reg&&ST.page&&ST.page.blob&&ST.page.isbn===C.normalizeISBN($('f_isbn').value)){ tocAdd([ST.page.blob]); return; } // ISBN을 읽으려고 방금 찍은 면
   var f=$(pick?'tocPickF':'tocShotF'); f.value=''; f.click(); }
 function tocClose(){ hideOv('tocOv'); }
 function tocAdd(files){
   if(!TOC) return; files=[].slice.call(files||[]).filter(function(f){ return !f.type||/^image\//.test(f.type); }); if(!files.length) return;
   files.forEach(function(f){ TOC.photos.push({id:++TOCID,blob:f,items:[],state:'wait'}); }); tocDraw(); tocRun(); }
-/** 기다리는 사진을 한 장씩 처리 */
+/** 기다리는 사진을 한 장씩 처리. 시간이 다 되면 tocStop */
 async function tocRun(){
-  var me=TOC; if(!me||me.busy) return; me.busy=1;
-  try{ for(var p;(p=me.photos.find(function(x){ return x.state==='wait'; }));){ p.state='run'; tocDraw();
-      try{ await tocRead(me,p); p.state='done'; }catch(e){ console.warn('tocRead',e); p.state='err'; p.err=e&&e.engine?numEngineErr2():T('사진을 읽을 수 없습니다'); }
-      if(p.state==='done'&&p.again){ p.state='wait'; p.again=false; } tocDraw(); } }
-  finally{ me.busy=0; if(me.k){ var w=me.k; me.k=null; w.then(function(x){ x.terminate(); },function(){}); } tocDraw(); } }
+  var me=TOC; if(!me||me.busy) return; me.busy=1; me.slow=false; me.noLang=''; var used=0, off=null;
+  try{ for(var p;(p=me.photos.find(function(x){ return x.state==='wait'; }));){ p.state='run'; p.build=null; tocDraw(); var mine=0;
+      me.clock=function(){ off=ocrClock(Math.min(OCRT.photo,Math.max(5000,OCRT.batch-used)),function(){ tocStop(me,true); },function(n){ mine=n; if(n>OCRT.slow&&!me.slow){ me.slow=true; if(TOC===me) tocMsg(); } }); };
+      try{ await tocRead(me,p); p.state='done'; }catch(e){ if(e&&e.stopped){ tocHalt(me,p); if(!me.why) tocStop(me,true); break; } if(e&&e.message==='gone') break; console.warn('tocRead',e); p.state='err'; p.err=e&&e.engine?numEngineErr2():T('사진을 읽을 수 없습니다'); }
+      finally{ if(off) off(); off=null; used+=mine; p.build=null; }
+      tocDraw(); } }
+  finally{ me.busy=0; me.clock=null; tocEngines(me); tocDraw(); if(me.why){ var w=me.why; me.why=null; tocStopped(me,w); } } }
+/** 멈춘 사진: 그때까지 읽은 줄은 살리고, 기다리던 사진은 나중에 다시 읽을 수 있게 둠 */
+function tocHalt(me,p){ try{ p.items=p.build?p.build():[]; }catch(e){ p.items=[]; } p.state='stop'; me.photos.forEach(function(x){ if(x.state==='wait') x.state='stop'; }); }
+/** 읽기 멈추기. late=시간이 다 되어 저절로 멈춤 */
+function tocStop(me,late){ if(!me||!me.busy||me.why) return; me.why={late:!!late,open:TOC===me&&$('tocOv').classList.contains('show')}; ocrKill(); tocEngines(me); }
+/** 멈췄다고 알리고 도서 기본 화면으로 */
+async function tocStopped(me,w){
+  if(TOC!==me||me.key!==ST.draft) return; if(!w.open){ toast(T('시간이 오래 걸려 글자 읽기를 멈췄습니다')); return; }
+  tocClose(); dtab(false); tocShow(); if(PG.reg) toEditor(); else $('pageBody').scrollTop=0; var n=tocItems().length;
+  var r=await dialog('<h3>'+T('글자 읽기를 멈췄습니다')+'</h3><div class="msg">'+(w.late?T('시간이 오래 걸려 멈추고 도서 기본 화면으로 돌아왔습니다.')+' ':'')+(n?T('읽은 {0}줄은 남아 있습니다. 이어서 확인하고 넣을 수 있습니다.',[n]):T('글자가 크고 선명하게 나오도록 가까이 찍으면 빨라집니다.'))+'</div><div class="acts">'+(n?'<button data-a="v">'+T('읽은 줄 보기')+'</button>':'')+'<button data-a="r">'+T('다시 읽기')+'</button><button data-a="o" class="def">'+T('확인')+'</button></div>',function(box,fin){ box.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ fin(b.dataset.a); }; }); });
+  if(r!=='v'&&r!=='r'||TOC!==me||me.key!==ST.draft) return; if(r==='r') me.photos.forEach(function(p){ if(p.state==='stop'){ p.items=[]; p.state='wait'; } }); showOv('tocOv'); tocDraw(); if(r==='r') tocRun(); }
 function numEngineErr2(){ return T('글자 읽기 엔진을 준비하지 못했습니다({0}). 내용을 직접 적어 주세요.',[isNative()||navigator.onLine!==false?T('엔진 준비 실패'):T('인터넷 연결 필요')]); }
 function tocSay(p,t){ p.say=t; if(TOC) tocMsg(); }
 function tocRatio(q,w,h){ var ps=C.quadPose(q,w,h); return ps&&ps.ratio>0.1&&ps.ratio<10?ps.ratio:Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])/Math.max(1,Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1])); }
 function grayCanvas(g){ var c=document.createElement('canvas'); c.width=g.w; c.height=g.h; var x=c.getContext('2d'),d=x.createImageData(g.w,g.h); for(var i=0;i<g.w*g.h;i++){ d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=g.gray[i]; d.data[i*4+3]=255; } x.putImageData(d,0,0); return c; }
 function rest(){ return new Promise(function(z){ setTimeout(z,20); }); }
-/** 한글만 읽는 엔진: 첫 결과가 의심스러운 줄에만 씀. 다 읽으면 내려서 메모리를 돌려줌 */
-async function tocKor(me,cv){
-  if(!me.k){ me.k=ocrMake(['kor']); me.k.catch(function(){}); } var w; try{ w=await me.k; }catch(e){ return null; }
-  await w.setParameters({tessedit_pageseg_mode:'7'}); var r=await w.recognize(cv); return {t:(r.data.text||'').replace(/\s*\n\s*/g,' ').trim(),c:r.data.confidence}; }
-/** 글줄 하나: 크기를 바꿔 세 번 읽고, 서로 다르면 두 번 더 읽어 글자마다 투표 */
-async function tocLine(a,l,G){
-  var rs=[]; async function one(T,g){ var cv=grayCanvas(TOCSCAN.strip(a,l,T,0.3,g?null:G)), ls=await ocrLock(function(){ return ocrOnce(cv,'7'); }); rs.push({t:ls.map(function(o){ return o.text.trim(); }).join(' '),c:ls.length?ls.reduce(function(m,o){ return m+o.conf; },0)/ls.length:0}); }
+/** 글줄 하나: 두 번 읽어 같으면 끝, 다르면 크기를 바꿔 더 읽어 글자마다 투표. 영어로만 적힌 줄은 영어 엔진으로(세 배 빠름) */
+async function tocLine(me,a,l,G,read,live){
   // 흰 종이: 회색 그대로와 글자만 남긴 그림을 섞어서. 배경 그림이 있는 면: 글자만 남긴 그림으로
-  var p=a.tex?[[52],[40],[58],[44],[48]]:[[52,1],[40,1],[52],[40],[58,1],[58]], i; for(i=0;i<3;i++) await one(p[i][0],p[i][1]);
-  var v=TOCSCAN.vote(rs); if(v.split){ for(;i<p.length;i++) await one(p[i][0],p[i][1]); v=TOCSCAN.vote(rs); } v.reads=rs.map(function(r){ return r.t; }); return v; }
+  var rs=[], p=a.tex?[[52],[40],[58],[44],[48]]:[[52,1],[40],[52],[40,1],[58,1],[58]], i=0, en=null, v;
+  async function one(){ live(); var z=p[i++], cv=grayCanvas(TOCSCAN.unlead(TOCSCAN.strip(a,l,z[0],0.3,z[1]?null:G))), r;
+    if(en||me.en>2){ try{ r=await Promise.race([tocEngine(me,'eng',['eng']).then(function(w){ return lineRead(w,cv); }),KILL.p]); if(!en&&!engLine(r.t,r.c)){ me.en=0; r=null; } }catch(e){ if(e.stopped) throw e; r=null; } }
+    if(!r) r=await read(cv); if(i===1){ en=engLine(r.t,r.c); me.en=en?(me.en||0)+1:/[A-Za-z]/.test(r.t)||BASE_CH[ocrBase()]&&BASE_CH[ocrBase()].test(r.t)?0:me.en||0; } rs.push(r); }
+  await one(); await one(); if(sure(rs)){ v=TOCSCAN.vote(rs); v.reads=[rs[0].t,rs[1].t]; return v; }
+  await one(); v=TOCSCAN.vote(rs); if(v.split){ while(i<p.length) await one(); v=TOCSCAN.vote(rs); } v.reads=rs.map(function(r){ return r.t; }); return v; }
 async function tocRead(me,p){
+  var kill=KILL; function live(){ if(kill.dead){ var e=new Error('stopped'); e.stopped=true; throw e; } if(TOC!==me||me.photos.indexOf(p)<0) throw new Error('gone'); }
   tocSay(p,T('책면을 반듯하게 펴는 중…')); await rest();
   var bmp=await loadBitmap(p.blob), k=Math.min(1,2200/Math.max(bmp.width,bmp.height)), c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
   var x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close();
@@ -3837,26 +3950,33 @@ async function tocRead(me,p){
   p.cut=r.cut||r.pages.some(function(g){ return g.cut; }); p.hid=r.hid; if(!p.q&&r.pages[0]) p.auto=r.pages[0].q.map(function(v){ return [v[0]/r.a.w,v[1]/r.a.h]; });
   r.pages.forEach(function(g){ n+=g.lines.length; g.G=TOCSCAN.inkOnly(g.a,g.lines); }); if(r.pages[0]) p.thumb=tocThumb(r.pages[0]);
   if(!n){ p.items=[]; return; }
-  tocSay(p,T('글자 읽기를 준비하는 중… (처음 한 번은 조금 더 걸립니다)')); try{ await ocrWorker(); }catch(e){ e.engine=true; throw e; }
-  for(var i=0;i<r.pages.length;i++){ var g=r.pages[i]; for(var j=0;j<g.lines.length;j++){
-    if(TOC!==me||me.photos.indexOf(p)<0) return; tocSay(p,T('글자를 읽는 중… {0}/{1}줄',[lines.length+1,n]));
-    var l=g.lines[j], s=TOCSCAN.strip(g.a,l,52,0.3,g.a.tex?g.G:null), cv=grayCanvas(s), a=await tocLine(g.a,l,g.G), rd=a.reads;
-    if((a.c<82||TOCSCAN.odd(a.t))&&!/^(chapter|part|section|special)/i.test(a.t)) a=TOCSCAN.better(a,await tocKor(me,cv));
-    lines.push({t:TOCSCAN.respace(a.t,s),c:a.c,reads:rd,split:a.split&&a.c<90,h:l.h,x0:l.x0,hid:p.hid&&l.x1>g.a.w*0.8,edge:l.edge,cv:cv}); } }
-  var ts=TOCSCAN.sameWords(lines.map(function(l){ return l.t; })); lines.forEach(function(l,i){ l.t=ts[i]; }); p.items=me.kind==='imp'?IMPRINT.build(lines,function(t){ return C.isbnInLine(t).list; }):TOCSCAN.build(lines); }
+  tocSay(p,T('글자 읽기를 준비하는 중… (처음 한 번은 조금 더 걸립니다)')); try{ await ocrReady(); }catch(e){ if(!e.stopped) e.engine=true; throw e; }
+  me.clock(); // 여기서부터 시간을 잼
+  var all=[], seen=0; r.pages.forEach(function(g,gi){ g.lines.forEach(function(l){ all.push({g:g,l:l,gi:gi}); }); });
+  function done(a){ return a.filter(function(x){ return x.r; }).map(function(x){ var g=x.g, l=x.l, a=x.r; var t=a.k?a.t:TOCSCAN.respace(a.t,x.s); return {t:x.s.led?TOCSCAN.tidyLead(t):t,c:a.c,reads:a.k?[a.t]:a.reads,split:a.split&&a.c<90,h:l.h,x0:l.x0,hid:p.hid&&l.x1>g.a.w*0.8,edge:l.edge,cv:x.cv}; }); }
+  p.build=function(){ var ls=done(all), ts=TOCSCAN.sameWords(ls.map(function(l){ return l.t; })); ls.forEach(function(l,i){ l.t=ts[i]; }); return me.kind==='imp'?IMPRINT.build(ls,function(t){ return C.isbnInLine(t).list; }):TOCSCAN.build(ls); };
+  async function work(read){ for(var x;(x=all.find(function(z){ return !z.on; }));){ x.on=1; live(); var g=x.g, l=x.l; x.s=TOCSCAN.unlead(TOCSCAN.strip(g.a,l,52,0.3,g.a.tex?g.G:null)); x.cv=grayCanvas(x.s); var a=await tocLine(me,g.a,l,g.G,read,live);
+      if(ocrBase()==='kor'&&(a.c<82||TOCSCAN.odd(a.t))&&/[가-힣]/.test(a.reads.join(''))&&!/^(chapter|part|section|special)/i.test(a.t)){ live(); try{ a=TOCSCAN.better(a,await Promise.race([tocEngine(me,'kor',['kor']).then(function(w){ return lineRead(w,x.cv); }),KILL.p])); }catch(e){ if(e.stopped) throw e; } }
+      a.reads=a.reads||[a.t]; x.r=a; seen++; tocSay(p,T('글자를 읽는 중… {0}/{1}줄',[seen,n])); } }
+  tocSay(p,T('글자를 읽는 중… {0}/{1}줄',[0,n]));
+  var jobs=[work(function(cv){ return ocrLock(async function(){ return lineRead(await ocrWorker(),cv); }); })];
+  if(n>5&&(navigator.hardwareConcurrency||2)>=4&&(navigator.deviceMemory||4)>=4) jobs.push(tocEngine(me,'two',ocrMain()).then(function(w){ return work(function(cv){ return Promise.race([lineRead(w,cv),KILL.p]); }); },function(){})); // 성능이 되는 기기는 두 줄씩
+  await Promise.all(jobs); live();
+  try{ await tocForeign(me,all.map(function(x){ var a=x.r; a.w=x.s.w; a.strip=function(H){ return grayCanvas(TOCSCAN.unlead(TOCSCAN.strip(x.g.a,x.l,H,0.3,x.g.a.tex?x.g.G:null))); }; return a; }),live,function(t){ tocSay(p,t); }); }catch(e){ if(e.stopped||e.message==='gone') throw e; console.warn('tocForeign',e); }
+  p.items=p.build(); }
 function tocThumb(g){ var b=grayCanvas(TOCSCAN.cleanPage(g.a,g.lines,g.a.tex?g.G:null)), k=Math.min(1,900/Math.max(b.width,b.height)), c=document.createElement('canvas'); c.width=Math.max(1,b.width*k); c.height=Math.max(1,b.height*k); var x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(b,0,0,c.width,c.height); return c; }
 function tocItems(){ if(!TOC) return []; var ph=TOC.photos.filter(function(p){ return p.items.length; }); return TOC.kind==='imp'?[].concat.apply([],ph.map(function(p){ return p.items; })):TOCSCAN.merge(ph); }
 function tocMsg(){
-  var ph=TOC.photos, i=ph.findIndex(function(p){ return p.state==='run'; }), m=$('tocMsg'); if(i>=0){ m.innerHTML='<span class="spin"></span>'+esc((ph.length>1?T('사진 {0}/{1}',[i+1,ph.length])+' · ':'')+(ph[i].say||'')); return; }
+  var ph=TOC.photos, i=ph.findIndex(function(p){ return p.state==='run'; }), m=$('tocMsg'); if(i>=0){ m.innerHTML='<span class="spin"></span>'+esc((ph.length>1?T('사진 {0}/{1}',[i+1,ph.length])+' · ':'')+(ph[i].say||'')+(TOC.slow?' · '+T('오래 걸리면 아래 단추로 멈출 수 있습니다'):'')); return; }
   if(TOC.saved&&ph.length===1){ m.textContent=T('저장해 둔 판권 내용을 기본 정보와 견준 것입니다. 사진은 다시 찍지 않아도 됩니다.'); return; }
   if(!ph.length){ m.textContent=TOC.kind==='imp'?T('발행일·지은이·펴낸이가 적힌 면을 찍으세요. 대개 책의 맨 앞이나 맨 뒤에 있습니다.'):T('목차가 있는 면을 한 장씩 찍으세요. 순서는 상관없습니다. 책이 휘거나 그림자가 져도 됩니다.'); return; }
-  var it=tocItems(), low=it.filter(function(o){ return o.low; }).length, a=[], er=ph.find(function(p){ return p.state==='err'; }); if(er) a.push(er.err);
+  var it=tocItems(), low=it.filter(function(o){ return o.low; }).length, a=[], er=ph.find(function(p){ return p.state==='err'; }); if(er) a.push(er.err); if(ph.some(function(p){ return p.state==='stop'; })) a.push(T('⏸ 표시된 사진은 읽다가 멈췄습니다. 사진을 눌러 다시 읽을 수 있습니다.')); if(TOC.noLang) a.push(T('{0} 자료를 내려받지 못했습니다. 인터넷 연결을 확인하세요.',[ocrLName(TOC.noLang)]));
   a.push(it.length?T('{0}줄을 읽었습니다. 그림과 글자를 견줘 보고 틀린 곳만 고치세요.',[it.length]):T('글자를 찾지 못했습니다. 글자가 크고 선명하게 나오도록 다시 찍어 주세요.'));
   if(low) a.push(T('노란 줄 {0}개는 특히 확인하세요.',[low])); if(ph.some(function(p){ return p.cut; })) a.push(T('사진 끝에서 잘린 옆면 글자는 뺐습니다.')); if(ph.some(function(p){ return p.hid; })) a.push(T('손가락에 가린 글자가 있을 수 있습니다. 그 면만 다시 찍어 주세요.')); m.textContent=a.join(' '); }
 function tocDraw(){
   if(!TOC) return; var pics=$('tocPics'), rows=$('tocRows'), busy=TOC.photos.some(function(p){ return p.state==='wait'||p.state==='run'; }); pics.innerHTML='';
-  (TOC.kind==='imp'?TOC.photos.map(function(p,i){ return p.saved?-1:i; }).filter(function(i){ return i>=0; }):TOCSCAN.order(TOC.photos)).forEach(function(i){ var p=TOC.photos[i], b=document.createElement('button'); b.type='button'; b.className='tocpic '+p.state; b.title=T('사진 보기·모서리 맞추기'); if(p.thumb) b.appendChild(p.thumb); else b.innerHTML=p.state==='err'?'⚠':'<span class="spin"></span>'; b.onclick=function(){ tocPhoto(p,b); }; pics.appendChild(b); });
-  tocMsg(); rows.innerHTML=''; var it=tocItems(); if(TOC.kind==='imp'&&it.length){ var bx=document.createElement('div'); bx.id='impTo'; rows.appendChild(bx); impTo(); } it.forEach(function(o,n){ rows.appendChild(tocRow(o,n,it)); }); $('tocOk').disabled=busy||!it.length; }
+  (TOC.kind==='imp'?TOC.photos.map(function(p,i){ return p.saved?-1:i; }).filter(function(i){ return i>=0; }):TOCSCAN.order(TOC.photos)).forEach(function(i){ var p=TOC.photos[i], b=document.createElement('button'); b.type='button'; b.className='tocpic '+p.state; b.title=T('사진 보기·모서리 맞추기'); if(p.thumb&&p.state!=='stop') b.appendChild(p.thumb); else b.innerHTML=p.state==='err'?'⚠':p.state==='stop'?'⏸':'<span class="spin"></span>'; b.onclick=function(){ tocPhoto(p,b); }; pics.appendChild(b); });
+  tocMsg(); rows.innerHTML=''; var it=tocItems(); if(TOC.kind==='imp'&&it.length){ var bx=document.createElement('div'); bx.id='impTo'; rows.appendChild(bx); impTo(); } it.forEach(function(o,n){ rows.appendChild(tocRow(o,n,it)); }); $('tocOk').disabled=busy||!it.length; $('tocOk').classList.toggle('hide',busy); $('tocStop').classList.toggle('hide',!busy); $('tocLang').disabled=busy; }
 /** 항목이 들어 있는 사진의 목록 */
 function tocHome(o){ return TOC.photos.map(function(p){ return p.items; }).find(function(a){ return a.indexOf(o)>=0; }); }
 function tocRow(o,n,all){
@@ -3873,7 +3993,7 @@ function tocRow(o,n,all){
   d.appendChild(r); return d; }
 /** 사진을 누르면: 모서리 맞추기, 다시 찍기, 빼기 */
 function tocPhoto(p,anchor){
-  showMenu([{ic:'▱',label:T('모서리 맞춰 다시 읽기'),fn:function(){ tocCrop(p); }},{ic:'🗑',label:T('이 사진 빼기'),fn:function(){ var i=TOC.photos.indexOf(p); if(i>=0) TOC.photos.splice(i,1); tocDraw(); }}],anchor); }
+  showMenu((p.state==='stop'?[{ic:'↻',label:T('다시 읽기'),fn:function(){ p.items=[]; p.state='wait'; tocDraw(); tocRun(); }}]:[]).concat([{ic:'▱',label:T('모서리 맞춰 다시 읽기'),fn:function(){ tocCrop(p); }},{ic:'🗑',label:T('이 사진 빼기'),fn:function(){ var i=TOC.photos.indexOf(p); if(i>=0) TOC.photos.splice(i,1); tocDraw(); }}]),anchor); }
 function tocCrop(p){
   if(p.state==='run'||p.state==='wait'){ toast(T('이 사진을 읽고 있습니다. 잠시만 기다려 주세요')); return; }
   openCrop(p.blob,{toc:{imp:TOC.kind==='imp',q:p.q||p.auto,auto:p.auto,done:function(q,blob){ p.q=q; if(blob){ p.blob=blob; p.auto=null; } p.items=[]; p.thumb=null; p.state='wait'; tocDraw(); tocRun(); }}}); }
@@ -3901,7 +4021,7 @@ function impTo(){
 /** 저장해 둔 판권 내용을 사진 없이 다시 견줌 */
 function impCompare(){
   if(!ST.draft) return; TOC={key:ST.draft,kind:'imp',saved:true,photos:[{state:'done',saved:true,items:IMPRINT.items($('f_imprint').value)}],items:null,busy:0,put:{}};
-  $('tocTitle').textContent=T('기본 정보와 비교'); $('tocOk').textContent=T('✓ 이 내용 넣기'); showOv('tocOv'); tocDraw(); }
+  $('tocTitle').textContent=T('기본 정보와 비교'); $('tocOk').textContent=T('✓ 이 내용 넣기'); tocLangLabel(); showOv('tocOv'); tocDraw(); }
 async function impApply(){
   var txt=IMPRINT.format(tocItems()), old=$('f_imprint').value.trim(), put=impPlan(tocItems(),TOC.put).filter(function(x){ return x.on&&!x.same; }), view=PG.mode==='view'&&ST.editingId, key=ST.draft; if(!txt) return;
   if(old&&old!==txt&&!TOC.saved){ var w=await pickOne(T('이미 판권 내용이 있습니다. 어떻게 할까요?'),[{label:T('새로 읽은 내용으로 바꾸기'),value:'r'},{label:T('지금 내용 뒤에 붙이기'),value:'a'}]); if(!w) return; if(w==='a') txt=old+'\n'+txt; }
@@ -3927,7 +4047,7 @@ function initToc(){
   $('impQuick').onclick=$('impShot').onclick=function(){ tocOpen(false,'imp'); }; $('impCmp').onclick=impCompare; $('impPick').onclick=function(){ tocOpen(true,'imp'); };
   $('tocShot').onclick=function(){ tocOpen(false); }; $('tocPick').onclick=function(){ tocOpen(true); };
   $('tocMore').onclick=function(){ $('tocShotF').value=''; $('tocShotF').click(); }; $('tocMoreP').onclick=function(){ $('tocPickF').value=''; $('tocPickF').click(); };
-  $('tocShotF').onchange=$('tocPickF').onchange=function(){ tocAdd(this.files); }; $('tocX').onclick=tocClose; $('tocOk').onclick=tocApply; $('f_toc').addEventListener('input',tocQ);
+  $('tocShotF').onchange=$('tocPickF').onchange=function(){ tocAdd(this.files); }; $('tocX').onclick=tocClose; $('tocStop').onclick=function(){ tocStop(TOC,false); }; $('tocLang').onclick=tocLangAsk; $('tocOk').onclick=tocApply; $('f_toc').addEventListener('input',tocQ);
   $('tocQuick').onclick=function(){ tocOpen(false); }; $('tocHas').onclick=function(){ dtab(true); $('dtToc').closest('.dtab').scrollIntoView({block:'start',behavior:'smooth'}); }; }
 
 /* ---------- 표지로 등록: 표지 촬영 → 글자 읽기 → 조회처에서 책 찾기 → 빈칸 채우기 ----------
@@ -3935,8 +4055,22 @@ function initToc(){
    COV={items:[후보], put:{칸:우리가 넣은 값}} 사람이 고친 칸(값이 put과 다름)은 덮어쓰지 않음 */
 var COV={items:[],put:{}};
 function touchPhone(){ return isNative()||(window.matchMedia&&matchMedia('(pointer:coarse)').matches); }
+/* ---------- 바코드로 찾은 책에 표지가 없을 때: 기본 정보 → 표지 찍기 → 기본 정보 ----------
+   COVW={dr:지켜보는 책(ST.draft), typed:사람이 칸을 고쳤는지} */
+var COVW={dr:null};
+/** 표지 그림이 뜨는지 지켜봄. 그림이 하나도 없거나, 모두 깨졌거나, 8초 동안 안 뜨면 coverNeed */
+function coverWatch(){ var dr=ST.draft; COVW={dr:dr,typed:false}; if(!dr.coverAlts.length){ coverNeed(dr); return; } setTimeout(function(){ if(COVW.dr===dr&&ST.draft===dr) coverNeed(dr); },8000); }
+function coverSeen(dr){ if(ST.draft!==dr) return; $('covNeed').classList.add('hide'); if(COVW.dr===dr){ COVW.dr=null; if($('bookPage').classList.contains('shooting')){ stopCamera(); toast(T('표지 그림을 찾았습니다')); } } }
+function coverNeed(dr){ if(!dr||COVW.dr!==dr||ST.draft!==dr||ST.editingId||!PG.reg) return; COVW.dr=dr.coverAlts.length?dr:null; $('covNeed').classList.remove('hide');
+  if(touchPhone()&&!COVW.typed&&!COVW.asked&&!LAYERS.some(function(l){ return l.id!=='bookPage'; })) { COVW.asked=true; coverShoot(false); } }
+/** 기본 정보를 그대로 둔 채 표지 카메라만 보임. 뒤로·건너뛰기는 기본 정보로 */
+async function coverShoot(tap){ var dr=ST.draft; if(!dr) return; ST.cov=null;
+  if(tap&&!touchPhone()&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ $('coverPick').value=''; $('coverPick').click(); return; }
+  $('shootTitle').textContent=$('f_title').value.trim()||($('f_isbn').value?'ISBN '+$('f_isbn').value:T('새 책')); $('bookPage').classList.add('shooting'); openLayer('shoot',function(){ stopCamera(); }); $('pageBody').scrollTop=0;
+  if(await startCamera('shot',!tap)) return; if(ST.draft!==dr||CAM.stream) return; shootOff(); if(tap){ $('coverFile').value=''; $('coverFile').click(); } }
+function shootOff(){ if(!$('bookPage').classList.contains('shooting')) return; $('bookPage').classList.remove('shooting'); closeLayer('shoot'); setTimeout(function(){ if(ST.draft) toEditor(); },0); }
 function covClear(){ COV={items:[],put:{}}; $('covFind').innerHTML=''; $('ocrList').classList.remove('hide'); }
-/** 새 책 등록의 첫 화면. 휴대폰은 바로 카메라, PC는 단추로 */
+/** 「📷 표지」를 눌렀을 때. 휴대폰은 바로 카메라, PC는 단추로 */
 async function startCover(tap){
   ST.shotIsbn=''; ST.cov={photo:''}; setStatus('');
   if(tap||touchPhone()){
@@ -4032,12 +4166,12 @@ async function cocrPage(w,cv,k){ var s=[]; for(var i=0;i<2;i++) s.push(await ocr
 /** cv=표지, base=한글·영문으로 읽은 줄, lang=사람이 고른 언어('' 자동). 더 나은 결과가 있을 때만 {lines,lang}, 아니면 null. 엔진을 못 켜면 err */
 async function foreignRead(cv,base,my,lang){
   var x=cv.getContext('2d'), F=HANJA.findLines({w:cv.width,h:cv.height,data:x.getImageData(0,0,cv.width,cv.height).data}), ls=F.lines.slice(0,12), best=null, err=null;
-  if(!ls.length||!lang&&!HANJA.need(F,base,C.ocrPick(base))) return null;
-  await hanjaData(); var ks=lang?[lang]:HANJA.square(ls)?['han','jpn','chi_sim','rus']:['rus','ell'];
+  if(!ls.length||!lang&&(!ocrExtra().length||!HANJA.need(F,base,C.ocrPick(base)))) return null;
+  await hanjaData(); var sq=HANJA.square(ls), ks=lang?[lang]:ocrExtra().filter(function(k){ return sq===/^(han|jpn|chi_)/.test(k); }); // 자동은 사용자가 고른 언어만, 글자 모양(네모꼴인지)에 맞는 것으로
   for(var i=0;i<ks.length;i++){ var k=ks[i], w;
     if(my!==OCR.seq) return null;
-    $('ocrMsg').innerHTML='<span class="spin"></span>'+(k==='han'?T('한자를 읽는 중…'):T('{0} 글자를 읽는 중… (처음 한 번은 내려받습니다)',[OCR_LANGS.find(function(z){ return z[0]===k; })[1]]));
-    try{ w=await cocrWorker(k); }catch(e){ err=e; continue; }
+    $('ocrMsg').innerHTML='<span class="spin"></span>'+(k==='han'?T('한자를 읽는 중…'):T('{0} 글자를 읽는 중… (처음 한 번은 내려받습니다)',[ocrLName(k)]));
+    try{ w=await ocrReady(function(){ return cocrWorker(k); }); }catch(e){ if(e.stopped) throw e; err=e; continue; }
     var out=[], top=0; if(!/^(han|jpn|chi_sim)$/.test(k)){ out=await cocrPage(w,cv,k); if(out.length) top=Math.max.apply(null,out.map(function(l){ return l.conf*Math.min(1,l.h/out.reduce(function(m,o){ return Math.max(m,o.h); },1)+0.4); })); }
     else for(var j=0;j<ls.length;j++){ if(my!==OCR.seq) return null; if(j>=6&&!top) break; var l=ls[j], r=await cocrLine(w,F,l,k,l.h<ls[0].h*0.6); if(!HANJA.good(r,k,l)) continue; out.push({text:HANJA.space(r.t),conf:r.c,x0:l.x0,y0:l.y0,x1:l.x1,y1:l.y1,h:l.h}); if(r.t.length>1) top=Math.max(top,r.c*Math.min(1,l.h/ls[0].h+0.4)); }
     if(out.length&&(!best||top>best.top+5)) best={top:top,lines:out,lang:k}; if(top>=78) break; }
@@ -4054,12 +4188,12 @@ function yomiSync(){ var t=$('f_title').value, e=$('f_yomi'), han=HANJA.script(t
    (알라딘·네이버·카카오 책 API는 2026년 종료되어 조회에서 제외)
    ===================================================================== */
 'use strict';
-var APP_VERSION='9.0';
+var APP_VERSION='9.1';
 var C=Core;
 
 /* ---------- 상태 ---------- */
 var BOOKS=[], LISTS={shelves:[],categories:[],updatedAt:0}, DELETED={};
-var SETTINGS={aladinKey:'',kakaoKey:'',naverId:'',naverSecret:'',nlKey:'',googleKey:'',yesKey:'',d4lKey:'',yesMode:'fallback',cloudCfg:'',cloudRefresh:'',cloudUid:'',cloudEmail:'',proxy:'',scanMode:'auto',need:2,beep:true,cont:false};
+var SETTINGS={aladinKey:'',kakaoKey:'',naverId:'',naverSecret:'',nlKey:'',googleKey:'',yesKey:'',d4lKey:'',yesMode:'fallback',cloudCfg:'',cloudRefresh:'',cloudUid:'',cloudEmail:'',proxy:'',scanMode:'auto',need:2,beep:true,cont:false,ocrLangs:null};
 var ST={editingId:null,draft:null,coverIdx:0,rating:0,shelf:'',category:'',fk:null,fv:null,
   libQ:'',sort:'createdAt',dir:'desc',view:'grid',tab:'books',statK:'shelf',sel:null,cands:[]};
 var PG={reg:false,mode:'view'};
@@ -4346,15 +4480,25 @@ function getNativeScanner(){
   var c=window.Capacitor; if(!isNative()) return null;
   try{ return (c.Plugins&&c.Plugins.BarcodeScanner)||(c.registerPlugin?c.registerPlugin('BarcodeScanner'):null); }catch(e){ return null; }
 }
-async function startScan(){
+/** loop=연속 등록에서 저절로 다시 연 것(취소하면 그대로 멈춤). 카메라를 못 열면 false */
+async function startScan(loop){
   if(ST.cov) stopCamera();
   ST.consensus=new C.Consensus(+SETTINGS.need||2,2500);
   if(SETTINGS.scanMode!=='web'){
     var r=await nativeScan();
+    if(r==='cancel'&&loop!==true&&SETTINGS.scanMode!=='native'){ CAM.soon=true; return startCamera(); } // 바코드가 없어 구글 스캐너를 닫음: 앱 카메라로 바코드와 인쇄된 숫자를 함께 찾음
     if(r==='done'||r==='cancel'||r==='pending') return;
     if(SETTINGS.scanMode==='native'){ setStatus(T('구글 스캐너를 사용할 수 없습니다. 환경설정에서 스캔 방식을 "자동"으로 바꾸세요.'),'err'); return; }
   }
-  startCamera();
+  return startCamera();
+}
+/** 새 책 등록의 첫 화면: 바코드. 휴대폰은 바로 카메라, PC는 단추로(USB 스캐너는 입력 칸으로 들어옴) */
+async function startReg(){
+  var phone=touchPhone(), my=lookupSeq; if(phone&&await startScan()!==false) return;
+  if(my!==lookupSeq||!$('bookPage').classList.contains('show')||$('editor').classList.contains('show')) return;
+  setStatus((phone?$('status').innerHTML:'<b>'+T('책 뒤표지의 바코드를 읽어 주세요')+'</b><br>'+T('바코드 스캐너로 찍거나 위 칸에 ISBN을 적어도 됩니다. 바코드가 없으면 인쇄된 ISBN 숫자를 찍으세요.'))+'<div class="failbtns"><button class="pill on" id="regScan">'+(phone?T('📷 사진 찍어 읽기'):T('▥ 카메라로 바코드 스캔'))+'</button><button class="pill" id="regPhoto">'+T('🖼 사진에서 찾기')+'</button><button class="pill" id="regCover">'+T('📷 표지로 찾기')+'</button></div>',phone?'err':'');
+  $('regScan').onclick=function(){ if(phone){ $('numFile').value=''; $('numFile').click(); } else startScan(); }; $('regPhoto').onclick=$('btnPhoto').onclick; $('regCover').onclick=function(){ startCover(true); };
+  if(!phone) setTimeout(function(){ if($('regScan')) $('q').focus(); },150);
 }
 async function nativeScan(){
   var BS=getNativeScanner(); if(!BS) return 'na';
@@ -4382,6 +4526,7 @@ async function nativeScan(){
 
 /* ---------- 내장 카메라 스캔 ---------- */
 var CAM_NUM_SAY=function(){ return T('ISBN 숫자가 적힌 줄을 사각형 안에 맞추세요'); };
+var CAM_BOTH_SAY=function(){ return T('바코드가 없으면 인쇄된 ISBN 숫자를 사각형 안에 비추세요'); };
 var CAM={stream:null,track:null,facing:'environment',mode:'scan',seq:0,timer:null,busy:false,frame:0,canvas:null,torch:false};
 /** mode: scan(바코드) | num(인쇄된 ISBN 숫자) | shot(표지 촬영). quiet=자동으로 연 경우 — 실패해도 화면의 안내를 덮지 않음. 열렸으면 true */
 async function startCamera(mode,quiet){
@@ -4428,7 +4573,7 @@ async function startCamera(mode,quiet){
   if(!getDetector()) zxPrepare().catch(function(){ if(!getDetector()) say(T('바코드 인식기를 불러오지 못했습니다. ISBN을 직접 입력하세요.'),'err'); });
   CAM.canvas=CAM.canvas||document.createElement('canvas');
   CAM.busy=false; CAM.frame=0;
-  CAM.timer=setInterval(scanTick,180); return true;
+  CAM.timer=setInterval(scanTick,180); var me=CAM.seq; setTimeout(function(){ if(me===CAM.seq&&CAM.stream) numLoop(me,true); },CAM.soon?300:3500); CAM.soon=false; return true; // 바코드가 안 잡히면 같은 자리에서 인쇄된 ISBN 숫자도 읽음
 }
 async function scanTick(){
   if(CAM.busy||!CAM.stream) return;
@@ -4465,7 +4610,7 @@ function stopCamera(keepBox){
   if(CAM.stream){ CAM.stream.getTracks().forEach(function(t){ try{t.stop();}catch(e){} }); }
   CAM.stream=null; CAM.track=null; CAM.torch=false; $('camTorch').classList.remove('on');
   var v=$('video'); try{ v.pause(); }catch(e){} v.srcObject=null;
-  if(!keepBox) $('camWrap').classList.remove('show');
+  if(!keepBox){ $('camWrap').classList.remove('show'); shootOff(); }
 }
 async function toggleTorch(){ if(!CAM.track) return; CAM.torch=!CAM.torch;
   try{ await CAM.track.applyConstraints({advanced:[{torch:CAM.torch}]}); $('camTorch').classList.toggle('on',CAM.torch); }catch(e){ toast(T('플래시를 켤 수 없습니다')); } }
@@ -4519,10 +4664,11 @@ function cutCanvas(src,box,tw,th){ var c=document.createElement('canvas'); c.wid
 function roiBox(v){
   var b=$('cameraBox').getBoundingClientRect(), r=$('roi').getBoundingClientRect(), k=Math.max(b.width/v.videoWidth,b.height/v.videoHeight), ox=(b.width-v.videoWidth*k)/2, oy=(b.height-v.videoHeight*k)/2;
   var x=Math.max(0,(r.left-b.left-ox)/k), y=Math.max(0,(r.top-b.top-oy)/k); return [x,y,Math.min(v.videoWidth-x,r.width/k),Math.min(v.videoHeight-y,r.height/k)]; }
-async function numLoop(my){
-  var v=$('video'), t0=Date.now(), n=0;
-  try{ await ocrWorker(); }catch(e){ if(my===CAM.seq){ stopCamera(); setStatus(numEngineErr(),'err'); } return; }
-  if(my!==CAM.seq) return; $('camRead').textContent=CAM_NUM_SAY();
+/** soft=바코드 스캔 중에 함께 도는 숫자 읽기: 실패해도 조용히, 바코드 안내를 덮지 않음 */
+async function numLoop(my,soft){
+  var v=$('video'), t0=Date.now(), n=0; if(soft) NUM.votes={};
+  try{ await ocrReady(); }catch(e){ if(soft) return; if(my===CAM.seq){ stopCamera(); setStatus(numEngineErr(),'err'); } return; }
+  if(my!==CAM.seq) return; $('camRead').textContent=soft?CAM_BOTH_SAY():CAM_NUM_SAY();
   while(my===CAM.seq&&CAM.stream){
     if(!v.videoWidth){ await new Promise(function(z){ setTimeout(z,120); }); continue; }
     var full=cutCanvas(v,[0,0,v.videoWidth,v.videoHeight],v.videoWidth), bx=roiBox(v), cv=cutCanvas(full,bx,Math.min(1600,Math.max(1100,bx[2]))), ls;
@@ -4535,10 +4681,10 @@ async function numLoop(my){
       if(hits.every(function(x){ return NUM.votes[x.isbn].n>=2; })){
         feedback(); stopCamera(); $('roi').classList.remove('hit');
         var pick=hits.length>1?await chooseNum(hits):h; if(!pick) return;
-        numFound(pick.isbn,(NUM.votes[pick.isbn]||{}).add||pick.addCode,full); return; }
-    } else { $('roi').classList.remove('hit');
+        numFound(pick.isbn,(NUM.votes[pick.isbn]||{}).add||pick.addCode,soft?null:full); return; }
+    } else if(!soft){ $('roi').classList.remove('hit');
       $('camRead').textContent=r.bad.length?T('{0} — 검산이 맞지 않아 다시 읽는 중',[r.bad[0].digits]):Date.now()-t0>9000?T('잘 안 읽히면 더 가까이 비추거나 아래 단추로 찍으세요'):CAM_NUM_SAY(); }
-    await new Promise(function(z){ setTimeout(z,60); });
+    await new Promise(function(z){ setTimeout(z,soft?250:60); });
   }
 }
 function numEngineErr(){ return T('글자 읽기 엔진을 준비하지 못했습니다({0}). ISBN 숫자를 위 칸에 직접 적어 주세요.',[isNative()||navigator.onLine!==false?T('엔진 준비 실패'):T('인터넷 연결 필요')]); }
@@ -4573,7 +4719,7 @@ async function numFromPhoto(img,reject){
   try{ await ocrWorker(); }catch(e){ if(my===lookupSeq) setStatus((reject?reject+'<br>':'')+numEngineErr(),'err'); return; }
   // 똑바로 두 크기 → 그래도 없으면 조금씩, 그다음 옆으로 돌려서
   var plan=[[0,2000],[0,3000],[6,2000],[-6,2000],[90,1800],[270,1800],[180,1800]];
-  for(var i=0;i<plan.length&&!res;i++){
+  for(var i=0,t0=Date.now();i<plan.length&&!res&&(!i||Date.now()-t0<30000);i++){ // 너무 오래 걸리면 그만 찾음
     if(i===1&&L<=2000) continue;
     var c=draw(plan[i][0],plan[i][1]), s=[], r=null;
     for(var j=0;j<(i<2?2:1);j++){ s.push(await ocrLock(function(){ return ocrOnce(c,j?'3':'11'); })); if(my!==lookupSeq) return; r=C.isbnFromOcr(s); if(r.list.length&&j) break; }
@@ -4721,14 +4867,14 @@ async function handleISBN(isbn,opts){
   ST.dupOk=null; if(!opts.typed) setGoods(''); // 새로 스캔한 책이면 앞 책의 상품 번호는 버림
   var dup=BOOKS.find(function(b){ return b.isbn===isbn; });
   if(dup && !opts.forceNew){
-    var ad=await askDupRegister(dup); if(ad==='q'){ if(my===lookupSeq){ resetReg(); setStatus(T('✔ 「{0}」 저장 — 다음 책을 비추세요',[esc(dup.title)]),'ok'); if(SETTINGS.cont) setTimeout(startScan,350); } return; }
+    var ad=await askDupRegister(dup); if(ad==='q'){ if(my===lookupSeq){ resetReg(); setStatus(T('✔ 「{0}」 저장 — 다음 책을 비추세요',[esc(dup.title)]),'ok'); if(SETTINGS.cont) setTimeout(function(){ startScan(true); },350); } return; }
     if(!ad){ if(my!==lookupSeq) return; showExisting(dup); setStatus(T('이미 등록된 책 — 중복 등록하지 않고 그 책을 열었습니다.'),'warn'); $('diag').innerHTML=''; return; }
     if(my!==lookupSeq) return; ST.dupOk=isbn; }
   setStep(2); setStatus('<span class="spin"></span>'+T('{0} 도서정보 조회 중… (여러 곳 동시 조회)',[isbn]),'load');
   var r; try{ r=await lookupISBN(isbn,opts); }catch(e){ r={book:null,diag:{}}; }
   if(my!==lookupSeq) return;
   renderDiag('diag',r.diag,!!r.book);
-  if(r.book){ setStatus('✔ '+esc(r.book.title),'ok'); openEditor(null,pageFill(r.book)); return; }
+  if(r.book){ setStatus('✔ '+esc(r.book.title),'ok'); openEditor(null,pageFill(r.book),{cov:true}); return; }
   if(ST.page&&ST.page.isbn===isbn&&ST.page.job){ setStatus('<span class="spin"></span>'+T('조회처에 없는 책입니다. 찍은 면에서 제목·출판사를 읽는 중…'),'load'); await Promise.race([ST.page.job,new Promise(function(z){ setTimeout(z,15000); })]); if(my!==lookupSeq) return; }
   showNotFound(isbn,r.diag,!opts.typed);
 }
@@ -4745,7 +4891,7 @@ function showNotFound(isbn,diag,auto){
   $('failWeb').onclick=function(){ openWebFind(isbn); };
   $('failTitle').onclick=function(){ stopCamera(); $('q').value=''; $('q').placeholder=T('책 제목을 입력하세요'); $('q').focus(); };
   if(auto&&ST.cov&&ST.cov.photo){ openEditor(null,pageFill(Object.assign({isbn:isbn},ST.cov.pre||{}))); return; } // 표지는 이미 찍었음
-  if(auto&&why.answered&&!has) startShot(isbn,true); // 스캔해서 온 경우 바로 표지 촬영으로 이어 줌
+  if(auto&&(why.answered||has)){ openEditor(null,pageFill({isbn:isbn},true),{noFocus:true,cov:true}); if(!has) $('dupNote').textContent=[T('ISBN은 읽었지만 조회처에 없는 책입니다. 표지를 찍으면 제목을 읽어 채웁니다.'),$('dupNote').textContent].filter(Boolean).join(' '); } // 스캔해서 온 경우: 기본 정보 → 표지가 없으니 표지 찍기
 }
 /* ---------- 표지 촬영으로 등록: 촬영 → 모서리 보정 → 제목 읽기 ---------- */
 async function startShot(isbn,auto){
@@ -4756,8 +4902,9 @@ async function startShot(isbn,auto){
 }
 async function takeShot(){
   var v=$('video'); if(!CAM.stream||!v.videoWidth){ toast(T('카메라가 준비되면 다시 눌러 주세요')); return; }
-  var c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); feedback(); stopCamera();
+  var c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); feedback(); var dr=$('bookPage').classList.contains('shooting')&&ST.draft; stopCamera();
   var blob=await new Promise(function(res){ c.toBlob(res,'image/jpeg',0.94); });
+  if(dr){ if(ST.draft!==dr) return; if(blob) await openCrop(blob); else toast(T('사진을 만들지 못했습니다. 표지 넣기로 다시 찍어 주세요')); return; } // 기본 정보에서 온 표지 찍기: 채운 내용은 그대로
   if(ST.cov){ var sq=lookupSeq; if(await covBarcode(c)) return; if(sq!==lookupSeq||!$('bookPage').classList.contains('show')) return; }
   openEditor(null,pageFill({isbn:ST.shotIsbn||''},true),{noFocus:true}); if(blob) await openCrop(blob); else toast(T('사진을 만들지 못했습니다. 표지 넣기로 다시 찍어 주세요'));
 }
@@ -4843,7 +4990,7 @@ async function pickCand(i){
     if(dup) ST.dupOk=b.isbn;
     setStatus('<span class="spin"></span>'+T('선택한 책의 상세정보·큰 표지 가져오는 중…'),'load');
     var r=await lookupISBN(b.isbn);
-    if(r.book){ var m=r.book; m.coverAlts=C.uniq((m.coverAlts||[]).concat(b.covers||[])); if(!m.cover)m.cover=m.coverAlts[0]||''; setStatus('✔ '+esc(m.title),'ok'); openEditor(null,m); return; }
+    if(r.book){ var m=r.book; m.coverAlts=C.uniq((m.coverAlts||[]).concat(b.covers||[])); if(!m.cover)m.cover=m.coverAlts[0]||''; setStatus('✔ '+esc(m.title),'ok'); openEditor(null,m,{cov:true}); return; }
   }
   setStatus('','');
   openEditor(null,{title:b.title,author:b.author,translator:b.translator,publisher:b.publisher,pubDate:b.pubDate,description:b.description,
@@ -4885,13 +5032,14 @@ function closePage(){
 }
 function resetReg(){ ST.page=null; ST.cov=null; setGoods(''); $('q').value=''; $('q').placeholder=T('ISBN 또는 제목·저자'); $('cands').innerHTML=''; $('diag').innerHTML=''; setStatus(''); setStep(1); }
 function keyHintUpdate(){ var none=KO&&!SETTINGS.yesKey&&!SETTINGS.d4lKey&&!SETTINGS.nlKey; $('keyHint').classList.toggle('hide',!none); }
-/** how: cover(표지부터) | scan | photo | net | manual | none */
+/** how: reg(기본: 바코드부터) | cover(표지부터) | scan | photo | net | manual | none */
 function openRegister(how){
-  exitSel();
+  exitSel(); stopCamera();
   PG.reg=true; PG.mode='edit'; ST.editingId=null;
   $('editor').classList.remove('show'); $('regZone').classList.remove('hide'); resetReg(); keyHintUpdate();
   applyMode(); openPage(); $('pageBody').scrollTop=0;
-  if(how==='cover') startCover();
+  if(how==='reg') startReg();
+  else if(how==='cover') startCover();
   else if(how==='scan') startScan();
   else if(how==='num') startNum();
   else if(how==='photo'){ $('photoFile').value=''; $('photoFile').click(); }
@@ -4940,16 +5088,19 @@ function openEditor(id,prefill,o){
   var into=id?null:ST.regIn||(ST.fk&&ST.fv?{key:ST.fk,val:ST.fv}:null); // 폴더에서 「등록」을 눌렀으면 그 폴더로
   ST.shelf=b.shelf&&!(b._pub&&into&&into.key==='shelf')&&(id||allValues('shelf').indexOf(b.shelf)>=0)?b.shelf:(into&&into.key==='shelf'?into.val:'');
   ST.category=id?(b.category||''):(into&&into.key==='category'?into.val:tidyCat(b));
-  renderChips(); showCover(0);
+  COVW={dr:null}; $('covNeed').classList.add('hide'); renderChips(); showCover(0);
   srcShow(b,id);
   $('dupNote').textContent=[b._page?T('찍은 면에서 읽어 채운 내용이 있습니다. 글자가 맞는지 확인하세요.'):'',b._pub?pubNote(b._pub):''].filter(Boolean).join(' ');
   $('f_addCode').value=b.addCode||''; $('f_barcode').value=b.barcode||(!id&&PG.reg&&ST.goods)||''; $('f_barcode').closest('.f').classList.toggle('nobc',!$('f_barcode').value);
   clearInvalid();
   if(PG.reg) PG.mode='edit';
   dtab(!!b.toc&&!b.description); $('editor').classList.add('show'); setStep(3); applyMode();
-  if(PG.reg) setTimeout(function(){ var e=$('editor'); $('pageBody').scrollTo({top:Math.max(0,e.offsetTop-8),behavior:'smooth'}); },60);
+  if(PG.reg) setTimeout(function(){ toEditor(true); },60);
+  if(o&&o.cov) coverWatch();
   if(!b.title && PG.mode!=='view' && !(o&&o.noFocus)) setTimeout(function(){ if(!CROP) $('f_title').focus(); },250);
 }
+/** 기본 정보(표지)가 화면 맨 위에 오게 */
+function toEditor(smooth){ var p=$('pageBody'); p.scrollTo({top:Math.max(0,p.scrollTop+$('editor').getBoundingClientRect().top-p.getBoundingClientRect().top-4),behavior:smooth?'smooth':'auto'}); }
 function closeEditor(){
   ocrStop(); $('editor').classList.remove('show'); ST.editingId=null; ST.draft=null; setStep(1); applyMode();
 }
@@ -4957,10 +5108,10 @@ function showCover(i){
   if(!ST.draft) return; // 닫은 뒤 늦게 온 그림 오류
   var dr=ST.draft, alts=dr.coverAlts||[], img=$('edImg'), ph=$('edPh');
   $('cvRead').classList.toggle('hide',!alts.length||!/^data:/.test(alts[((i%alts.length)+alts.length)%alts.length]));
-  if(!alts.length){ img.style.display='none'; img.removeAttribute('src'); ph.style.display=''; ST.draft.cover=''; $('cvNext').disabled=true; return; }
+  if(!alts.length){ img.style.display='none'; img.removeAttribute('src'); ph.style.display=''; ST.draft.cover=''; $('cvNext').disabled=true; coverNeed(dr); return; }
   ST.coverIdx=((i%alts.length)+alts.length)%alts.length;
   img.onerror=function(){ if(ST.draft!==dr) return; alts.splice(ST.coverIdx,1); showCover(ST.coverIdx); };
-  img.onload=function(){ if(img.naturalWidth<40){ img.onerror(); return; } ph.style.display='none'; img.style.display=''; };
+  img.onload=function(){ if(img.naturalWidth<40){ img.onerror(); return; } ph.style.display='none'; img.style.display=''; coverSeen(dr); };
   img.src=alts[ST.coverIdx]; ST.draft.cover=alts[ST.coverIdx];
   $('cvNext').disabled=alts.length<2;
 }
@@ -5088,7 +5239,7 @@ async function saveEditor(){
   renderAll();
   if(PG.reg){
     closeEditor(); resetReg();
-    if(SETTINGS.cont){ setStatus(T('✔ 「{0}」 저장 — 다음 책을 비추세요',[esc(title)]),'ok'); setTimeout(viaCover?startCover:startScan,viaCover?900:350); }
+    if(SETTINGS.cont){ setStatus(T('✔ 「{0}」 저장 — 다음 책을 비추세요',[esc(title)]),'ok'); setTimeout(viaCover?startCover:function(){ startScan(true); },viaCover?900:350); }
     else { closePage(); flashBook(savedId); }
   } else { PG.mode='view'; openEditor(savedId); }
 }
@@ -5213,8 +5364,8 @@ var OCR_CDN='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/';
 function addScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=function(){ s.remove(); rej(new Error('글자 읽기 엔진을 받지 못했습니다')); }; document.head.appendChild(s); }); }
 function ocrWorker(){
   if(OCR.w) return OCR.w;
-  OCR.w=ocrMake(['kor','eng']).catch(function(e){ OCR.w=null; throw e; });
-  return OCR.w;
+  var m=ocrMain(), p=OCR.w=ocrMake(m).catch(function(e){ if(m.length<2||m[0]==='kor') throw e; return ocrMake(['eng']); }).catch(function(e){ if(OCR.w===p) OCR.w=null; throw e; }); // 기본 언어 자료를 못 받으면 영어만이라도
+  return p;
 }
 function ocrMake(langs){
   async function make(local){
@@ -5229,7 +5380,7 @@ function ocrMake(langs){
 }
 /** 읽기 엔진은 하나라 설정이 섞이지 않게 한 번에 한 작업씩 */
 var OCRQ=Promise.resolve();
-function ocrLock(fn){ var p=OCRQ.then(fn,fn); OCRQ=p.catch(function(){}); return p; }
+function ocrLock(fn){ var k=KILL, p=Promise.race([OCRQ.then(function(){ return k.dead?k.p:fn(); }),k.p]); OCRQ=p.catch(function(){}); return p; } // 멈추면(ocrKill) 기다리던 것도 모두 끝남
 /** 한 번 읽기 → 줄 목록. digits=숫자만 읽기 */
 async function ocrOnce(cv,psm,digits){
   var w=await ocrWorker(); await w.setParameters({tessedit_pageseg_mode:psm,tessedit_char_whitelist:digits?'0123456789-X ':''});
@@ -5240,18 +5391,20 @@ async function ocrOnce(cv,psm,digits){
 function ocrCanvas(cv){ return ocrLock(async function(){ return C.ocrLines([await ocrOnce(cv,'11'),await ocrOnce(cv,'6')]); }); }
 /** 등록 화면을 닫을 때: 읽던 것을 멈추고 한자·외국어 엔진을 끔 */
 function ocrStop(){ if(COCR.w){ OCR.seq++; cocrStop(); } OCR.canvas=null; }
-function ocrClose(){ OCR.seq++; OCR.lines=[]; OCR.canvas=null; OCR.put={}; cocrStop(); $('ocrLangBox').classList.add('hide'); covClear(); $('ocrBox').classList.add('hide'); $('ocrList').innerHTML=''; }
+function ocrClose(){ if(OCR.busy&&!(TOC&&TOC.busy)) ocrKill(); OCR.seq++; OCR.lines=[]; OCR.canvas=null; OCR.put={}; cocrStop(); $('ocrLangBox').classList.add('hide'); covClear(); $('ocrBox').classList.add('hide'); $('ocrList').innerHTML=''; }
 /** cv가 없으면 지금 표지(직접 찍은 사진)를 읽음. force=제목이 있어도 후보를 보여 줌 */
 async function readFromCover(cv,force,lang){
   var my=++OCR.seq, had=$('f_title').value.trim(), find=(!force||lang!=null)&&!had&&PG.reg&&!ST.editingId&&!$('f_isbn').value.trim(); covClear(); $('ocrBox').classList.remove('hide'); $('ocrList').innerHTML='';
   $('ocrMsg').innerHTML='<span class="spin"></span>'+T('표지에서 제목을 읽는 중… (처음 한 번은 조금 더 걸립니다)');
-  var lines;
+  var lines=null, off=null, late=false; OCR.busy=my;
   try{
     if(!cv){ var bmp=await loadBitmap(await (await fetch(ST.draft.cover)).blob()), k=Math.max(1,1400/Math.max(bmp.width,bmp.height)); cv=document.createElement('canvas'); cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k); cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); }
     OCR.canvas=cv; if(lang==null){ OCR.lang=''; $('ocrLang').value=''; } $('ocrLangBox').classList.add('hide');
+    if(!lang) await ocrReady(); if(my!==OCR.seq) return; off=ocrClock(lang?OCRT.load+OCRT.cover:OCRT.cover,function(){ if(my===OCR.seq) ocrKill(); });
     lines=lang?[]:await ocrCanvas(cv); if(my!==OCR.seq) return;
-    try{ var fx=await foreignRead(cv,lines,my,lang||''); if(fx&&fx.lines) lines=fx.lines; else if(fx&&fx.err&&lang) throw fx.err; }catch(e){ if(lang) throw e; console.warn('foreignRead',e); }
-  }catch(e){ if(my===OCR.seq) $('ocrLangBox').classList.remove('hide'); if(my===OCR.seq) $('ocrMsg').textContent=T('글자를 읽지 못했습니다({0}). 제목을 직접 적어 주세요.',[isNative()||navigator.onLine!==false?T('엔진 준비 실패'):T('인터넷 연결 필요')]); return; }
+    try{ var fx=await foreignRead(cv,lines,my,lang||''); if(fx&&fx.lines) lines=fx.lines; else if(fx&&fx.err&&lang) throw fx.err; }catch(e){ if(lang) throw e; if(e.stopped) late=true; else console.warn('foreignRead',e); }
+  }catch(e){ if(my===OCR.seq) $('ocrLangBox').classList.remove('hide'); if(my===OCR.seq) $('ocrMsg').textContent=e.stopped?T('시간이 오래 걸려 글자 읽기를 멈췄습니다. 제목을 직접 적거나 「제목 읽기」로 다시 읽어 주세요.'):T('글자를 읽지 못했습니다({0}). 제목을 직접 적어 주세요.',[isNative()||navigator.onLine!==false?T('엔진 준비 실패'):T('인터넷 연결 필요')]); return; }
+  finally{ if(off) off(); if(OCR.busy===my) OCR.busy=0; }
   if(my!==OCR.seq) return;
   $('ocrLangBox').classList.remove('hide');
   if(!lines.length){ $('ocrMsg').textContent=T('읽을 수 있는 글자를 찾지 못했습니다. 제목을 직접 적어 주세요.'); if(find) covSay('none'); else $('f_title').focus(); return; }
@@ -5260,6 +5413,7 @@ async function readFromCover(cv,force,lang){
   // 그 사이 손으로 적은 칸은 건드리지 않음
   ['title','author','publisher'].forEach(function(f){ if($('f_'+f).value.trim()) OCR.pick[f]=[]; else ocrPut(f); });
   $('ocrMsg').innerHTML=had||force&&!OCR.pick.title.length?T('표지에서 읽은 글자입니다. 단추를 눌러 칸에 넣으세요.'):T('표지에서 읽어 채웠습니다. <b>글자가 맞는지 확인</b>하고, 다르면 아래 단추로 바꾸세요.');
+  if(late) toast(T('시간이 오래 걸려 읽은 글자까지만 채웠습니다'));
   ocrDraw(); yomiSync(); if(find) await coverLookup();
 }
 /** 사람이 고른 언어로 다시 읽기. 앞에서 우리가 넣은 글자만 지우고 새로 채움 */
@@ -5693,7 +5847,7 @@ function moveCatTo(c,par,key){ // 트리에서 끌어 놓기·메뉴로 위치 �
   renderManage(); if($('editor').classList.contains('show')) renderChips(); toast('"'+NM(c)+'" → '+(par?catPath(par,key):T('맨 위'))); return true;
 }
 /** 이 폴더에 책 등록: 등록 화면에서 서재(카테고리)가 미리 골라져 있음 */
-function registerInto(key,val){ ST.regIn=val?{key:key,val:val}:null; $('addInto').textContent=val?T('넣을 곳: {0} › {1}',[keyName(key),catPath(val,key)]):''; $('addInto').classList.toggle('hide',!val); openRegister('cover'); }
+function registerInto(key,val){ ST.regIn=val?{key:key,val:val}:null; $('addInto').textContent=val?T('넣을 곳: {0} › {1}',[keyName(key),catPath(val,key)]):''; $('addInto').classList.toggle('hide',!val); openRegister('reg'); }
 function treeMenu(c,anchor){
   var key=TK, nm=keyName(key), n=countBy(key)[c]||0;
   var items=[{ic:'📖',label:T('여기에 책 등록'),fn:function(){ registerInto(key,c); }},
@@ -6420,7 +6574,7 @@ function bind(){
   document.querySelectorAll('#statTabs button').forEach(function(b){ b.onclick=function(){ ST.statK=b.dataset.k; renderStats(); }; });
   $('btnAdd').onclick=$('fab').onclick=function(){ var k=VIEWS[ST.tab]&&isTree(ST.tab)&&ST.tSel&&ST.tSel!=='\u0000none'?ST.tab:''; registerInto(k,k?ST.tSel:''); };
   $('btnCover').onclick=function(){ if(CAM.stream&&CAM.mode==='shot'){ stopCamera(); return; } if($('editor').classList.contains('show')){ closeEditor(); } resetReg(); $('pageBody').scrollTop=0; startCover(true); };
-  $('q').addEventListener('focus',function(){ if(CAM.stream&&CAM.mode==='shot') stopCamera(); });
+  $('q').addEventListener('focus',function(){ if(CAM.stream) stopCamera(); }); // 손으로 적기 시작하면 카메라를 끔(적는 사이에 다른 책이 읽히지 않게)
   $('btnSearch').onclick=function(){ switchTab('books'); var sb=$('searchBar'); if(sb.classList.contains('hide')){ sb.classList.remove('hide'); $('libQ').focus(); } else $('libQx').onclick(); };
   $('libQx').onclick=function(){ clearTimeout(LIBT); $('libQ').value=''; ST.libQ=''; $('searchBar').classList.add('hide'); renderLib(); };
   $('libQ').addEventListener('input',function(){ libSearch(false); });
@@ -6443,6 +6597,7 @@ function bind(){
   // 도서 화면
   $('pageBack').onclick=function(){ closePage(); };
   $('btnScan').onclick=function(){ if(CAM.stream&&CAM.mode==='scan'){ stopCamera(); setStatus(''); } else { stopCamera(); startScan(); } };
+  $('shootSkip').onclick=function(){ stopCamera(); }; $('shootPick').onclick=$('cnPick').onclick=function(){ stopCamera(); $('coverPick').value=''; $('coverPick').click(); }; $('cnShot').onclick=function(){ coverShoot(true); }; $('editor').addEventListener('input',function(){ COVW.typed=true; });
   $('btnNum').onclick=function(){ if(CAM.stream&&CAM.mode==='num'){ stopCamera(); setStatus(''); } else startNum(); };
   $('camSwap').onclick=function(){ if(CAM.mode==='num'||CAM.mode==='shot'){ stopCamera(); startScan(); } else startNum(); };
   $('numFile').onchange=function(){ if(this.files[0]) decodePhoto(this.files[0]); };
@@ -6455,7 +6610,7 @@ function bind(){
   $('keyHintGo').onclick=function(){ openSettings('find'); setTimeout(function(){ $('k_yes').scrollIntoView({block:'center'}); $('k_yes').focus(); },150); };
   $('contScan').onchange=function(){ SETTINGS.cont=this.checked; saveSettings(); };
   $('camClose').onclick=function(){ var sh=CAM.mode==='shot'; stopCamera(); if(!sh) setStatus(''); };
-  $('shotGo').onclick=function(){ if(CAM.mode==='num') takeNum(); else takeShot(); }; $('cvRead').onclick=function(){ readFromCover(null,true); }; $('ocrX').onclick=ocrClose; $('ocrLang').innerHTML=OCR_LANGS.map(function(x){ return '<option value="'+x[0]+'">'+(x[0]==='han'?T('한자·한글'):x[0]?x[1]:T('자동'))+'</option>'; }).join(''); $('ocrLang').onchange=function(){ ocrRelang(this.value); }; $('f_title').addEventListener('input',yomiSync); C.useHanja(HANJA); setTimeout(function(){ if(BOOKS.some(function(b){ return HANJA.has(b.title+b.author); })) hanjaData(); },1500);
+  $('shotGo').onclick=function(){ if(CAM.mode==='num') takeNum(); else takeShot(); }; $('cvRead').onclick=function(){ readFromCover(null,true); }; $('ocrX').onclick=ocrClose; $('ocrLang').innerHTML=(ocrBase()==='kor'?OCR_LANGS:[OCR_LANGS[0],['kor','한국어']].concat(OCR_LANGS.slice(1))).map(function(x){ return '<option value="'+x[0]+'">'+(x[0]==='han'?T('한자·한글'):x[0]?x[1]:T('자동'))+'</option>'; }).join(''); $('ocrLang').onchange=function(){ ocrRelang(this.value); }; $('f_title').addEventListener('input',yomiSync); C.useHanja(HANJA); setTimeout(function(){ if(BOOKS.some(function(b){ return HANJA.has(b.title+b.author); })) hanjaData(); },1500);
   $('f_isbn').addEventListener('change',function(){ if(!ST.editingId&&!$('f_publisher').value.trim()) pubFillForm(); });
   $('camFlip').onclick=function(){ CAM.facing=CAM.facing==='environment'?'user':'environment'; startCamera(CAM.mode); };
   $('camTorch').onclick=toggleTorch;

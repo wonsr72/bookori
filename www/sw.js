@@ -1,4 +1,4 @@
-const CACHE = 'seojaen-v9.0';
+const CACHE = 'seojaen-v9.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './manifest.en.webmanifest', './icon-192.png', './icon-512.png', './zxing-reader.js', './zxing_reader.wasm', './home/shelf1.webp', './home/shelf2.webp', './home/shelf3.webp', './home/shelf4.webp', './home/shelf5.webp', './home/shelf6.webp', './home/shelf7.webp', './home/shelf8.webp', './home/shelf9.webp', './home/shelf10.webp', './home/shelf11.webp', './home/shelf12.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));
