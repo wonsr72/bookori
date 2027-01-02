@@ -111,9 +111,11 @@ jobs:
           TAG="v$(node -p "require('./package.json').version")"
           cp seojaeN.apk bookneomi.apk
           cp seojaeN.apk bookori.apk   # v8.9까지 나눠 준 주소도 계속 열리게 같은 파일을 옛 이름으로도 올림
+          # 설치된 앱이 새 버전을 알아보는 파일(v9.2부터). APK와 늘 함께 올라가야 함
+          printf '{"version":"%s"}\n' "${TAG#v}" > app-version.json
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" bookneomi.apk bookori.apk --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" bookneomi.apk bookori.apk app-version.json --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" bookneomi.apk bookori.apk --latest --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" --title "책너미 $TAG" --notes "안드로이드용 책너미 앱 파일입니다. 설치 방법: https://mybookslibarary.netlify.app/install.html"
+            gh release create "$TAG" bookneomi.apk bookori.apk app-version.json --latest --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" --title "책너미 $TAG" --notes "안드로이드용 책너미 앱 파일입니다. 설치 방법: https://mybookslibarary.netlify.app/install.html"
           fi
           echo "받는 주소: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/bookneomi.apk" >> "$GITHUB_STEP_SUMMARY"
