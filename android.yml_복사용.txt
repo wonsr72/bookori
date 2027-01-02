@@ -54,6 +54,13 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      # 이 단계가 없으면 Capacitor 기본 아이콘이 들어갑니다.
+      - name: 책꽂이 앱 아이콘 넣기
+        run: |
+          RES=android/app/src/main/res
+          cp -R icon-res/. "$RES/"
+          cmp icon-res/mipmap-xxxhdpi/ic_launcher.png "$RES/mipmap-xxxhdpi/ic_launcher.png" || { echo "::error::앱 아이콘을 넣지 못했습니다. icon-res 폴더가 저장소에 있는지 보세요."; exit 1; }
+
       - name: 카메라 권한 + 구글 바코드 스캐너(ML Kit) 설정
         run: |
           MF=android/app/src/main/AndroidManifest.xml

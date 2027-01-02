@@ -951,7 +951,7 @@ html.pbson #pbBar{display:flex}
     <div class="keyrow"><input type="password" class="secret" id="k_d4l" placeholder="인증키" autocomplete="off" spellcheck="false" /><button type="button" class="eye" data-for="k_d4l">보기</button></div><div class="kst unset" id="st_d4l"></div></div>
 
   <div class="set-title krkey">③ YES24 오픈 API (최신 책·큰 표지, 보충용)</div>
-  <div class="set-item krkey"><b>API 키 (X-Api-Key)</b><div class="hint"><a href="https://developers.yes24.com" target="_blank">developers.yes24.com</a> 로그인 → 키 발급(무료, 바로 발급, 하루 5,000회). YES24 약관상 상품 정보는 오래 쌓아 두는 용도가 제한되므로, 기본값은 공공 자료에 없을 때만 보충하고 출처와 YES24 상품 링크를 함께 저장합니다.</div>
+  <div class="set-item krkey"><b>API 키 (X-Api-Key)</b><div class="hint"><a href="https://developers.yes24.com" target="_blank">developers.yes24.com</a> 로그인 → 키 발급(무료, 바로 발급, 하루 20,000회). YES24 약관상 상품 정보는 오래 쌓아 두는 용도가 제한되므로, 기본값은 공공 자료에 없을 때만 보충하고 출처와 YES24 상품 링크를 함께 저장합니다.</div>
     <div class="keyrow"><input type="password" class="secret" id="k_yes" placeholder="API 키" autocomplete="off" spellcheck="false" /><button type="button" class="eye" data-for="k_yes">보기</button></div><div class="kst unset" id="st_yes"></div>
     <b style="margin-top:8px">사용 방식</b>
     <select id="s_yesMode"><option value="fallback">공공 자료에 책·표지가 없을 때만 (권장)</option><option value="first">항상 함께 조회</option><option value="off">사용 안 함</option></select></div>
@@ -1007,7 +1007,7 @@ html.pbson #pbBar{display:flex}
       <div class="filebtns"><button class="pill" id="btnExport">⬇ 백업 내보내기</button><button class="pill" id="btnImport">⬆ 백업 불러오기</button><button class="pill" id="btnCsv">⬇ 엑셀로 내보내기</button><button class="pill" id="btnXls">⬆ 엑셀 업로드</button><button class="pill" id="btnClearCache">조회 캐시 비우기</button><button class="pill danger" id="btnWipe">전체 삭제</button></div>
     </div></div>
   <div class="updline hide" id="updLine"><span id="verLine"></span><button type="button" class="pill" id="updBtn"></button><span id="updMsg" role="status"></span></div>
-  <div style="font-size:11px;text-align:center;margin-top:4px"><a id="wxLine" href="https://api.met.no/" target="_blank" rel="noopener" style="color:var(--muted)">첫 화면의 날씨 자료: MET Norway</a></div>
+  <div style="font-size:11px;text-align:center;margin-top:4px"><a id="howLine" href="https://band.us/band/7468281/post/1268940516" target="_blank" rel="noopener" style="color:var(--muted);margin-right:10px">▶ 설치 방법 영상</a><a id="wxLine" href="https://api.met.no/" target="_blank" rel="noopener" style="color:var(--muted)">첫 화면의 날씨 자료: MET Norway</a></div>
   </div></div>
 </div></div>
 
@@ -3766,7 +3766,7 @@ async function stLeave(){ if(!confirm(T('연결을 끊을까요?\n책은 이 기
 function setRow(k){ document.querySelectorAll('#setRows .srow-w').forEach(function(w){ var on=w.dataset.row===k; w.classList.toggle('open',on); w.querySelector('.srow-h').setAttribute('aria-expanded',on); });
   if(k){ var w=document.querySelector('#setRows .srow-w[data-row='+k+']'), sh=document.querySelector('#setSheet .sheet'); if(w.getBoundingClientRect().bottom>sh.getBoundingClientRect().bottom) w.scrollIntoView({block:'start'}); } }
 function rowVals(){
-  var c=2+(SETTINGS.nlKey?1:0)+(SETTINGS.d4lKey?1:0)+(SETTINGS.yesKey&&SETTINGS.yesMode!=='off'?1:0)+(KO?0:4), o=$('s_scanMode').selectedOptions[0], t=THEME.read(), l=langList().filter(function(x){ return x[0]===LANG.code; })[0];
+  var c=2+(SOURCES.nl.need()?1:0)+(SOURCES.d4l.need()?1:0)+(SOURCES.yes24.need()?1:0)+(KO?0:4), o=$('s_scanMode').selectedOptions[0], t=THEME.read(), l=langList().filter(function(x){ return x[0]===LANG.code; })[0];
   $('rv_find').textContent=T('{0}곳 사용 중',[c]); $('rv_scan').textContent=o?o.textContent.replace(/\s*[(（].*$/,''):''; $('rv_lang').textContent=l?l[1]:''; $('rv_color').innerHTML='<i style="background:'+t.bg+'"></i><i style="background:'+t.ac+'"></i>'; }
 
 /* ---------- 화면 색 ---------- */
@@ -4248,8 +4248,9 @@ function initUpdate(){
    (알라딘·네이버·카카오 책 API는 2026년 종료되어 조회에서 제외)
    ===================================================================== */
 'use strict';
-var APP_VERSION='9.3';
+var APP_VERSION='9.4';
 var C=Core;
+var HOWTO_URL='https://band.us/band/7468281/post/1268940516'; // 설치 방법 영상(운영자의 밴드 글). install.html에도 같은 주소가 있음
 
 /* ---------- 상태 ---------- */
 var BOOKS=[], LISTS={shelves:[],categories:[],updatedAt:0}, DELETED={};
@@ -4373,42 +4374,58 @@ function parseJSONLoose(t){ try{ return JSON.parse(t); }catch(e){}
   var s=t.indexOf('{'), e2=t.lastIndexOf('}'); if(s>=0&&e2>s) return JSON.parse(t.slice(s,e2+1).replace(/;\s*$/,'')); throw new Error('응답 형식 오류'); }
 function fetchJSON(url,opt,timeout){ return fetchText(url,opt,timeout).then(parseJSONLoose); }
 
+/* ---------- 함께 쓰는 조회 서버 (server/book-lookup) ----------
+   새로 설치한 앱에는 키가 없으므로 운영자 키를 둔 서버에 대신 물어봄. 키는 서버에만 있고 앱에는 오지 않음.
+   내 키가 있으면 내 키가 먼저. 단, 웹에서 내 키만으로는 브라우저 보안(CORS)에 막히므로 그때도 서버를 씀 */
+var SHARE={map:{},known:false,p:null}, OWN_KEY={nl:'nlKey',d4l:'d4lKey',yes24:'yesKey',google:'googleKey'};
+try{ SHARE.map=JSON.parse(localStorage.getItem('seojaen:share')||'{}')||{}; }catch(e){}
+function shareURL(op,q){ return window.MARKET_CFG.url+'/functions/v1/book-lookup?forceFunctionRegion=ap-northeast-2&op='+op+(q==null?'':'&q='+encodeURIComponent(q)); }
+function shareJSON(op,q){ return fetchJSON(shareURL(op,q),{headers:{apikey:window.MARKET_CFG.key}},12000).catch(function(e){ if(e&&e.status===424) throw new Error('키 오류(424)'); if(e&&(e.status===502||e.status===504)) throw new Error('시간초과'); throw e; }); }
+/** 앱을 열 때 한 번: 서버에 어느 곳의 키가 있는지. 실패하면 지난번에 안 것을 그대로 씀 */
+function shareInit(){ var G=window.MARKET_CFG||{}; if(!G.url||!G.key) return Promise.resolve();
+  SHARE.p=fetchJSON(shareURL('status'),{headers:{apikey:G.key}},6000).then(function(m){ SHARE.map={}; Object.keys(OWN_KEY).forEach(function(k){ SHARE.map[k]=m[k]===true; }); try{ localStorage.setItem('seojaen:share',JSON.stringify(SHARE.map)); }catch(e){} }).catch(function(){})
+    .then(function(){ SHARE.known=true; keyHintUpdate(); if($('setSheet').classList.contains('show')){ keyStatus(); rowVals(); } }); return SHARE.p; }
+function shareReady(){ return SHARE.known||!SHARE.p||Object.keys(SHARE.map).length?Promise.resolve():SHARE.p; }
+/** 이 조회처를 함께 쓰는 서버로 물어볼지 */
+function viaShare(k){ k=k==='nlh'?'nl':k; var own=!!SETTINGS[OWN_KEY[k]]; return !!SHARE.map[k]&&(!own||k!=='google'&&!isNative()&&!SETTINGS.proxy); }
+
 /* ---------- 소스별 조회 (각각 결과/오류를 남겨 진단 표시) ---------- */
 var SOURCES={
-  nl:{need:function(){return !!SETTINGS.nlKey;},
-    _q:function(params){ return fetchJSON('https://www.nl.go.kr/seoji/SearchApi.do?cert_key='+encodeURIComponent(SETTINGS.nlKey)+
-      '&result_style=json&page_no=1&page_size=20&'+params,null,10000).then(function(d){
+  nl:{need:function(){return !!SETTINGS.nlKey||viaShare('nl');},
+    _q:function(f,v){ return (viaShare('nl')?shareJSON('nl.'+f,v):fetchJSON('https://www.nl.go.kr/seoji/SearchApi.do?cert_key='+encodeURIComponent(SETTINGS.nlKey)+
+      '&result_style=json&page_no=1&page_size=20&'+f+'='+encodeURIComponent(v),null,10000)).then(function(d){
         var e=C.nlError(d); if(e) throw new Error(e); return C.firstObjArray(d).map(C.parseNLDoc).filter(function(r){ return r.title; }); }); },
-    isbn:function(isbn,lite){ return this._q('isbn='+isbn).then(function(docs){
+    isbn:function(isbn,lite){ return this._q('isbn',isbn).then(function(docs){
         // isbn은 앞부분 일치 검색 → 정확히 같은 낱권 ISBN 우선, 다음 세트 ISBN
         var hit=docs.filter(function(r){return r.isbn===isbn;})[0]||docs.filter(function(r){return r.setIsbn===isbn;})[0];
         return hit&&!lite?fillNLFiles(hit):hit||null; }); },
-    search:function(q){ var self=this; return self._q('title='+encodeURIComponent(q)).then(function(a){ return a.length?a:self._q('author='+encodeURIComponent(q)); }); }},
-  nlh:{need:function(){return !!SETTINGS.nlKey;},  // 국립중앙도서관 소장자료 검색 (서지정보에 없을 때 보조)
-    isbn:function(isbn){ return fetchJSON('https://www.nl.go.kr/NL/search/openApi/search.do?key='+encodeURIComponent(SETTINGS.nlKey)+
-      '&apiType=json&pageNum=1&pageSize=10&detailSearch=true&isbnOp=isbn&isbnCode='+isbn,null,10000).then(function(d){
+    search:function(q){ var self=this; return self._q('title',q).then(function(a){ return a.length?a:self._q('author',q); }); }},
+  nlh:{need:function(){return !!SETTINGS.nlKey||viaShare('nl');},  // 국립중앙도서관 소장자료 검색 (서지정보에 없을 때 보조)
+    isbn:function(isbn){ return (viaShare('nl')?shareJSON('nl.holding',isbn):fetchJSON('https://www.nl.go.kr/NL/search/openApi/search.do?key='+encodeURIComponent(SETTINGS.nlKey)+
+      '&apiType=json&pageNum=1&pageSize=10&detailSearch=true&isbnOp=isbn&isbnCode='+isbn,null,10000)).then(function(d){
         var e=C.nlError(d); if(e) throw new Error(e.replace('국립중앙도서관','소장자료'));
         var list=C.firstObjArray(d).map(C.parseNLHolding); return list.filter(function(r){return C.matchesISBN(r,isbn);})[0]||null; }); }},
-  d4l:{need:function(){return !!SETTINGS.d4lKey;},  // 도서관 정보나루 (공공 데이터, 표지·소개·분류)
-    _q:function(path,params){ return fetchJSON('https://data4library.kr/api/'+path+'?authKey='+encodeURIComponent(SETTINGS.d4lKey)+'&format=json&'+params,null,10000)
+  d4l:{need:function(){return !!SETTINGS.d4lKey||viaShare('d4l');},  // 도서관 정보나루 (공공 데이터, 표지·소개·분류)
+    _q:function(op,v,path,params){ return (viaShare('d4l')?shareJSON('d4l.'+op,v):fetchJSON('https://data4library.kr/api/'+path+'?authKey='+encodeURIComponent(SETTINGS.d4lKey)+'&format=json&'+params,null,10000))
       .then(function(d){ var e=C.d4lError(d); if(e) throw new Error(e); return C.d4lBooks(d).map(C.parseD4LBook).filter(Boolean); }); },
-    isbn:function(isbn){ return this._q('srchDtlList','isbn13='+isbn+'&loaninfoYN=N').then(function(a){ return a.filter(function(r){ return C.matchesISBN(r,isbn); })[0]||a[0]||null; }); },
-    search:function(q){ return this._q('srchBooks','pageNo=1&pageSize=20&keyword='+encodeURIComponent(q)); }},
-  yes24:{need:function(){return !!SETTINGS.yesKey&&SETTINGS.yesMode!=='off';},  // YES24 오픈 API (보조)
+    isbn:function(isbn){ return this._q('isbn',isbn,'srchDtlList','isbn13='+isbn+'&loaninfoYN=N').then(function(a){ return a.filter(function(r){ return C.matchesISBN(r,isbn); })[0]||a[0]||null; }); },
+    search:function(q){ return this._q('search',q,'srchBooks','pageNo=1&pageSize=20&keyword='+encodeURIComponent(q)); }},
+  yes24:{need:function(){return (!!SETTINGS.yesKey||viaShare('yes24'))&&SETTINGS.yesMode!=='off';},  // YES24 오픈 API (보조)
     _h:function(){ return {headers:{'X-Api-Key':SETTINGS.yesKey}}; },
-    _get:function(u){ return fetchJSON(u,this._h(),10000).catch(function(e){ if(e&&e.status===404) return {data:{items:[]}}; if(e&&e.status===401) throw new Error('키 오류(401)'); throw e; }); },
-    isbn:function(isbn){ return this._get('https://apis.yes24.com/v1/goods/itemDetail?searchType=ISBN13&detail=Y&query='+isbn).then(function(d){
+    _get:function(op,v,path){ return (viaShare('yes24')?shareJSON('yes24.'+op,v):fetchJSON('https://apis.yes24.com/v1/goods/'+path+encodeURIComponent(v),this._h(),10000)).catch(function(e){ if(e&&e.status===404) return {data:{items:[]}}; if(e&&e.status===401) throw new Error('키 오류(401)'); throw e; }); },
+    isbn:function(isbn){ return this._get('isbn',isbn,'itemDetail?searchType=ISBN13&detail=Y&query=').then(function(d){
         var a=C.yes24Items(d).map(C.parseYes24Item).filter(Boolean); return a.filter(function(r){ return C.matchesISBN(r,isbn); })[0]||a[0]||null; }); },
-    search:function(q){ return this._get('https://apis.yes24.com/v1/goods/itemList?category=BOOK&sort=RELATION&pageSize=20&query='+encodeURIComponent(q))
+    search:function(q){ return this._get('search',q,'itemList?category=BOOK&sort=RELATION&pageSize=20&query=')
       .then(function(d){ return C.yes24Items(d).map(C.parseYes24Item).filter(Boolean); }); }},
   google:{need:function(){return true;},
     _k:function(){ return SETTINGS.googleKey?'&key='+encodeURIComponent(SETTINGS.googleKey):''; },
-    isbn:function(isbn){ var self=this; return fetchJSON('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn+self._k()).then(function(d){
+    _q:function(q){ return viaShare('google')?shareJSON('google.search',q):fetchJSON('https://www.googleapis.com/books/v1/volumes?maxResults=20&q='+encodeURIComponent(q)+this._k()); },
+    isbn:function(isbn){ var self=this; return self._q('isbn:'+isbn).then(function(d){
         var list=(d.items||[]).map(C.parseGoogleVolume); var hit=list.filter(function(r){return C.matchesISBN(r,isbn);})[0]||list[0];
         if(hit) return hit;
-        return fetchJSON('https://www.googleapis.com/books/v1/volumes?q='+isbn+self._k()).then(function(d2){
+        return self._q(isbn).then(function(d2){
           return (d2.items||[]).map(C.parseGoogleVolume).filter(function(r){return C.matchesISBN(r,isbn);})[0]||null; }); }); },
-    search:function(q){ return fetchJSON('https://www.googleapis.com/books/v1/volumes?maxResults=20&q='+encodeURIComponent(q)+this._k())
+    search:function(q){ return this._q(q)
       .then(function(d){ return (d.items||[]).map(C.parseGoogleVolume); }); }},
   ol:{need:function(){return true;},
     isbn:function(isbn){ return fetchJSON('https://openlibrary.org/api/books?bibkeys=ISBN:'+isbn+'&format=json&jscmd=data')
@@ -4452,21 +4469,21 @@ function lookupISBN(isbn,opts){
     return s.isbn(isbn).then(function(r){ if(r&&r.title){ recs[k]=r; diag[k]='ok'; } else diag[k]='none'; })
       .catch(function(e){ diag[k]=(e&&e.message)||'오류'; });
   }
-  var ks=srcFor(isbn), first=ks.filter(function(k){ return k!=='yes24'||yesFirst; });
-  return Promise.all(first.map(run)).then(function(){
-    if(yesFirst||ks.indexOf('yes24')<0) return;
+  // 함께 쓰는 정보나루는 하루에 물어볼 수 있는 수가 적으므로 다른 곳에 책이나 표지가 없을 때만
+  return shareReady().then(function(){ var ks=srcFor(isbn), late=ks.filter(function(k){ return k==='yes24'&&!yesFirst||k==='d4l'&&viaShare('d4l'); });
+  return Promise.all(ks.filter(function(k){ return late.indexOf(k)<0; }).map(run)).then(function(){
     // 공공 조회처에서 책이나 표지를 못 찾았을 때만 YES24로 보충
     var m=C.mergeRecords(recs,isbn), hasCover=Object.keys(recs).some(function(k){ return (recs[k].covers||[]).length; });
-    if(m&&hasCover){ if(SOURCES.yes24.need()) diag.yes24='skip'; else diag.yes24='nokey'; return; }
-    return run('yes24');
-  }).then(function(){
+    if(m&&hasCover){ late.forEach(function(k){ diag[k]=SOURCES[k].need()?'skip':'nokey'; }); return; }
+    return Promise.all(late.map(run));
+  }); }).then(function(){
     var book=C.mergeRecords(recs,isbn);
     if(book) cachePut(isbn,book);
     return {book:book,diag:diag};
   });
 }
-function searchBooks(q){
-  var diag={}, lists=[];
+async function searchBooks(q){
+  await shareReady(); var diag={}, lists=[];
   var keys=['nl','d4l','yes24','google','ol']; if(!KO) keys=['google','ol'].concat(keys.slice(0,3).filter(function(k){ return SOURCES[k].need(); }));
   return Promise.all(keys.map(function(k){
     var s=SOURCES[k]; if(!s.need()){ diag[k]='nokey'; return null; }
@@ -4889,13 +4906,13 @@ function showExisting(dup){ var g=ST.goods; openEditor(dup.id); $('dupNote').tex
    ST.goods = 방금 읽은 상품 번호. 이 책을 저장할 때까지 들고 있다가 함께 저장(화면에 표시, ✕로 뗄 수 있음) */
 function setGoods(code){ ST.goods=code||''; $('goodsBar').classList.toggle('hide',!ST.goods); $('goodsNo').textContent=ST.goods; }
 /** 상품 번호로 조회. 숫자만으로 엉뚱한 책이 섞일 수 있어 자동 등록하지 않고 후보로만 보여 줌 */
-function searchGoods(code){
-  var diag={}, out=[];
+async function searchGoods(code){
+  await shareReady(); var diag={}, out=[];
   function run(k,fn){ return new Promise(function(res){ var t=setTimeout(function(){ if(!diag[k]) diag[k]='시간초과'; res(); },6000);
     fn().then(function(a){ if(!diag[k]){ diag[k]=a.length?'ok':'none'; out.push(a); } }).catch(function(e){ if(!diag[k]) diag[k]=(e&&e.message)||'오류'; }).then(function(){ clearTimeout(t); res(); }); }); }
-  var jobs=[run('google',function(){ return fetchJSON('https://www.googleapis.com/books/v1/volumes?maxResults=10&q='+code+SOURCES.google._k()).then(function(d){
+  var jobs=[run('google',function(){ return SOURCES.google._q(code).then(function(d){
     return (d.items||[]).filter(function(x){ return JSON.stringify((x.volumeInfo||{}).industryIdentifiers||[]).indexOf(code)>=0; }).map(C.parseGoogleVolume); }); })];
-  if(SOURCES.yes24.need()) jobs.push(run('yes24',function(){ return SOURCES.yes24._get('https://apis.yes24.com/v1/goods/itemList?pageSize=5&query='+code).then(function(d){ return C.yes24Items(d).map(C.parseYes24Item).filter(Boolean); }); }));
+  if(SOURCES.yes24.need()) jobs.push(run('yes24',function(){ return SOURCES.yes24._get('goods',code,'itemList?pageSize=5&query=').then(function(d){ return C.yes24Items(d).map(C.parseYes24Item).filter(Boolean); }); }));
   else diag.yes24='nokey';
   return Promise.all(jobs).then(function(){ return {items:C.mergeLists(out).slice(0,10),diag:diag}; });
 }
@@ -5002,6 +5019,7 @@ function failReason(diag){
   }
   krErr.forEach(function(k){
     var v=diag[k], L='<b>'+srcName(k)+'</b>: ';
+    if(viaShare(k)&&/인증|키|key|429|한도/i.test(v)){ if(k!=='nlh'||!diag.nl||diag.nl!==v) lines.push(/429|한도/.test(v)?T('{0}오늘 함께 쓰는 조회 한도가 찼습니다. 잠시 뒤나 내일 다시 시도하세요.',[L]):T('{0}책너미가 함께 쓰는 키에 문제가 있습니다({1}). 운영자에게 알려 주세요.',[L,esc(TM(v))])); return; }
     if(k==='yes24'&&/키 오류|401/.test(v)){ keys=true; lines.push(T('{0}API 키가 맞지 않습니다. developers.yes24.com에서 키를 다시 복사해 넣으세요.',[L])); }
     else if(k==='d4l'&&/인증|키|key/i.test(v)){ keys=true; lines.push(T('{0}인증키가 맞지 않거나 아직 승인 전입니다({1}). data4library.kr 마이페이지 → 인증키에서 상태를 확인하세요.',[L,esc(TM(v))])); }
     else if(/011|010/.test(v)){ keys=true; if(nlKeyBad) return; nlKeyBad=true; lines.push(T('<b>국립중앙도서관</b>: 인증키가 맞지 않거나 아직 승인 전입니다. nl.go.kr 로그인 → 마이페이지 → 인증키 관리에서 상태가 「승인」인지 보고, 키를 빈칸 없이 다시 복사해 넣으세요.')); }
@@ -5010,9 +5028,9 @@ function failReason(diag){
     else if(/시간초과|네트워크/.test(v)){ retry=true; lines.push(T('{0}응답이 없습니다({1}). 인터넷 연결을 확인하고 다시 시도하세요.',[L,esc(TM(v))])); }
     else { retry=true; lines.push(T('{0}조회처가 오류로 답했습니다({1}). 잠시 뒤 다시 시도하세요.',[L,esc(TM(v))])); }
   });
-  if(/429/.test(diag.google||'')) lines.push('<b>Google Books</b>: '+(SETTINGS.googleKey?T('오늘 쓸 수 있는 한도가 모두 소진되었습니다(429).'):T('키 없이 쓰는 무료 공용 한도가 오늘 모두 소진되었습니다(429). 키 없이 쓰는 곳만으로는 한국 책을 찾기 어렵습니다.')));
+  if(/429/.test(diag.google||'')) lines.push('<b>Google Books</b>: '+(SETTINGS.googleKey||viaShare('google')?T('오늘 쓸 수 있는 한도가 모두 소진되었습니다(429).'):T('키 없이 쓰는 무료 공용 한도가 오늘 모두 소진되었습니다(429). 키 없이 쓰는 곳만으로는 한국 책을 찾기 어렵습니다.')));
   if(!krWorking||!krSearched.length&&krErr.length){
-    var miss=[]; if(!SETTINGS.yesKey) miss.push(T('<b>YES24 키</b>(바로 발급)')); if(!SETTINGS.d4lKey) miss.push('<b>'+T('도서관 정보나루 키')+'</b>');
+    var miss=[]; if(!SETTINGS.yesKey&&!viaShare('yes24')) miss.push(T('<b>YES24 키</b>(바로 발급)')); if(!SETTINGS.d4lKey&&!viaShare('d4l')) miss.push('<b>'+T('도서관 정보나루 키')+'</b>');
     if(miss.length){ lines.push(T('👉 ⚙ 환경설정에 {0}를 넣으면 한국 책은 대부분 찾습니다.',[miss.join(T('나')+' ')])); keys=true; }
   }
   if(!lines.length) lines.push(T('어느 곳에서도 이 ISBN을 찾지 못했습니다(비매품·독립출판물일 수 있음).'));
@@ -5091,7 +5109,7 @@ function closePage(){
   ocrStop(); $('editor').classList.remove('show'); ST.editingId=null; ST.draft=null; PG.reg=false;
 }
 function resetReg(){ ST.page=null; ST.cov=null; setGoods(''); $('q').value=''; $('q').placeholder=T('ISBN 또는 제목·저자'); $('cands').innerHTML=''; $('diag').innerHTML=''; setStatus(''); setStep(1); }
-function keyHintUpdate(){ var none=KO&&!SETTINGS.yesKey&&!SETTINGS.d4lKey&&!SETTINGS.nlKey; $('keyHint').classList.toggle('hide',!none); }
+function keyHintUpdate(){ var none=KO&&(SHARE.known||!SHARE.p)&&!SOURCES.yes24.need()&&!SOURCES.d4l.need()&&!SOURCES.nl.need(); $('keyHint').classList.toggle('hide',!none); }
 /** how: reg(기본: 바코드부터) | cover(표지부터) | scan | photo | net | manual | none */
 function openRegister(how){
   exitSel(); stopCamera();
@@ -6215,7 +6233,7 @@ function rcOf(b){ var m=RC.codes['#'+b.id], x=Object.assign({},rcEntry(rcKey(b))
 function rcSure(s){ return !!s&&s.src!=='cat'&&s.src!=='title'; }
 /** 세분항목까지 번호로 확인됐는지 (세분항목이 없는 분류는 십 단위까지) */
 function rcFull(s){ return rcSure(s)&&(s.src==='conv'||s.sub==='kdc'||s.sub==='ddc'||s.sub==='me'||(!s.sub&&!C.subjHasSub(s.code))); }
-function rcSources(isbn){ var k=[]; if(!KO) k=INTL.filter(function(x){ return x!=='sbn'&&SOURCES[x].re.test(isbn); }); if(SOURCES.nl.need()) k.push('nl'); if(SOURCES.d4l.need()) k.push('d4l'); if(SOURCES.nlh.need()) k.push('nlh'); if(!/^(97889|97911)/.test(isbn)) k.push('ol'); return k; }
+function rcSources(isbn){ var k=[]; if(!KO) k=INTL.filter(function(x){ return x!=='sbn'&&SOURCES[x].re.test(isbn); }); if(SOURCES.nl.need()) k.push('nl'); if(SOURCES.d4l.need()&&!viaShare('d4l')) k.push('d4l'); if(SOURCES.nlh.need()) k.push('nlh'); if(!/^(97889|97911)/.test(isbn)) k.push('ol'); return k; }
 function rcTodo(){ var seen={}; return BOOKS.map(function(b){ return {b:b,i:rcKey(b)}; }).filter(function(x){ if(!x.i||seen[x.i]||rcFull(rcOf(x.b))) return false; seen[x.i]=1;
   var e=RC.codes[x.i], src=rcSources(x.i); return src.length&&!(e&&(e.none===src.join()||e.tried===src.join())); }).map(function(x){ return x.i; }); }
 async function openReclass(){
@@ -6429,6 +6447,7 @@ function langAsk(){ try{ if(localStorage.getItem('seojaen:langAsk')||localStorag
   $('langBarGo').onclick=function(){ $('langBarT').textContent='…'; langInstall(l[0]).then(function(){ if(LG.msg){ $('langBar').classList.add('hide'); toast(LG.msg); } }); };
   $('langBarX').onclick=function(){ try{ localStorage.setItem('seojaen:langAsk','1'); }catch(e){} $('langBar').classList.add('hide'); }; }
 function initLang(){
+  if(!KO) $('howLine').remove(); // 영상과 밴드 글이 한국어
   $('langList').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var c=b.closest('.lgr').dataset.l; if(b.dataset.a==='del'){ packDel(c); try{ localStorage.removeItem('seojaen:langOwn:'+c); }catch(x){} renderLang(); } else langInstall(c); };
   $('langFile').onclick=function(){ pickFile('.json,application/json',langFile); };
   $('krShow').onclick=function(){ document.body.classList.toggle('krshow'); }; if(!KO&&(SETTINGS.nlKey||SETTINGS.d4lKey||SETTINGS.yesKey)) document.body.classList.add('krshow');
@@ -6495,13 +6514,14 @@ function openSettings(row){
   rowVals(); showOv('setSheet'); storeUI(); setRow(typeof row==='string'?row:'');
 }
 function keyStatus(){
-  function st(id,on){ var e=$(id); e.textContent=on?T('✔ 설정됨'):T('미설정'); e.className='kst '+(on?'set':'unset'); }
-  st('st_yes',!!SETTINGS.yesKey); st('st_d4l',!!SETTINGS.d4lKey); st('st_nl',!!SETTINGS.nlKey); st('st_google',!!SETTINGS.googleKey);
+  function st(id,k){ var on=!!SETTINGS[OWN_KEY[k]], sh=viaShare(k), e=$(id); e.textContent=on?T('✔ 설정됨'):sh?T('✔ 넣지 않아도 됩니다 (함께 쓰는 키로 찾는 중)'):T('미설정'); e.className='kst '+(on||sh?'set':'unset'); }
+  st('st_yes','yes24'); st('st_d4l','d4l'); st('st_nl','nl'); st('st_google','google');
+  function kt(k){ return SETTINGS[OWN_KEY[k]]||!viaShare(k)?T('무료 키'):T('함께 쓰는 키'); } function pw(k){ return web&&!viaShare(k)?' '+T('(웹은 중계 주소 필요)'):''; }
   var web=!isNative(), rows=[
-    [T('국립중앙도서관'),!!SETTINGS.nlKey,T('무료 키'),T('공공 자료·표지·소개·목차·KDC{0}',[web?' '+T('(웹은 중계 주소 필요)'):''])],
-    [T('도서관 정보나루'),!!SETTINGS.d4lKey,T('무료 키'),T('공공도서관 자료·표지·소개·분류{0}',[web?' '+T('(웹은 중계 주소 필요)'):''])],
-    ['YES24',!!SETTINGS.yesKey&&SETTINGS.yesMode!=='off',T('무료 키'),T('최신 책·큰 표지. 공공 자료에 없을 때 보충{0}',[web?' '+T('(웹은 중계 주소 필요)'):''])],
-    ['Google Books',true,SETTINGS.googleKey?T('무료 키'):T('키 없음'),SETTINGS.googleKey?T('내 키로 사용(하루 1,000회)'):T('바로 사용. 단, 키 없는 공용 한도가 자주 초과(429)되어 막힐 수 있음'),!SETTINGS.googleKey],
+    [T('국립중앙도서관'),SOURCES.nl.need(),kt('nl'),T('공공 자료·표지·소개·목차·KDC{0}',[pw('nl')])],
+    [T('도서관 정보나루'),SOURCES.d4l.need(),kt('d4l'),T('공공도서관 자료·표지·소개·분류{0}',[pw('d4l')])],
+    ['YES24',SOURCES.yes24.need(),kt('yes24'),T('최신 책·큰 표지. 공공 자료에 없을 때 보충{0}',[pw('yes24')])],
+    ['Google Books',true,SETTINGS.googleKey||viaShare('google')?kt('google'):T('키 없음'),SETTINGS.googleKey?T('내 키로 사용(하루 1,000회)'):viaShare('google')?T('바로 사용. 해외 책'):T('바로 사용. 단, 키 없는 공용 한도가 자주 초과(429)되어 막힐 수 있음'),!SETTINGS.googleKey&&!viaShare('google')],
     ['Open Library',true,T('키 없음'),T('바로 사용. 해외 책 위주, 표지'),true]];
   if(!KO) rows=rows.slice(3).concat([['DNB','978-3'],['BnF','978-2, 979-10'],['NDL','978-4'],['SBN','978-88, 979-12']].map(function(x){ return [x[0],true,T('키 없음'),{DNB:T('독일 국립도서관'),BnF:T('프랑스 국립도서관'),NDL:T('일본 국립국회도서관'),SBN:T('이탈리아 도서관 통합 목록')}[x[0]]+' · ISBN '+x[1]+(web?' '+T('(웹은 중계 주소 필요)'):''),true]; }),rows.slice(0,3));
   $('freeApi').innerHTML=rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td><span class="tag '+(r[4]?'free':'key')+'">'+r[2]+'</span> '+(r[1]?'<span class="tag on">'+T('사용 중')+'</span>':'')+'</td><td>'+r[3]+'</td></tr>'; }).join('');
@@ -6616,7 +6636,8 @@ function openMoreMenu(){
     {ic:'↶',label:T('방금 옮기기 되돌리기'),fn:undoLast},
     {ic:'🌐',label:T('언어 (Language)'),fn:function(){ openSettings('lang'); }},
     {ic:'🎨',label:T('화면 색'),fn:function(){ openSettings('color'); }},
-    {ic:'⚙',label:T('환경설정'),fn:openSettings}]);
+    KO&&{ic:'▶',label:'설치 방법 영상 (밴드)',fn:function(){ window.open(HOWTO_URL,'_blank','noopener'); }},
+    {ic:'⚙',label:T('환경설정'),fn:openSettings}].filter(Boolean));
 }
 
 /* ---------- USB/블루투스 스캐너: 입력칸 밖에서도 빠른 숫자열+Enter 감지 ---------- */
@@ -6739,7 +6760,7 @@ async function init(){
   if(window.Cloud) try{ Cloud.start(); }catch(e){ console.warn(e); }
   if(window.Market) try{ Market.start(); }catch(e){ console.warn(e); }
   if(window.Promo) try{ Promo.start(); }catch(e){ console.warn(e); }
-  initUpdate();
+  shareInit(); initUpdate();
   storeUI(); if(fresh){ if(!(window.Market&&Market.returning())) firstRun(); } else { setupFlag('1'); langAsk(); }
 }
 init();
