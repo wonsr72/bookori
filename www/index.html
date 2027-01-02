@@ -484,6 +484,12 @@ body .page:not(.view) #f_pubDate{padding-right:26px}
 .overlay.cs#mkChat{z-index:55}.mkchat{display:flex;flex-direction:column;height:100%;width:100%;max-width:760px;margin:0 auto;padding-top:var(--safe-top)}.mkchat .cshead b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkcinfo{font-size:13.5px;line-height:1.55;color:var(--n-5d5558);padding:0 16px 8px;border-bottom:1px solid var(--border)}
 .mkmsgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mkm{max-width:80%;align-self:flex-start}.mkm.me{align-self:flex-end;text-align:right}.mkm .b{display:inline-block;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}.mkm.me .b{background:var(--primary);color:var(--onp);border-color:var(--primary);border-radius:14px 4px 14px 14px}.mkm small{display:block;font-size:12px;color:var(--n-5d5558);margin-top:2px}.mks{align-self:center;text-align:center;font-size:13px;color:var(--n-5d5558);background:var(--primary-soft);border-radius:12px;padding:5px 12px}
 .mkbox{border-top:1px solid var(--border);background:var(--card);padding:10px 14px;font-size:14.5px;line-height:1.5}.mkbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.mkoffer{display:flex;gap:8px;align-items:center;margin-top:6px}.mkoffer .pill{min-height:46px}
+.mkseg.top.four button{flex:1 1 auto;padding:0 4px;white-space:nowrap}
+@media (max-width:400px){.mkseg.top.four button{font-size:14px;padding:0 2px;letter-spacing:-.3px}}
+.mktag{display:flex;flex-direction:column;gap:8px}.mktag select,.mktag input{width:100%;box-sizing:border-box;border:1px solid var(--n-cfc7ca);border-radius:10px;background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;padding:0 12px;min-height:46px;min-width:0}.mktag input:disabled{opacity:.6}.mktg2{display:flex;gap:8px;align-items:center}.mktg2 input{flex:1}.mktg2 .pill{min-height:46px;flex:none}.mktg2 .pill:disabled{opacity:.5}
+.mkchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mkchips:empty{display:none}.mkchips small{flex-basis:100%;font-size:12.5px;color:var(--n-5d5558)}.mkchip{border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);font-size:14.5px;font-family:inherit;min-height:40px;padding:0 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.mkchip i{font-style:normal;color:var(--n-5d5558);font-size:12.5px}.mkchip.on{border-color:var(--primary);background:var(--primary-soft)}
+.mktl2{color:var(--primary)!important;overflow-wrap:anywhere}.mkwant{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px}.mkwant>small{font-size:13px;line-height:1.5;color:var(--n-5d5558)}
+.mknw{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px 12px;margin-top:8px}.mknw p{margin:0 0 4px;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.mknw small{font-size:13px;color:var(--n-5d5558)}.mknw .mkrow{cursor:default;padding:4px 0}.mknw .mkrow .pill{min-height:44px;flex:none}
 .mksend{display:flex;gap:8px;padding:8px 14px calc(10px + var(--safe-bottom));background:var(--card);border-top:1px solid var(--border)}
 @media(max-width:380px){.tab-b{font-size:14px}}
 .two{display:flex;gap:10px}.two .f{flex:1;min-width:0}
@@ -587,7 +593,8 @@ body.nokr{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans
 .lgr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)} .lgr b{flex:1;font-weight:600} .lgr.on b{color:var(--primary)} .lgs{font-size:12px;color:var(--ok)} .lgmsg{font-size:12.5px;color:var(--danger);margin-top:6px}
 /* 새 버전 알림: ＋ 단추 위. 창·등록 화면·고르기 중에는 숨겨 입력을 방해하지 않음 */
 .updbar{position:fixed;left:10px;right:10px;bottom:calc(88px + var(--safe-bottom));z-index:59;max-width:560px;margin:0 auto;box-sizing:border-box;display:none;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:10px 8px 10px 14px;border-radius:14px;background:#2b2326;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:14px;line-height:1.45}
-.updbar.show{display:flex}.updbar span{flex:1 1 190px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.updbar button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#2b2326}.updbar #updX{background:none;color:#d8cdd0;font-weight:400;padding:0 8px}
+.updbar.show{display:flex}.updbar span{flex:1 1 190px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.updbar button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#2b2326}.updbar .x,.updbar #updX{background:none;color:#d8cdd0;font-weight:400;padding:0 8px}
+#mkNews.show~#updBar{display:none}body:has(#mkNews.show) #toast{bottom:calc(210px + var(--safe-bottom))}
 body:has(.overlay.show) .updbar,body:has(.page.show) .updbar,body.selmode .updbar{display:none}
 .updline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;margin-top:2px;font-size:13px}.updline.hide #updBtn{display:none}.updline #updMsg{flex:1 0 100%;text-align:center}.updline #updMsg:empty{display:none}.updline #updBtn{position:relative;padding:3px 11px;font-size:13px;line-height:16px}.updline #updBtn::after{content:"";position:absolute;inset:-10px 0}.updline #verLine{font-size:11px;color:var(--muted)}
 .langbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--primary-soft);font-size:14px} .langbar span{flex:1} .langbar>button:last-child{border:0;background:none;font-size:16px;padding:6px;color:var(--muted)}
@@ -4241,7 +4248,7 @@ function initUpdate(){
    (알라딘·네이버·카카오 책 API는 2026년 종료되어 조회에서 제외)
    ===================================================================== */
 'use strict';
-var APP_VERSION='9.2';
+var APP_VERSION='9.3';
 var C=Core;
 
 /* ---------- 상태 ---------- */
@@ -7133,7 +7140,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     nick:'별명은 2자에서 12자이고, 전화번호나 링크는 넣을 수 없습니다.',region:'지역을 다시 골라 주세요. 도시 이름에는 숫자나 링크를 넣을 수 없습니다.',busy:'잠시 뒤에 다시 해 보세요.',full:'서버의 내 공간이 가득 찼습니다.',items:'보낸 내용이 올바르지 않습니다.',
     cond:'책 상태를 고르세요.',price:'가격은 500원에서 1,000,000원 사이로 적으세요.',qty:'남은 권수보다 많습니다. 권수를 다시 확인하세요.',many:'내놓을 수 있는 책은 5,000권까지입니다.',gone:'이미 거래 중이거나 내려간 책입니다.',
     refused:'판매하지 않겠다고 답한 책입니다.',asklimit:'새 문의는 하루 10건까지 보낼 수 있습니다.',nochat:'대화를 찾을 수 없습니다.',notyours:'상대방이 답해야 하는 차례입니다.',state:'상태가 바뀌었습니다. 화면을 다시 확인하세요.',
-    left:'상대방이 탈퇴했습니다.',blocked:'차단된 대화입니다.',body:'메시지는 500자까지 보낼 수 있습니다.',waitreply:'판매자가 답할 때까지 기다려 주세요.',fast:'너무 빠르게 보냈습니다. 잠시 뒤에 다시 해 보세요.',geo:'위치 기능이 아직 열리지 않았습니다.',geomany:'현재 위치는 하루에 5번까지 바꿀 수 있습니다. 내일 다시 해 보세요.',holding:'거래 중인 책이 있습니다. 거래를 마치거나 예약을 취소한 뒤 탈퇴하세요.'};
+    left:'상대방이 탈퇴했습니다.',blocked:'차단된 대화입니다.',body:'메시지는 500자까지 보낼 수 있습니다.',waitreply:'판매자가 답할 때까지 기다려 주세요.',fast:'너무 빠르게 보냈습니다. 잠시 뒤에 다시 해 보세요.',geo:'위치 기능이 아직 열리지 않았습니다.',geomany:'현재 위치는 하루에 5번까지 바꿀 수 있습니다. 내일 다시 해 보세요.',genre:'책의 분류를 먼저 고르세요.',tag:'해시태그는 20자까지이고, 전화번호나 링크는 넣을 수 없습니다.',tags:'해시태그는 책마다 5개까지 붙일 수 있습니다.',wants:'원하는 해시태그는 30개까지 고를 수 있습니다.',holding:'거래 중인 책이 있습니다. 거래를 마치거나 예약을 취소한 뒤 탈퇴하세요.'};
 
   /* ---------- 화면 틀 ---------- */
   var tb=document.createElement('button'); tb.className='tab-b'; tb.dataset.tab='market'; tb.innerHTML='중고거래<i class="mkdot hide" id="mkDot"></i>';
@@ -7143,6 +7150,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
   var ov=document.createElement('div'); ov.className='overlay cs'; ov.id='mkChat'; ov.innerHTML='<div class="mkchat"><div class="cshead"><b id="mkcT"></b><button id="mkcMenu" title="신고·차단">⋮</button><button id="mkcX" title="닫기">✕</button></div><div id="mkcTop"></div><div class="mkmsgs" id="mkcMsgs" aria-live="polite"></div><div id="mkcAct"></div><form class="mksend" id="mkcForm"><input id="mkcIn" maxlength="500" placeholder="메시지" autocomplete="off" enterkeyhint="send" /><button class="gobtn">보내기</button></form></div>';
   $('frame').insertBefore(ov,$('menuOv'));
 
+  var SEG={find:'책 찾기',chats:'대화',news:'# 알림',mine:'내 책 내놓기'};
   function won(n){ return (+n||0).toLocaleString('ko-KR')+'원'; }
 /* 사는 곳: 회원이 직접 고름. 2026-07-01 행정구역 기준. '='는 하위 지역이 없는 곳. 같은 시인지는 서버(market.city_key)가 정함 */
   var SIDO='서울:강남구 강동구 강북구 강서구 관악구 광진구 구로구 금천구 노원구 도봉구 동대문구 동작구 마포구 서대문구 서초구 성동구 성북구 송파구 양천구 영등포구 용산구 은평구 종로구 중구 중랑구|부산:강서구 금정구 남구 동구 동래구 부산진구 북구 사상구 사하구 서구 수영구 연제구 영도구 중구 해운대구 기장군|대구:남구 달서구 동구 북구 서구 수성구 중구 달성군 군위군|인천:검단구 계양구 남동구 미추홀구 부평구 서해구 연수구 영종구 제물포구 강화군 옹진군|대전:대덕구 동구 서구 유성구 중구|울산:남구 동구 북구 중구 울주군|세종:=|경기:고양시 과천시 광명시 광주시 구리시 군포시 김포시 남양주시 동두천시 부천시 성남시 수원시 시흥시 안산시 안성시 안양시 양주시 여주시 오산시 용인시 의왕시 의정부시 이천시 파주시 평택시 포천시 하남시 화성시 가평군 양평군 연천군|강원:강릉시 동해시 삼척시 속초시 원주시 춘천시 태백시 고성군 양구군 양양군 영월군 인제군 정선군 철원군 평창군 홍천군 화천군 횡성군|충북:제천시 청주시 충주시 괴산군 단양군 보은군 영동군 옥천군 음성군 증평군 진천군|충남:계룡시 공주시 논산시 당진시 보령시 서산시 아산시 천안시 금산군 부여군 서천군 예산군 청양군 태안군 홍성군|전북:군산시 김제시 남원시 익산시 전주시 정읍시 고창군 무주군 부안군 순창군 완주군 임실군 장수군 진안군|전남광주:광산구 남구 동구 북구 서구 광양시 나주시 목포시 순천시 여수시 강진군 고흥군 곡성군 구례군 담양군 무안군 보성군 신안군 영광군 영암군 완도군 장성군 장흥군 진도군 함평군 해남군 화순군|경북:경산시 경주시 구미시 김천시 문경시 상주시 안동시 영주시 영천시 포항시 고령군 봉화군 성주군 영덕군 영양군 예천군 울릉군 울진군 의성군 청도군 청송군 칠곡군|경남:거제시 김해시 밀양시 사천시 양산시 진주시 창원시 통영시 거창군 고성군 남해군 산청군 의령군 창녕군 하동군 함안군 함양군 합천군|제주:서귀포시 제주시'.split('|').map(function(x){ x=x.split(':'); return [x[0],x[1]==='='?[]:x[1].split(' ')]; });
@@ -7181,11 +7189,13 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     var t=await token(); try{ return await post('/rest/v1/rpc/'+f,a,t); }
     catch(e){ if(e.status!==401) throw e; M.tok=null; return post('/rest/v1/rpc/'+f,a,await token()); } }
   function rpc(f,a){ return call('mk_'+f,a); }
-  function signOut(quiet){ if(M.tok) post('/auth/v1/logout?scope=local',{},M.tok).catch(function(){}); M.tok=null; M.me=null; M.prof=false; M.mine=null; M.list=[]; M.chats=[]; M.step='mail'; SETTINGS.mkRefresh=''; SETTINGS.mkUser=''; saveSettings(); dot(0); render(); storeUI(); if(!quiet) toast('로그아웃했습니다'); }
+  function signOut(quiet){ if(M.tok) post('/auth/v1/logout?scope=local',{},M.tok).catch(function(){}); M.tok=null; M.me=null; M.prof=false; M.mine=null; M.list=[]; M.chats=[]; M.news=null; M.newsN=0; M.told=''; M.te=null; if(M.view==='news') M.view='find'; bar(''); M.step='mail'; SETTINGS.mkRefresh=''; SETTINGS.mkUser=''; saveSettings(); dot(0); render(); storeUI(); if(!quiet) toast('로그아웃했습니다'); }
   /** 사용자가 고른 로그아웃. 책을 이 계정에 저장하던 중이면 마저 올리고 이 기기 저장으로 바꿈 */
   async function logout(){ if(storeNow()==='sb'){ if(!confirm('로그아웃할까요?\n책은 이 기기와 내 계정에 그대로 남고, 이제 이 기기에만 저장합니다. 다시 로그인해 이어서 쓸 수 있습니다.')) return; if(Cloud.loggedIn()) await Cloud.sync(false); await Cloud.leaveSb(); } signOut(); }
-  function dot(n){ $('mkDot').classList.toggle('hide',!n); M.unread=n; }
-  async function loadMe(){ var r=await rpc('me'); M.cfg=r.config; M.me=r.member; dot(r.unread); return r; }
+  function dot(n){ M.unread=n; $('mkDot').classList.toggle('hide',!(n||M.newsN)); [['chats',n],['news',M.newsN]].forEach(function(x){ var b=document.querySelector('#mkBox .mkseg [data-v='+x[0]+']'); if(b) b.innerHTML=SEG[x[0]]+(x[1]?' <i class="mkn">'+x[1]+'</i>':''); }); }
+  /* 서버가 해시태그를 알기 전(news 값이 없음)에는 관련 화면을 모두 숨김 */
+  function gotMe(r){ M.cfg=r.config; M.me=r.member; M.tagOn=r.news!=null&&!!r.member; M.newsN=M.tagOn?r.news:0; if(!M.tagOn&&M.view==='news') M.view='find'; dot(r.unread); }
+  async function loadMe(){ var r=await rpc('me'); gotMe(r); if(M.newsN) tell().catch(function(e){ console.warn(e); }); return r; }
 
   /* ---------- 거래 완료 → 서재 반영 ----------
      같은 일감을 두 번 처리하지 않도록, 처리한 번호(mkx)를 책과 함께 저장한 다음 서버에 알림 */
@@ -7242,14 +7252,14 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     if(!M.cfg){ $('mkBox').innerHTML='<div class="mkcard"><p><span class="spin"></span> 불러오는 중…</p></div>'; return; }
     if(!M.me||M.prof||M.me.city_ok===false) return renderJoin();
     $('mkBox').innerHTML='<div class="mkhead"><button class="mkid" id="mkId" title="내 거래 정보"><b>'+esc(M.me.trade_id)+'</b> '+esc(M.me.nick)+' ▾</button><span class="spacer"></span><button class="pill" id="mkHelp">이용 안내</button></div>'+
-      '<div class="mkseg" role="tablist">'+[['find','책 찾기'],['chats','대화'],['mine','내 책 내놓기']].map(function(x){ return '<button role="tab" data-v="'+x[0]+'" aria-selected="'+(M.view===x[0])+'" class="'+(M.view===x[0]?'on':'')+'">'+x[1]+(x[0]==='chats'&&M.unread?' <i class="mkn">'+M.unread+'</i>':'')+'</button>'; }).join('')+'</div>'+
+      '<div class="mkseg top'+(M.tagOn?' four':'')+'" role="tablist">'+['find','chats','news','mine'].filter(function(x){ return x!=='news'||M.tagOn; }).map(function(x){ var n=x==='chats'?M.unread:x==='news'?M.newsN:0; return '<button role="tab" data-v="'+x+'" aria-selected="'+(M.view===x)+'" class="'+(M.view===x?'on':'')+'">'+SEG[x]+(n?' <i class="mkn">'+n+'</i>':'')+'</button>'; }).join('')+'</div>'+
       (M.me.stop_until?'<div class="mknote warn">'+when(M.me.stop_until)+'까지 문의와 판매가 멈춘 계정입니다.</div>':'')+
-      (M.cfg.pay_open?'':'<div class="mknote"><b>가까운 회원과는 개인 간 거래입니다.</b> '+(M.cfg.geo?'같은 시에 살거나 '+km()+' 안에 있으면':'같은 시에 살면')+' 만나서 직접 거래하고, 수수료는 없습니다. 먼 지역과 국외 거래에 쓸 안전결제는 준비 중이니, 모르는 사람에게 먼저 돈을 보내지 마세요.</div>')+keepNote()+'<div id="mkV"></div>'; wireKeep();
+      (M.cfg.pay_open||M.view==='news'?'':'<div class="mknote"><b>가까운 회원과는 개인 간 거래입니다.</b> '+(M.cfg.geo?'같은 시에 살거나 '+km()+' 안에 있으면':'같은 시에 살면')+' 만나서 직접 거래하고, 수수료는 없습니다. 먼 지역과 국외 거래에 쓸 안전결제는 준비 중이니, 모르는 사람에게 먼저 돈을 보내지 마세요.</div>')+keepNote()+'<div id="mkV"></div>'; wireKeep();
     $('mkId').onclick=meMenu; $('mkHelp').onclick=help;
     document.querySelectorAll('.mkseg button').forEach(function(b){ b.onclick=function(){ go(b.dataset.v); }; });
-    if(M.view==='find') renderFind(); else if(M.view==='chats') renderChats(); else renderMine(); }
+    if(M.view==='find') renderFind(); else if(M.view==='chats') renderChats(); else if(M.view==='news') renderNews(); else renderMine(); }
   /** 이미 다른 곳에 책을 저장하던 회원에게 한 번 권함 */
-  function keepNote(){ return storeNow()==='sb'||SETTINGS.mkKeepX?'':'<div class="mknote mkkeep"><span><b>책도 이 계정에 저장할 수 있습니다.</b> 휴대폰과 PC에서 같은 서재가 보입니다.'+(storeNow()==='device'?'':' 지금 쓰는 곳의 책은 지우지 않습니다.')+'</span><span class="mkkb"><button type="button" class="pill" id="mkKeep">저장하기</button><button type="button" class="mklink" id="mkKeepX">나중에</button></span></div>'; }
+  function keepNote(){ return storeNow()==='sb'||SETTINGS.mkKeepX||M.view==='news'?'':'<div class="mknote mkkeep"><span><b>책도 이 계정에 저장할 수 있습니다.</b> 휴대폰과 PC에서 같은 서재가 보입니다.'+(storeNow()==='device'?'':' 지금 쓰는 곳의 책은 지우지 않습니다.')+'</span><span class="mkkb"><button type="button" class="pill" id="mkKeep">저장하기</button><button type="button" class="mklink" id="mkKeepX">나중에</button></span></div>'; }
   function wireKeep(){ if(!$('mkKeep')) return; $('mkKeepX').onclick=function(){ SETTINGS.mkKeepX=true; saveSettings(); render(); load(); };
     $('mkKeep').onclick=async function(){ var b=this; b.disabled=true; b.textContent='옮기는 중…'; await stConnect('sb',null,function(t){ if(t) toast(t,5000); }); render(); load(); }; }
   /** 계정 삭제: 서버의 책과 거래 정보, 로그인까지 */
@@ -7258,6 +7268,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
   function go(v){ M.view=v; render(); load(); }
   async function load(){ if(ST.tab!=='market'||!M.me) return; try{
       if(M.view==='find') await search(); else if(M.view==='chats'){ M.chats=await rpc('chats'); dot(M.chats.filter(function(c){ return c.unread>0; }).length); if(M.view==='chats') renderChats(); }
+      else if(M.view==='news') gotNews(await rpc('news',{p_seen:true}));
       else { await applyTransfers(); M.mine=await rpc('mine'); redrawLib(); } }catch(e){ err(e); } }
 
   /* ---------- 다른 서비스 계정으로 로그인 (Supabase OAuth + PKCE) ----------
@@ -7380,7 +7391,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
       '<div class="mk2 mkkr" id="mkKr"><label>시·도<select id="mkSi">'+opt('','고르기')+SIDO.map(function(x){ return opt(x[0],x[0]==='전남광주'?'전남광주 (전남·광주)':x[0],si===x); }).join('')+'</select></label><label id="mkGuL">시·군·구<select id="mkGu"></select></label></div>'+
       '<label id="mkCtL">도시 (영어로)<input id="mkCt" maxlength="40" autocomplete="off" placeholder="예: San Jose, CA" value="'+esc(nat!=='KR'&&m?m.region:'')+'" /></label><small class="mkl mkrh">같은 시에 사는 회원과는 만나서 직접 거래합니다. 개인 간 거래라 수수료가 없습니다. '+(M.cfg.geo?'시가 달라도 '+km()+' 안에 있으면 같습니다. ':'')+'그 밖의 지역과 국외는 결제 거래입니다.</small>'+
       (m?'':'<label class="mkck"><input type="checkbox" id="mkAd" /> 만 19세 이상입니다</label><label class="mkck"><input type="checkbox" id="mkAg" /> 아래 내용을 읽고 동의합니다</label>'+
-      '<div class="mkterms">· 모으는 정보: 이메일, 별명, 직접 고른 지역(현재 위치는 여기서 받지 않으며, 쓰려면 나중에 따로 동의를 받습니다), 내놓은 책의 정보, 대화와 거래 기록 (구글·카카오·네이버·마이크로소프트 계정으로 등록하면 그 회사가 보내는 회원 번호와 이름이나 별명, 프로필 사진 주소도 로그인 기록에 저장되며, 다른 회원에게 보이지 않습니다)<br>· 쓰는 곳: 도서 검색, 가까운 회원인지 구분, 거래 연결, 부정 이용 확인<br>· 보관: 탈퇴할 때까지. 탈퇴하면 계정과 내놓은 책을 바로 지우고, 대화 상대에게는 「탈퇴한 회원의 글」로 남습니다<br>· 저장 장소: Supabase의 호주 시드니 서버 (국외 보관)<br>· 동의하지 않아도 책 관리 기능은 그대로 쓸 수 있습니다</div>')+
+      '<div class="mkterms">· 모으는 정보: 이메일, 별명, 직접 고른 지역(현재 위치는 여기서 받지 않으며, 쓰려면 나중에 따로 동의를 받습니다), 내놓은 책의 정보, 책에 붙인 분류와 해시태그, 사고 싶은 책으로 고른 분류와 해시태그, 대화와 거래 기록 (구글·카카오·네이버·마이크로소프트 계정으로 등록하면 그 회사가 보내는 회원 번호와 이름이나 별명, 프로필 사진 주소도 로그인 기록에 저장되며, 다른 회원에게 보이지 않습니다)<br>· 쓰는 곳: 도서 검색, 해시태그가 같은 회원끼리 알림, 가까운 회원인지 구분, 거래 연결, 부정 이용 확인<br>· 보관: 탈퇴할 때까지. 탈퇴하면 계정과 내놓은 책을 바로 지우고, 대화 상대에게는 「탈퇴한 회원의 글」로 남습니다<br>· 저장 장소: Supabase의 호주 시드니 서버 (국외 보관)<br>· 동의하지 않아도 책 관리 기능은 그대로 쓸 수 있습니다</div>')+
       '<div class="cloudmsg" id="mkMsg" role="alert"></div><button class="btn btn-primary" id="mkGo">'+(m?'저장':'거래 ID 만들기')+'</button><button type="button" class="mklink" id="mkOut">'+(m&&!must?'고치지 않고 돌아가기':'다른 계정으로 로그인')+'</button></form>';
     function gu(v){ var x=SIDO.find(function(y){ return y[0]===$('mkSi').value; }), l=x?x[1]:[]; $('mkGu').innerHTML=opt('',x?'고르기':'시·도 먼저')+l.map(function(y){ return opt(y,y,y===v); }).join(''); $('mkGuL').classList.toggle('hide',!!x&&!l.length); }
     function nt(){ var k=$('mkNat').value==='KR'; $('mkKr').classList.toggle('hide',!k); $('mkCtL').classList.toggle('hide',k); }
@@ -7389,7 +7400,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     $('mkJoin').onsubmit=async function(e){ e.preventDefault(); if(M.busy) return; var c=$('mkNat').value, x=SIDO.find(function(y){ return y[0]===$('mkSi').value; }), r=c!=='KR'?$('mkCt').value.trim():!x?'':x[1].length?($('mkGu').value?x[0]+' '+$('mkGu').value:''):x[0];
       if(!r){ $('mkMsg').textContent=c==='KR'?'사는 시·도와 시·군·구를 고르세요.':'사는 도시를 적으세요.'; return; }
       var a={p_nick:$('mkNick').value,p_region:r,p_adult:m?true:$('mkAd').checked,p_agree:m?true:$('mkAg').checked}; if(c!=='KR') a.p_country=c; M.busy=true;
-      try{ var j=await rpc('join',a); M.busy=false; M.me=j.member; M.cfg=j.config; M.prof=false; M.list=[]; M.loaded=false; toast(m?'저장했습니다':'거래 ID '+M.me.trade_id+'을 만들었습니다'); $('scr').scrollTop=0; render(); load(); }
+      try{ var j=await rpc('join',a); M.busy=false; gotMe(j); M.prof=false; M.list=[]; M.loaded=false; toast(m?'저장했습니다':'거래 ID '+M.me.trade_id+'을 만들었습니다'); $('scr').scrollTop=0; render(); load(); }
       catch(z){ M.busy=false; $('mkMsg').textContent=bad(z); } }; }
   function meMenu(e){ showMenu([{ic:'✎',label:'별명·지역 고치기',fn:function(){ M.prof=true; render(); }}].concat(M.cfg.geo?[{ic:'📍',label:M.me.geo_at?'현재 위치 설정':km()+' 이내도 보기',fn:geoMenu}]:[],[{ic:'⎋',label:'로그아웃',fn:logout},'-',
       {ic:'🗑',label:'중고거래 탈퇴',fn:async function(){ if(!confirm('중고거래에서 탈퇴할까요?\n거래 ID와 내놓은 책이 바로 지워지고 되돌릴 수 없습니다. 서재에 등록한 책은 그대로 남습니다.')) return; try{ if(storeNow()==='sb'){ await Cloud.sync(false); await rpc('leave'); M.me=null; M.cfg=null; M.mine=null; toast('중고거래에서 탈퇴했습니다. 책 저장은 계속됩니다.'); switchTab('books'); boot(); return; } await rpc('leave'); M.tok=null; SETTINGS.mkEmail=''; signOut(true); toast('탈퇴했습니다'); }catch(x){ err(x); } }}]),e.currentTarget); }
@@ -7409,7 +7420,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
   /** 켜 둔 회원은 하루 한 번 조용히 새로 확인. 권한을 다시 물어야 하면 하지 않음 */
   async function geoAuto(){ if(!M.me||!M.me.geo_at||!M.cfg.geo||M.geoT||ST.tab!=='market'||Date.now()-new Date(M.me.geo_at)<864e5) return; M.geoT=true;
     try{ if(!isNative()){ var s=await navigator.permissions.query({name:'geolocation'}); if(s.state!=='granted') return; } await geoSend(false); if(M.view==='find'&&M.open==null&&$('mkL')) search().catch(function(){}); }catch(e){ console.warn(e); } }
-  function help(){ var k=M.cfg; showMsg('중고거래 이용 안내','<b>개인 간 거래</b> 서로 오갈 수 있는 거리의 거래는 두 사람 사이의 거래라서 수수료를 정하지 않습니다.'+(k.fee_pct?' 결제 거래에는 책값의 '+k.fee_pct+'%를 판매 수수료로 받습니다.':' 결제 거래에도 지금은 판매 수수료가 없습니다.')+'\n<b>1. 책 찾기</b> 책을 고르면 가진 사람의 거래 ID가 나옵니다. 가까운 회원이 먼저 나옵니다. 「문의하기」를 누르면 대화가 시작됩니다. 왼쪽 폴더의 권수는 「서재」와 똑같은 내 책 권수이고, +숫자는 다른 회원이 내놓은 책입니다.\n<b>2. 거래 방식</b> <b>같은 시</b>에 살면 만나서 책과 돈을 직접 주고받습니다. '+(k.geo?'시가 달라도 두 사람 모두 「'+km()+' 이내도 보기」를 켰고 현재 위치가 약 '+km()+' 안이면 똑같이 직접 거래합니다. ':'')+'<b>그 밖의 지역이나 국외</b>면 안전결제로 돈을 내고 택배로 받습니다. 안전결제에는 「안전결제 이용료」가 있습니다. 어떤 방법으로 내든 같은 기준이며 구매자가 냅니다.\n<b>3. 가격 정하기</b> 택배로 보내는 거래의 가격에는 <b>택배비가 들어 있어야</b> 합니다. 한쪽이 제안하고 다른 쪽이 수락하면 '+Math.round(k.hold_hours/24)+'일 동안 예약되고, 그 권수는 검색에서 빠집니다.\n<b>4. 거래 마치기</b> 판매자는 「책을 건넸어요」, 구매자는 「책을 받았어요」를 누릅니다. 둘 다 누르면 판매자 서재에서 권수가 줄고(마지막 한 권이면 삭제) 구매자 서재에 등록됩니다.\n<b>5. 지킬 것</b> 사람이 많은 곳에서 만나 책 상태를 확인한 뒤 돈을 주세요. 택배로 보낼 때는 보내기 전과 받은 뒤에 사진을 찍어 두세요. 전화번호, 계좌번호, 링크는 자동으로 가려집니다.\n\n'+(k.pay_open?'':'안전결제는 아직 준비 중입니다. 그때까지 먼 지역과 국외 거래는 아는 사람끼리만 하고, 모르는 사람에게 먼저 돈을 보내지 마세요.')); }
+  function help(){ var k=M.cfg; showMsg('중고거래 이용 안내','<b>개인 간 거래</b> 서로 오갈 수 있는 거리의 거래는 두 사람 사이의 거래라서 수수료를 정하지 않습니다.'+(k.fee_pct?' 결제 거래에는 책값의 '+k.fee_pct+'%를 판매 수수료로 받습니다.':' 결제 거래에도 지금은 판매 수수료가 없습니다.')+'\n<b>1. 책 찾기</b> 책을 고르면 가진 사람의 거래 ID가 나옵니다. 가까운 회원이 먼저 나옵니다. 「문의하기」를 누르면 대화가 시작됩니다. 왼쪽 폴더의 권수는 「서재」와 똑같은 내 책 권수이고, +숫자는 다른 회원이 내놓은 책입니다.\n<b>2. 거래 방식</b> <b>같은 시</b>에 살면 만나서 책과 돈을 직접 주고받습니다. '+(k.geo?'시가 달라도 두 사람 모두 「'+km()+' 이내도 보기」를 켰고 현재 위치가 약 '+km()+' 안이면 똑같이 직접 거래합니다. ':'')+'<b>그 밖의 지역이나 국외</b>면 안전결제로 돈을 내고 택배로 받습니다. 안전결제에는 「안전결제 이용료」가 있습니다. 어떤 방법으로 내든 같은 기준이며 구매자가 냅니다.\n<b>3. 가격 정하기</b> 택배로 보내는 거래의 가격에는 <b>택배비가 들어 있어야</b> 합니다. 한쪽이 제안하고 다른 쪽이 수락하면 '+Math.round(k.hold_hours/24)+'일 동안 예약되고, 그 권수는 검색에서 빠집니다.\n<b>4. 거래 마치기</b> 판매자는 「책을 건넸어요」, 구매자는 「책을 받았어요」를 누릅니다. 둘 다 누르면 판매자 서재에서 권수가 줄고(마지막 한 권이면 삭제) 구매자 서재에 등록됩니다.'+(M.tagOn?'\n<b>5. 해시태그 알림</b> 판매할 책에는 분류를 고르고 해시태그를 붙입니다. 사고 싶은 책은 「# 알림」에서 분류와 해시태그를 골라 둡니다. <b>분류와 해시태그가 모두 같으면</b> 두 사람에게 알려 줍니다. 판매자에게는 찾는 사람의 수만 보입니다. 알림은 책너미를 열었을 때 나오며, 앱을 닫아 둔 동안에는 오지 않습니다.\n<b>6. 지킬 것</b>':'\n<b>5. 지킬 것</b>')+' 사람이 많은 곳에서 만나 책 상태를 확인한 뒤 돈을 주세요. 택배로 보낼 때는 보내기 전과 받은 뒤에 사진을 찍어 두세요. 전화번호, 계좌번호, 링크는 자동으로 가려집니다.\n\n'+(k.pay_open?'':'안전결제는 아직 준비 중입니다. 그때까지 먼 지역과 국외 거래는 아는 사람끼리만 하고, 모르는 사람에게 먼저 돈을 보내지 마세요.')); }
 
   /* 책 목록 보기 방식: 카드형·열거형 (책 찾기와 내 책 내놓기가 함께 씀). 열 수는 CSS 격자가 화면 너비에 맞춤 */
   function lay(){ return SETTINGS.mkLay==='list'?'list':'card'; }
@@ -7499,7 +7510,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     $('mkHint').innerHTML=cond?esc([M.q?'「'+M.q+'」 검색 결과':'',M.sale?'판매 중인 책만':'',M.near?'가까운 회원의 책만':''].filter(Boolean).join(' · '))+' <button type="button" class="mklink" id="mkClr">조건 지우기</button>':'내 서재의 책과 다른 회원이 내놓은 책을 함께 봅니다';
     if($('mkClr')) $('mkClr').onclick=function(){ M.q=''; M.sale=false; M.near=false; M.on=60; renderFind(); search().catch(err); };
     function sec(t){ return '<div class="mksec">'+t+'</div>'; }
-    var h=sec('<b>다른 회원이 내놓은 책</b> '+(M.loaded?S.length+'종':'<span class="spin"></span>')+(M.loaded&&!S.length?'<small>'+(M.list.length?'이 폴더에 해당하는 책이 아직 없습니다.':cond?'조건에 맞는 책을 내놓은 회원이 아직 없습니다.':'아직 책을 내놓은 다른 회원이 없습니다.')+'</small>':S.length?'<small>누르면 가진 사람이 나옵니다.</small>':'')+(S.length>4&&O.length?'<button type="button" class="mklink" data-own2="1">내 서재 '+O.length+'권으로 내려가기</button>':''));
+    var h=sec('<b>다른 회원이 내놓은 책</b> '+(M.loaded?S.length+'종':'<span class="spin"></span>')+(M.loaded&&!S.length?'<small>'+(M.list.length?'이 폴더에 해당하는 책이 아직 없습니다.':cond?'조건에 맞는 책을 내놓은 회원이 아직 없습니다.':'아직 책을 내놓은 다른 회원이 없습니다.')+'</small>':S.length?'<small>누르면 가진 사람이 나옵니다.</small>':'')+(M.tagOn&&M.loaded?'<button type="button" class="mklink" data-news="1">원하는 책이 나오면 알림 받기 (# 해시태그)</button>':'')+(S.length>4&&O.length?'<button type="button" class="mklink" data-own2="1">내 서재 '+O.length+'권으로 내려가기</button>':''));
     h+=S.map(function(x){ var i=M.list.indexOf(x), o=M.open===x.bkey;
       return '<div class="mkbk'+(o?' open':'')+'"><button class="mkrow" data-i="'+i+'" aria-expanded="'+o+'">'+cover(x)+'<span class="mki"><b>'+esc(x.title)+'</b><small>'+esc([x.author,x.publisher].filter(Boolean).join(' · '))+'</small><span>'+(x.sale?won(x.price)+'부터 · ':'')+x.n+'명이 '+x.copies+'권'+(x.near?' · <b>가까운 곳 '+x.near+'명</b>':'')+'</span></span></button><i class="mkrz"></i></div>'+(o?'<div class="mkpan"><b class="mkpt">'+esc(x.title)+'</b>'+holders(x)+'</div>':''); }).join('');
     if(M.more) h+='<div class="mksec"><button class="pill mkmore" data-more="1">다른 회원의 책 더 보기</button></div>';
@@ -7508,9 +7519,10 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
     if(O.length>M.on) h+='<div class="mksec"><button class="pill mkmore" data-ownmore="1">내 책 더 보기 ('+(O.length-M.on)+'권 남음)</button></div>';
     box.innerHTML='<div class="mkgrid '+lay()+'">'+h+'</div>'; fillCovers(box); cols(); }
   function holders(x){ var H=M.hold[x.bkey]; if(!H) return '<div class="mkh"><span class="spin"></span></div>'; if(!H.length) return '<div class="mkh">방금 거래가 시작되어 남은 책이 없습니다.</div>';
-    return '<div class="mkh">'+H.map(function(h){ return '<div class="mkp"><div class="mki"><b>'+esc(h.trade_id)+'</b> <small>'+esc(h.nick)+' · '+esc(place(h))+' · 거래 '+h.trades+'회</small>'+way(h.way,h.same)+'<span>'+(h.mode==='sale'?'<b class="mkw1">'+won(h.price)+'</b> · '+COND[h.cond]:'판매 문의를 받는 책')+(h.qty>1?' · '+h.qty+'권':'')+'</span>'+(h.note?'<small>'+esc(h.note)+'</small>':'')+'</div><button class="pill on" data-ask="'+esc(h.id)+'" data-chat="'+esc(h.chat||'')+'">'+(h.chat?'대화 보기':'문의하기')+'</button></div>'; }).join('')+'</div>'; }
+    return '<div class="mkh">'+H.map(function(h){ return '<div class="mkp"><div class="mki"><b>'+esc(h.trade_id)+'</b> <small>'+esc(h.nick)+' · '+esc(place(h))+' · 거래 '+h.trades+'회</small>'+way(h.way,h.same)+'<span>'+(h.mode==='sale'?'<b class="mkw1">'+won(h.price)+'</b> · '+COND[h.cond]:'판매 문의를 받는 책')+(h.qty>1?' · '+h.qty+'권':'')+'</span>'+(h.note?'<small>'+esc(h.note)+'</small>':'')+tagLine(h)+'</div><button class="pill on" data-ask="'+esc(h.id)+'" data-chat="'+esc(h.chat||'')+'">'+(h.chat?'대화 보기':'문의하기')+'</button></div>'; }).join('')+'</div>'; }
   async function findClick(e){ var b=e.target.closest('button'); if(!b) return;
     try{
+      if(b.dataset.news){ go('news'); scrollTo(0,0); return; }
       if(b.dataset.own2){ $('mkOwn').scrollIntoView({block:'center'}); return; }
       if(b.dataset.ownmore){ M.on+=90; drawFind(); return; }
       if(b.dataset.own){ var me=BOOKS.find(function(y){ return y.id===b.closest('[data-id]').dataset.id; }); if(!me) return; M.view='mine'; M.sh.mine=null; M.bf='all'; M.bq=me.title||''; M.bn=30; M.edit=null; render(); load(); scrollTo(0,0); return; }
@@ -7527,7 +7539,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
 
   /* 대화 화면 */
   async function openChat(id){ M.chat=await rpc('chat',{p_chat:id,p_after:0}); M.msgs=M.chat.messages; $('mkcIn').value=''; $('mkcMsgs').innerHTML=''; M.ask=null; drawChat(true); if(!ov.classList.contains('show')) showOv('mkChat',chatClosed); poll(); }
-  function chatClosed(){ M.chat=null; clearTimeout(M.timer); if(M.view!=='find') load(); else loadMe().then(function(){ var n=document.querySelector('.mkseg [data-v=chats]'); if(n) n.innerHTML='대화'+(M.unread?' <i class="mkn">'+M.unread+'</i>':''); }).catch(function(){}); }
+  function chatClosed(){ M.chat=null; clearTimeout(M.timer); if(M.view!=='find') load(); else loadMe().catch(function(){}); }
   function poll(){ clearTimeout(M.timer); if(M.chat) M.timer=setTimeout(function(){ if(document.hidden) return poll(); refresh().catch(function(e){ console.warn(e); }).then(poll); },4000); }
   async function refresh(){ var c=M.chat; if(!c) return; var last=M.msgs.length?M.msgs[M.msgs.length-1].id:0, was=c.order&&c.order.status, r=await rpc('chat',{p_chat:c.id,p_after:last}); if(M.chat!==c) return;
     var have={}; M.msgs.forEach(function(m){ have[m.id]=1; }); var add=r.messages.filter(function(m){ return !have[m.id]; }); M.msgs=M.msgs.concat(add); M.chat=r; drawChat(add.length>0);
@@ -7575,6 +7587,7 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
       M.lost.map(function(t){ return '<div class="mknote warn">판매가 끝난 「'+esc(t.title)+'」('+t.n+'권)이 이 기기의 서재에 없습니다. 책을 등록한 기기에서 열면 자동으로 빠집니다. <button class="pill" data-lost="'+t.id+'">직접 정리했어요</button></div>'; }).join('')+
       gone.map(function(r){ return '<div class="mkrow mkg"><span class="mki"><b>'+esc(r.title)+'</b><small>지금 서재에 없는 책</small></span><button class="pill" data-down="'+esc(r.id)+'">내리기</button></div>'; }).join('')+
       split(paneHead(L.length)+(L.length?'<div class="mkgrid my '+lay()+'">'+L.slice(0,M.bn).map(function(b){ return mineRow(b,by[b.id]); }).join('')+'</div>':'<div class="empty">조건에 맞는 책이 없습니다.</div>')+(L.length>M.bn?'<button class="pill mkmore" id="mkBm">더 보기</button>':''));
+    if($('mkTe')){ var eb=BOOKS.find(function(x){ return x.id===M.edit; }), er=by[M.edit]; if(!M.te||M.te.id!==M.edit) M.te={id:M.edit,g:er&&er.genre||'',t:(er&&er.tags||[]).slice()}; tagBox($('mkTe'),M.te,{max:5,rec:genreOf(eb),words:titleWords(eb),side:'want'}); } else M.te=null;
     drawTree(); wireSplit(); cols(); fillCovers(box); wireLay(renderMine); $('mkBf').value=M.bf;
     $('mkBf').onchange=function(){ M.bf=this.value; M.bn=30; renderMine(); }; $('mkBq').oninput=function(){ var v=this.value; clearTimeout(M.bt); M.bt=setTimeout(function(){ M.bq=v; M.bn=30; renderMine(); var i=$('mkBq'); i.focus(); i.setSelectionRange(v.length,v.length); },250); };
     if($('mkBm')) $('mkBm').onclick=function(){ M.bn+=60; renderMine(); };
@@ -7587,14 +7600,82 @@ window.MARKET_CFG={"web": "https://mybookslibarary.netlify.app/", "url": "https:
       else if(b.dataset.m){ M.edit=null; if(b.dataset.m!==((by[bk.id]||{}).mode||'private')) save([item(bk,{mode:b.dataset.m})],b.dataset.m==='ask'?'판매 문의를 받습니다':'비공개로 바꿨습니다'); else renderMine(); }
       else if(b.dataset.save){ var g=function(k){ return h.querySelector('[data-k='+k+']'); }, p=+g('price').value.replace(/\D/g,''), q=g('qty')?+g('qty').value.replace(/\D/g,''):1;
         if(!+g('cond').value) return toast(ERR.cond); if(!(p>=500&&p<=1000000)) return toast(ERR.price); if(!(q>=1&&q<=C.qtyOf(bk))) return toast('판매할 권수는 1에서 '+C.qtyOf(bk)+' 사이로 적으세요.');
-        M.edit=null; save([item(bk,{mode:'sale',cond:+g('cond').value,price:p,note:g('note').value,qty:q})],'판매 목록에 올렸습니다'); } };
+        var x={mode:'sale',cond:+g('cond').value,price:p,note:g('note').value,qty:q};
+        if(M.tagOn&&M.te){ if(!M.te.g) return toast(ERR.genre); if(!$('mkTe')._take()) return; if(!M.te.t.length) return toast('해시태그를 하나 이상 붙여 주세요. 예: #도시락'); x.genre=M.te.g; x.tags=M.te.t; }
+        M.edit=null; save([item(bk,x)],'판매 목록에 올렸습니다').then(function(){ if(M.tagOn) return loadMe(); }).catch(function(e){ console.warn(e); }); } };
     box.oninput=function(e){ if(e.target.dataset.k==='price') hint(e.target); }; box.querySelectorAll('[data-k=price]').forEach(hint); }
   function hint(i){ var p=+i.value.replace(/\D/g,''); i.closest('.mkform').querySelector('.mkl').textContent=(p>=500?'만나서 거래하면 수수료 없이 '+won(p)+'을 모두 받습니다. ':'구매자가 내는 전체 금액을 적으세요. ')+'택배로 보내면 이 금액에서 택배비(약 '+won(M.cfg.ship_fee)+')'+(M.cfg.fee_pct?'와 판매 수수료 '+M.cfg.fee_pct+'%':'')+'를 냅니다. 만날 때는 값을 다시 정할 수 있습니다.'; }
   function mineRow(b,r){ var m=r?r.mode:'private', ed=M.edit===b.id, q=C.qtyOf(b);
-    return '<div class="mkmy'+(ed?' open':'')+'" data-id="'+esc(b.id)+'"><div class="mkrow"><div class="cover">'+bookImg(b)+'</div><span class="mki"><b>'+esc(b.title)+'</b><small>'+esc(b.author||'')+(q>1?' · 보유 '+q+'권':'')+'</small>'+(r?'<span>'+(m==='sale'?won(r.price)+' · '+COND[r.cond]+' · ':'')+(r.total-r.held)+'권 공개'+(r.held?' · <b>'+r.held+'권 거래 중</b>':'')+'</span>':'')+'</span></div>'+
+    return '<div class="mkmy'+(ed?' open':'')+'" data-id="'+esc(b.id)+'"><div class="mkrow"><div class="cover">'+bookImg(b)+'</div><span class="mki"><b>'+esc(b.title)+'</b><small>'+esc(b.author||'')+(q>1?' · 보유 '+q+'권':'')+'</small>'+(r?'<span>'+(m==='sale'?won(r.price)+' · '+COND[r.cond]+' · ':'')+(r.total-r.held)+'권 공개'+(r.held?' · <b>'+r.held+'권 거래 중</b>':'')+'</span>'+(m==='sale'?tagLine(r):''):'')+'</span></div>'+
       '<div class="mkseg s">'+[['private','비공개','아무에게도 보이지 않음'],['ask','문의','판매 문의 받기'],['sale','판매','판매 중으로 올리기, 가격 고치기']].map(function(x){ var on=ed?x[0]==='sale':m===x[0]; return '<button data-m="'+x[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'" title="'+x[2]+'">'+x[1]+(x[0]==='sale'&&m==='sale'&&!ed?' ✎':'')+'</button>'; }).join('')+'</div>'+
-      '<i class="mkrz"></i></div>'+(ed?'<div class="mkpan" data-id="'+esc(b.id)+'"><b class="mkpt">'+esc(b.title)+'</b><div class="mkform"><select data-k="cond" aria-label="책 상태"><option value="">책 상태 고르기</option>'+COND.slice(1).map(function(c,i){ return '<option value="'+(i+1)+'"'+(r&&r.cond===i+1?' selected':'')+'>'+c+'</option>'; }).join('')+'</select><div class="mk2"><input data-k="price" inputmode="numeric" aria-label="가격" placeholder="가격(원, 택배비 포함)" value="'+(r&&r.price||'')+'" />'+(q>1?'<input data-k="qty" inputmode="numeric" aria-label="판매할 권수" title="판매할 권수" value="'+(m==='sale'?r.total:q)+'" /><span>권</span>':'')+'</div><small class="mkl"></small><input data-k="note" maxlength="200" aria-label="설명" placeholder="설명 (예: 3쪽에 연필 표시)" value="'+esc(r&&r.note||'')+'" /><button class="btn btn-primary" data-save="1">판매 목록에 올리기</button></div></div>':''); }
+      '<i class="mkrz"></i></div>'+(ed?'<div class="mkpan" data-id="'+esc(b.id)+'"><b class="mkpt">'+esc(b.title)+'</b><div class="mkform"><select data-k="cond" aria-label="책 상태"><option value="">책 상태 고르기</option>'+COND.slice(1).map(function(c,i){ return '<option value="'+(i+1)+'"'+(r&&r.cond===i+1?' selected':'')+'>'+c+'</option>'; }).join('')+'</select><div class="mk2"><input data-k="price" inputmode="numeric" aria-label="가격" placeholder="가격(원, 택배비 포함)" value="'+(r&&r.price||'')+'" />'+(q>1?'<input data-k="qty" inputmode="numeric" aria-label="판매할 권수" title="판매할 권수" value="'+(m==='sale'?r.total:q)+'" /><span>권</span>':'')+'</div><small class="mkl"></small><input data-k="note" maxlength="200" aria-label="설명" placeholder="설명 (예: 3쪽에 연필 표시)" value="'+esc(r&&r.note||'')+'" />'+(M.tagOn?'<div class="mktag" id="mkTe"></div>':'')+'<button class="btn btn-primary" data-save="1">판매 목록에 올리기</button></div></div>':''); }
   async function save(L,msg){ if(M.busy) return; M.busy=true; try{ var s=await publish(L); toast(s?msg+' (거래 중이거나 정리할 책 '+s+'권은 그대로)':msg); }catch(e){ err(e); } M.busy=false; if(M.view==='mine') renderMine(); }
+
+  /* ---------- 해시태그 알림 ----------
+     분류를 먼저 고르고 해시태그를 붙임. 분류와 태그가 모두 같은 판매자와 구매자에게 서버가 알림을 만들어 줌(server/005_tags.sql).
+     분류 이름은 바꿔도 되지만 앞의 영어 값은 서버(market.genre_ok)와 같아야 함 */
+  var GENRE=[['novel','소설'],['essay','시·에세이'],['cook','요리·음식'],['music','음악·악보'],['faith','신앙·종교'],['human','인문·역사·사회'],['econ','경제·경영'],['self','자기계발'],['health','건강·취미·생활'],['sci','과학·기술'],['it','컴퓨터·IT'],['lang','외국어'],['edu','교육·수험서'],['kids','어린이·유아'],['comic','만화'],['art','예술·디자인'],['travel','여행'],['etc','기타']], GN={};
+  GENRE.forEach(function(x){ GN[x[0]]=x[1]; });
+  function tagLine(x){ return x.genre&&x.tags&&x.tags.length?'<small class="mktl2">'+esc(GN[x.genre]||'')+' '+x.tags.map(function(t){ return '#'+esc(t); }).join(' ')+'</small>':''; }
+  /** 책에 맞을 것 같은 분류. 추천만 하고 고르는 것은 사용자가 함 */
+  function genreOf(b){ if(!b) return ''; var t=b.title||'', R=[['cook',/도시락|요리|레시피|반찬|밥상|베이킹|음식/],['comic',/만화|웹툰|코믹/],['kids',/동화|그림책|유아|어린이/],['travel',/여행/]]; for(var i=0;i<R.length;i++) if(R[i][1].test(t)) return R[i][0];
+    var g=C.guessShelf(b), A={'요리':'cook','영양·식품':'cook','소설·에세이':'novel','외국어':'lang','공연·희곡·연출':'art','영상·디자인':'art'}, T={'성가·찬양 악보':'music','성악·기악 악보':'music','음악 이론·교양':'music','신앙·교회':'faith','자기계발':'self','영업·보험·마케팅':'econ','경제·재테크':'econ','인문·문학':'human','건강·생활':'health','컴퓨터·IT':'it','어학·교육·상식':'edu'}; return A[g]||T[C.shelfTop(g)]||''; }
+  function titleWords(b){ return C.uniq(String(b&&b.title||'').split(/[:(\[（]/)[0].split(/[^0-9A-Za-z가-힣+#]+/).filter(function(w){ return w.length>=2&&w.length<=10&&!/^\d+$/.test(w); })).slice(0,5); }
+  /** 적은 글을 태그로 나눔: 빈칸, 쉼표, # 에서 끊음 */
+  function splitTags(v){ return String(v||'').normalize('NFKC').split(/[\s,]+|#(?=[^\s#,])/).map(function(x){ return x.replace(/^#+|[<>"'\/\\()]/g,''); }).filter(Boolean); }
+  function hasTag(L,t){ t=t.toLowerCase(); return L.some(function(x){ return x.toLowerCase()===t; }); }
+  async function tagsOf(g){ var c=M.tc=M.tc||{}; if(!c[g]||Date.now()-c[g].at>60000) c[g]=Object.assign(await rpc('tags',{p_genre:g}),{at:Date.now()}); return c[g]; }
+  /** 분류 고르기 + 태그 적기. st={g:분류, t:[태그]}, o.add가 있으면 붙이는 대신 바로 보냄(원하는 책) */
+  function tagBox(box,st,o){
+    function opts(){ return '<option value="">① 분류 고르기</option>'+(o.rec?'<optgroup label="추천"><option value="'+o.rec+'">'+GN[o.rec]+'</option></optgroup>':'')+'<optgroup label="전체 분류">'+GENRE.map(function(x){ return '<option value="'+x[0]+'">'+x[1]+'</option>'; }).join('')+'</optgroup>'; }
+    box.innerHTML='<div class="mktg1"><select class="mktgs" aria-label="책 분류">'+opts()+'</select></div><div class="mkchips" data-c="have"></div><div class="mktg2"><input class="mktgi" maxlength="60" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="해시태그" /><button type="button" class="pill">추가</button></div><div class="mkchips" data-c="sug"></div>';
+    var sel=box.querySelector('select'), inp=box.querySelector('input'), btn=box.querySelector('.mktg2 button'), have=box.querySelector('[data-c=have]'), sug=box.querySelector('[data-c=sug]'), comp=false;
+    function draw(){ sel.value=st.g; inp.disabled=btn.disabled=!st.g; inp.placeholder=st.g?'② 해시태그 (예: 도시락)':'분류를 먼저 고르세요';
+      have.innerHTML=o.add?'':st.t.map(function(t,i){ return '<button type="button" class="mkchip on" data-del="'+i+'" aria-label="#'+esc(t)+' 빼기">#'+esc(t)+' ✕</button>'; }).join(''); drawSug(); }
+    function drawSug(){ var g=st.g, c=g&&M.tc&&M.tc[g]; if(!g){ sug.innerHTML=''; return; }
+      var L=(c?c[o.side]:[]).map(function(x){ return [x.tag,x.n]; }), W=(o.words||[]).filter(function(w){ return !L.some(function(x){ return x[0].toLowerCase()===w.toLowerCase(); }); }), skip=o.add?(M.news?M.news.wants:[]).filter(function(w){ return w.genre===g; }).map(function(w){ return w.tag; }):st.t;
+      function chips(A){ return A.filter(function(x){ return !hasTag(skip,x[0]); }).map(function(x){ return '<button type="button" class="mkchip" data-add="'+esc(x[0])+'">#'+esc(x[0])+(x[1]?' <i>'+x[1]+'</i>':'')+'</button>'; }).join(''); }
+      var a=chips(L), b=chips(W.map(function(w){ return [w,0]; })); sug.innerHTML=(a?'<small>'+(o.side==='want'?'다른 회원이 찾는 태그 (찾는 사람 수)':'지금 팔고 있는 책의 태그 (책 수)')+'</small>'+a:'')+(b?'<small>제목에서 고르기</small>'+b:''); }
+    function load(){ var g=st.g; if(g) tagsOf(g).then(function(){ if(st.g===g&&box.isConnected) drawSug(); }).catch(function(e){ console.warn(e); }); }
+    /** 태그 넣기. 잘못된 것이 있으면 알리고 false */
+    function put(L){ var bad1=L.find(function(t){ return t.length>20||/\d{9,}/.test(t)||/@|https?:|www\./i.test(t); }); if(bad1){ toast(ERR.tag,3200); return false; }
+      if(o.add){ if(L.length) o.add(st.g,L); return true; }
+      for(var i=0;i<L.length;i++) if(!hasTag(st.t,L[i])){ if(st.t.length>=o.max){ toast(ERR.tags,3200); draw(); return false; } st.t.push(L[i]); } draw(); return true; }
+    function take(){ if(!st.g){ if(inp.value.trim()) toast(ERR.genre); return true; } var v=inp.value, L=splitTags(v); if(!L.length){ inp.value=''; return true; } if(!put(L)) return false; inp.value=''; return true; }
+    box._take=take; box._draw=draw;
+    sel.onchange=function(){ st.g=sel.value; draw(); load(); if(st.g) inp.focus(); }; btn.onclick=function(e){ e.stopPropagation(); take(); inp.focus(); };
+    inp.addEventListener('compositionstart',function(){ comp=true; }); inp.addEventListener('compositionend',function(){ comp=false; });
+    inp.onkeydown=function(e){ if(e.key==='Enter'&&!e.isComposing&&!comp&&e.keyCode!==229){ e.preventDefault(); take(); } };
+    inp.oninput=function(e){ e.stopPropagation(); if(!comp&&/\S[\s,]$/.test(inp.value)) take(); };
+    box.addEventListener('click',function(e){ var b=e.target.closest('[data-add],[data-del]'); if(!b) return; e.stopPropagation(); if(b.dataset.add) put([b.dataset.add]); else { st.t.splice(+b.dataset.del,1); draw(); } });
+    draw(); load(); }
+
+  function gotNews(n){ M.news=n; M.newsN=0; bar(''); dot(M.unread||0); if(M.view==='news'&&ST.tab==='market') renderNews(); }
+  function tagTxt(x){ return '「'+x+'」에 해당하는 도서'; }
+  function bookMsg(b){ return tagTxt(b.tags.map(function(t){ return '#'+t; }).join(' '))+'가 등록되었습니다.'; }
+  function manMsg(p){ return tagTxt('#'+p.tag)+'를 원하는 분이 있습니다.'; }
+  /** 다른 화면을 보고 있어도 아래쪽 띠로 한 번 알려 줌 (「나중에」를 누르거나 알림을 보면 사라짐) */
+  async function tell(){ var me=M.me; if(ST.tab==='market'&&M.view==='news') return M.chat?null:load(); var n=await rpc('news'); if(M.me!==me&&!M.me) return; M.news=n;
+    var F=n.books.concat(n.people).filter(function(x){ return x.fresh; }).sort(function(a,b){ return a.at<b.at?1:-1; }); if(!F.length||M.told===F[0].at) return; M.told=F[0].at;
+    bar((F[0].tags?bookMsg(F[0]):manMsg(F[0]))+(F.length>1?' (외 '+(F.length-1)+'건)':'')); }
+  var nb=document.createElement('div'); nb.className='updbar mknb'; nb.id='mkNews'; nb.setAttribute('role','status'); nb.innerHTML='<span id="mkNewsT"></span><button type="button" id="mkNewsGo">알림 보기</button><button type="button" id="mkNewsX" class="x">나중에</button>'; $('updBar').parentNode.insertBefore(nb,$('updBar'));
+  function bar(t){ if(t) $('mkNewsT').textContent=t; $('mkNews').classList.toggle('show',!!t); }
+  $('mkNewsX').onclick=function(){ bar(''); }; $('mkNewsGo').onclick=function(){ bar(''); M.view='news'; if(ST.tab==='market'){ render(); load(); } else switchTab('market'); $('scr').scrollTop=0; };
+
+  async function want(g,t,on){ gotNews(await rpc('want',{p_genre:g,p_tag:t,p_on:on})); }
+  function renderNews(){ var box=$('mkV'), n=M.news; if(!box) return; if(!n){ box.innerHTML='<div class="empty"><span class="spin"></span></div>'; return; }
+    var keep=$('mkWt'), st=M.wt=M.wt||{g:'',t:[]};
+    if(!keep){ box.innerHTML='<div class="mkwant"><b>사고 싶은 책의 해시태그</b><small>분류와 해시태그가 모두 같은 책이 올라오면 알려 드립니다. 판매자에게는 찾는 사람의 수만 보입니다.</small><div class="mktag" id="mkWt"></div><div class="mkchips" id="mkWl"></div></div><div id="mkNl"></div>';
+      tagBox($('mkWt'),st,{side:'sale',add:async function(g,L){ if(M.busy) return; M.busy=true; try{ for(var i=0;i<L.length;i++) await want(g,L[i],true); toast('#'+L.join(' #')+' 알림을 받습니다'); }catch(e){ err(e); } M.busy=false; }});
+      $('mkWl').onclick=async function(e){ var b=e.target.closest('[data-w]'); if(!b||M.busy) return; var w=M.news.wants[+b.dataset.w]; M.busy=true; try{ await want(w.genre,w.tag,false); }catch(x){ err(x); } M.busy=false; };
+      $('mkNl').onclick=async function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.go){ go(b.dataset.go); return; } if(!b.dataset.ask) return; b.disabled=true; try{ await openChat(b.dataset.chat||await rpc('ask',{p_listing:b.dataset.ask})); }catch(x){ err(x); load(); } b.disabled=false; }; }
+    else keep._draw();
+    $('mkWl').innerHTML=n.wants.length?'<small>알림 받는 중</small>'+n.wants.map(function(w,i){ return '<button type="button" class="mkchip on" data-w="'+i+'" aria-label="'+esc(GN[w.genre]||'')+' #'+esc(w.tag)+' 알림 끄기">'+esc(GN[w.genre]||'')+' <b>#'+esc(w.tag)+'</b> ✕</button>'; }).join(''):'';
+    function nw(x){ return x.fresh?'<i class="mkn">새 알림</i> ':''; }
+    $('mkNl').innerHTML='<div class="mksec"><b>내가 찾는 책</b> '+n.books.length+'권'+(n.books.length?'':'<small>'+(n.wants.length?'아직 맞는 책이 없습니다. 올라오면 여기에 나옵니다.':'위에서 분류와 해시태그를 골라 두세요.')+'</small>')+'</div>'+
+      n.books.map(function(b){ return '<div class="mknw"><p>'+nw(b)+'<b>'+esc(bookMsg(b))+'</b> <small>'+esc(GN[b.genre]||'')+' · '+when(b.at)+'</small></p><div class="mkrow">'+cover(b)+'<span class="mki"><b>'+esc(b.title)+'</b><small>'+esc([b.author,b.publisher].filter(Boolean).join(' · '))+'</small><span><b class="mkw1">'+won(b.price)+'</b> · '+COND[b.cond]+'</span><small>'+esc(b.trade_id+' '+b.nick+' · '+place(b))+'</small>'+way(b.way,b.same)+'</span><button type="button" class="pill on" data-ask="'+esc(b.id)+'" data-chat="'+esc(b.chat||'')+'">'+(b.chat?'대화 보기':'문의하기')+'</button></div></div>'; }).join('')+
+      '<div class="mksec"><b>내 책을 원하는 사람</b>'+(n.people.length?'<small>찾는 사람에게도 내 책을 알렸습니다. 문의가 오면 「대화」에 나옵니다.</small>':'<small>판매할 책에 해시태그를 붙이면 찾는 사람이 있을 때 알려 드립니다. <button type="button" class="mklink" data-go="mine">내 책 내놓기</button></small>')+'</div>'+
+      n.people.map(function(p){ return '<div class="mknw"><p>'+nw(p)+'<b>'+esc(manMsg(p))+'</b> <small>'+esc(GN[p.genre]||'')+' · '+when(p.at)+'</small></p><small>'+p.n+'명'+(p.near?' (가까운 곳 '+p.near+'명)':'')+' · 내 책: '+esc(p.titles.join(', '))+(p.books>p.titles.length?' 외 '+(p.books-p.titles.length)+'권':'')+'</small></div>'; }).join(''); fillCovers($('mkNl')); }
 
   /* ---------- 시작 ---------- */
   async function boot(){ if(!CFG.url||!SETTINGS.mkRefresh) return; try{ await loadMe(); if(M.me){ await applyTransfers(); changed(); geoAuto(); } if(!(ST.tab==='market'&&$('mkJoin')&&(!M.me||M.prof||M.me.city_ok===false))) render(); /* 적고 있는 가입 칸은 다시 그리지 않음 */ await load(); }catch(e){ if(/^mk:login/.test(e.message)) signOut(true); else { console.warn(e); if(ST.tab==='market'&&!M.cfg) $('mkBox').innerHTML='<div class="mkcard"><p>'+esc(bad(e))+'</p><button class="btn btn-primary" id="mkRe">다시 시도</button></div>', $('mkRe').onclick=boot; } } }
